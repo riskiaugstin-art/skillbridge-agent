@@ -87,6 +87,18 @@ model User {
   isPublicProfile   Boolean            @default(true)
   isSuspended       Boolean            @default(false)
 
+  // Verifikasi Email (kode 6 digit + masa berlaku)
+  emailVerifiedAt            DateTime?
+  emailVerificationCodeHash  String?
+  emailVerificationExpiresAt DateTime?
+
+  // Reset Password (kode 6 digit + masa berlaku)
+  passwordResetCodeHash      String?
+  passwordResetExpiresAt     DateTime?
+
+  // Alternatif Google OAuth
+  googleId                   String?            @unique
+
   totalXp           Int                @default(0)
   rankTier          RankTier           @default(BRONZE)
   currentStreakDays Int                @default(0)
