@@ -1,3 +1,4 @@
+
 import { NextResponse } from "next/server";
 import { db } from "@/lib/db";
 import {
@@ -6,6 +7,7 @@ import {
   hashPassword,
 } from "@/lib/auth/session";
 import { sendSixDigitCodeEmail } from "@/lib/auth/mailer";
+import { getClientIp, checkRateLimit } from "@/lib/rate-limit";
 
 function buildBaseUsername(email: string, displayName: string): string {
   const prefix = email.split("@")[0] || displayName || "sumuhun_user";
@@ -15,6 +17,7 @@ function buildBaseUsername(email: string, displayName: string): string {
     .replace(/_+/g, "_")
     .replace(/^_|_$/g, "")
     .slice(0, 16);
+
   const suffix = Math.floor(1000 + Math.random() * 9000);
   return `${cleaned || "user"}_${suffix}`;
 }
@@ -22,6 +25,7 @@ function buildBaseUsername(email: string, displayName: string): string {
 export async function POST(req: Request) {
   try {
     const body = await req.json();
+
     const displayName = String(body.displayName ?? body.name ?? "").trim();
     const email = String(body.email ?? "").trim().toLowerCase();
     const password = String(body.password ?? "");
@@ -35,18 +39,38 @@ export async function POST(req: Request) {
         { status: 400 }
       );
     }
+
     if (!email || !email.includes("@")) {
       return NextResponse.json(
         { error: "Format email tidak valid." },
         { status: 400 }
       );
     }
+
+    // RATE LIMIT REGISTER
+    const ip = getClientIp(req);
+    const rl = checkRateLimit({
+      key: `otp:register:${ip}:${email}`,
+      limit: 5,
+      windowMs: 10 * 60 * 1000,
+    });
+
+    if (!rl.allowed) {
+      return NextResponse.json(
+        {
+          error: `Terlalu banyak permintaan kode. Tunggu ${rl.retryAfterSeconds} detik lalu coba lagi.`,
+        },
+        { status: 429 }
+      );
+    }
+
     if (password.length < 8) {
       return NextResponse.json(
         { error: "Password minimal 8 karakter." },
         { status: 400 }
       );
     }
+
     if (password !== confirmPassword) {
       return NextResponse.json(
         { error: "Konfirmasi password tidak cocok." },
@@ -58,6 +82,7 @@ export async function POST(req: Request) {
       where: { email },
       select: { id: true },
     });
+
     if (existingUser) {
       return NextResponse.json(
         { error: "Email sudah terdaftar. Silakan login." },

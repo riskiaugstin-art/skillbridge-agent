@@ -69,6 +69,8 @@ export function SumuhunDashboard({
 }: SumuhunDashboardProps) {
   const router = useRouter();
 
+  const [activeTitle, setActiveTitle] = useState(roadmapTitle);
+  const [activeRole, setActiveRole] = useState(targetRole);
   const [currentWeeklyHours, setCurrentWeeklyHours] =
     useState(initialWeeklyHours);
   const [runsUsed, setRunsUsed] = useState(initialRunsUsed);
@@ -76,6 +78,26 @@ export function SumuhunDashboard({
     useState<PendingGateItem[]>(initialPendingGates);
   const [recentRuns, setRecentRuns] =
     useState<RecentRunItem[]>(initialRecentRuns);
+
+  const [isEditingRoadmap, setIsEditingRoadmap] = useState(false);
+  const [draftTitle, setDraftTitle] = useState(roadmapTitle);
+  const [draftRole, setDraftRole] = useState(targetRole);
+  const [isSavingRoadmap, setIsSavingRoadmap] = useState(false);
+  const [roadmapNotice, setRoadmapNotice] = useState<string | null>(null);
+
+  useEffect(() => {
+    setActiveTitle(roadmapTitle);
+    if (!isEditingRoadmap) {
+      setDraftTitle(roadmapTitle);
+    }
+  }, [roadmapTitle, isEditingRoadmap]);
+
+  useEffect(() => {
+    setActiveRole(targetRole);
+    if (!isEditingRoadmap) {
+      setDraftRole(targetRole);
+    }
+  }, [targetRole, isEditingRoadmap]);
 
   useEffect(() => {
     setCurrentWeeklyHours(initialWeeklyHours);
@@ -102,7 +124,6 @@ export function SumuhunDashboard({
   const [error, setError] = useState<string | null>(null);
   const [runResult, setRunResult] = useState<AgentRunResponse | null>(null);
   const [decisionNotice, setDecisionNotice] = useState<{
-    gateId: string;
     status: "APPROVED" | "REJECTED";
     weeklyHoursTarget?: number;
   } | null>(null);
@@ -134,6 +155,44 @@ export function SumuhunDashboard({
     }
   }
 
+  async function handleSaveRoadmap(e: React.FormEvent) {
+    e.preventDefault();
+    if (isSavingRoadmap) return;
+
+    setIsSavingRoadmap(true);
+    setError(null);
+    setRoadmapNotice(null);
+
+    try {
+      const response = await fetch("/api/roadmap", {
+        method: "PATCH",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          ...(roadmapId ? { roadmapId } : {}),
+          title: draftTitle.trim(),
+          targetRole: draftRole.trim(),
+        }),
+      });
+
+      const data = await response.json();
+      if (!response.ok) {
+        throw new Error(data.error || "Gagal menyimpan perubahan roadmap.");
+      }
+
+      setActiveTitle(data.title || draftTitle.trim());
+      setActiveRole(data.targetRole || draftRole.trim());
+      setIsEditingRoadmap(false);
+      setRoadmapNotice("Roadmap aktif berhasil diperbarui.");
+      router.refresh();
+    } catch (err) {
+      setError(
+        err instanceof Error ? err.message : "Gagal memperbarui roadmap."
+      );
+    } finally {
+      setIsSavingRoadmap(false);
+    }
+  }
+
   async function handleRunAgent(e: React.FormEvent) {
     e.preventDefault();
     if (!goalPrompt.trim() || isRunning) return;
@@ -141,6 +200,7 @@ export function SumuhunDashboard({
     setIsRunning(true);
     setError(null);
     setDecisionNotice(null);
+    setRoadmapNotice(null);
     const submittedPrompt = goalPrompt.trim();
 
     try {
@@ -242,7 +302,6 @@ export function SumuhunDashboard({
       const targetGate = pendingGates.find((g) => g.id === gateId);
 
       setDecisionNotice({
-        gateId,
         status: resolved.status,
         weeklyHoursTarget: resolved.weeklyHoursTarget,
       });
@@ -370,19 +429,96 @@ export function SumuhunDashboard({
 
       <main className="mx-auto max-w-6xl px-4 py-8 sm:px-6">
         <section className="mb-8 overflow-hidden rounded-2xl border border-[#0B5DAB]/15 bg-gradient-to-r from-[#0B5DAB]/5 via-white to-white p-6 shadow-sm">
-          <div className="flex flex-col gap-6 md:flex-row md:items-center md:justify-between">
-            <div>
-              <span className="inline-flex items-center gap-1.5 rounded-full bg-[#0B5DAB]/10 px-3 py-1 text-xs font-semibold text-[#0B5DAB]">
-                <span className="h-1.5 w-1.5 rounded-full bg-[#0B5DAB]" />
-                Roadmap Aktif
-              </span>
-              <h1 className="mt-2 text-2xl font-extrabold tracking-tight text-slate-900">
-                {roadmapTitle}
-              </h1>
-              <p className="mt-1 text-sm text-slate-600">
-                Peran target:{" "}
-                <span className="font-medium text-slate-800">{targetRole}</span>
-              </p>
+          <div className="flex flex-col gap-6 md:flex-row md:items-start md:justify-between">
+            <div className="flex-1">
+              <div className="flex flex-wrap items-center gap-2.5">
+                <span className="inline-flex items-center gap-1.5 rounded-full bg-[#0B5DAB]/10 px-3 py-1 text-xs font-semibold text-[#0B5DAB]">
+                  <span className="h-1.5 w-1.5 rounded-full bg-[#0B5DAB]" />
+                  Roadmap Aktif
+                </span>
+                <button
+                  type="button"
+                  onClick={() => {
+                    setDraftTitle(activeTitle);
+                    setDraftRole(activeRole);
+                    setIsEditingRoadmap((prev) => !prev);
+                    setRoadmapNotice(null);
+                  }}
+                  className="rounded-lg border border-slate-200 bg-white px-2.5 py-1 text-xs font-semibold text-slate-700 transition hover:border-[#0B5DAB] hover:text-[#0B5DAB]"
+                >
+                  {isEditingRoadmap ? "Tutup Edit" : "Edit Roadmap"}
+                </button>
+              </div>
+
+              {!isEditingRoadmap ? (
+                <>
+                  <h1 className="mt-2 text-2xl font-extrabold tracking-tight text-slate-900">
+                    {activeTitle}
+                  </h1>
+                  <p className="mt-1 text-sm text-slate-600">
+                    Peran target:{" "}
+                    <span className="font-medium text-slate-800">
+                      {activeRole}
+                    </span>
+                  </p>
+                </>
+              ) : (
+                <form
+                  onSubmit={handleSaveRoadmap}
+                  className="mt-3 max-w-lg space-y-3 rounded-xl border border-slate-200 bg-white p-4 shadow-sm"
+                >
+                  <div>
+                    <label className="block text-xs font-bold text-slate-700">
+                      Judul Roadmap
+                    </label>
+                    <input
+                      type="text"
+                      required
+                      minLength={3}
+                      maxLength={120}
+                      value={draftTitle}
+                      onChange={(e) => setDraftTitle(e.target.value)}
+                      className="mt-1 w-full rounded-lg border border-slate-300 px-3 py-1.5 text-sm text-slate-900 focus:border-[#0B5DAB] focus:outline-none"
+                    />
+                  </div>
+                  <div>
+                    <label className="block text-xs font-bold text-slate-700">
+                      Peran Target
+                    </label>
+                    <input
+                      type="text"
+                      required
+                      minLength={2}
+                      maxLength={100}
+                      value={draftRole}
+                      onChange={(e) => setDraftRole(e.target.value)}
+                      className="mt-1 w-full rounded-lg border border-slate-300 px-3 py-1.5 text-sm text-slate-900 focus:border-[#0B5DAB] focus:outline-none"
+                    />
+                  </div>
+                  <div className="flex items-center gap-2">
+                    <button
+                      type="submit"
+                      disabled={isSavingRoadmap}
+                      className="rounded-lg bg-[#0B5DAB] px-3.5 py-1.5 text-xs font-bold text-white transition hover:bg-[#094d8f] disabled:opacity-50"
+                    >
+                      {isSavingRoadmap ? "Menyimpan..." : "Simpan Roadmap"}
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => setIsEditingRoadmap(false)}
+                      className="rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-xs font-semibold text-slate-600 hover:bg-slate-50"
+                    >
+                      Batal
+                    </button>
+                  </div>
+                </form>
+              )}
+
+              {roadmapNotice && (
+                <p className="mt-2 text-xs font-semibold text-emerald-700">
+                  {roadmapNotice}
+                </p>
+              )}
             </div>
 
             <div className="flex flex-wrap gap-4">
@@ -440,9 +576,8 @@ export function SumuhunDashboard({
                         className="rounded-xl border border-[#FF7A18]/25 bg-[#FF7A18]/5 p-4"
                       >
                         <div className="flex flex-wrap items-center justify-between gap-2">
-                          <span className="text-xs font-semibold text-slate-600">
-                            Gate ID:{" "}
-                            <code className="text-slate-800">{gate.id}</code>
+                          <span className="text-xs font-semibold text-slate-700">
+                            Permintaan Persetujuan • {userName}
                           </span>
                           <span className="rounded-full bg-[#FF7A18]/15 px-2.5 py-0.5 text-[11px] font-bold text-[#FF7A18]">
                             {gate.actionType}
@@ -565,8 +700,8 @@ export function SumuhunDashboard({
                 >
                   <p className="font-bold">
                     {decisionNotice.status === "APPROVED"
-                      ? `Gate ${decisionNotice.gateId} disetujui — target baru: ${decisionNotice.weeklyHoursTarget} jam/minggu.`
-                      : `Gate ${decisionNotice.gateId} ditolak — roadmap tidak diubah.`}
+                      ? `Persetujuan ${userName} disimpan — target belajar baru: ${decisionNotice.weeklyHoursTarget} jam/minggu.`
+                      : `Permintaan persetujuan ${userName} ditolak — target belajar dan roadmap tidak diubah.`}
                   </p>
                 </div>
               )}
@@ -580,7 +715,7 @@ export function SumuhunDashboard({
                       Hasil Eksekusi Terakhir
                     </span>
                     <span className="text-xs text-slate-400">
-                      Run ID: {runResult.agentRunId}
+                      Status eksekusi • {userName}
                     </span>
                   </div>
                   <span
@@ -624,9 +759,9 @@ export function SumuhunDashboard({
                       className="rounded-xl border border-slate-200/80 bg-slate-50/70 p-3.5"
                     >
                       <div className="flex flex-wrap items-center justify-between gap-2">
-                        <code className="text-[11px] text-slate-500">
-                          {item.id}
-                        </code>
+                        <span className="text-[11px] font-medium text-slate-500">
+                          Aktivitas • {userName}
+                        </span>
                         <span
                           className={`rounded-full px-2.5 py-0.5 text-[11px] font-bold ${
                             item.status === "WAITING_FOR_APPROVAL"

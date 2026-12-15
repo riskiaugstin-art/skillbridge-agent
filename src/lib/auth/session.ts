@@ -1,3 +1,4 @@
+
 // src/lib/auth/session.ts
 import crypto from "node:crypto";
 import { cookies } from "next/headers";
@@ -13,16 +14,27 @@ export type SessionPayload = {
   exp: number;
 };
 
+// --- SESSION SECRET ---
+
 function getSessionSecret(): string {
-  const secret = process.env.SESSION_SECRET || process.env.AUTH_SESSION_SECRET;
-  if (secret && secret.length >= 16) {
+  const secret =
+    process.env.SESSION_SECRET ||
+    process.env.AUTH_SESSION_SECRET;
+
+  if (secret && secret.length >= 32) {
     return secret;
   }
+
   if (process.env.NODE_ENV !== "production") {
-    return "dev-only-sumuhun-secret-change-in-prod-2026";
+    return "dev-only-sumuhun-secret-change-in-prod-2026-min32chars";
   }
-  throw new Error("SESSION_SECRET wajib diatur di environment produksi.");
+
+  throw new Error(
+    "SESSION_SECRET wajib diatur di environment produksi (minimal 32 karakter)."
+  );
 }
+
+// --- BASE64 URL ---
 
 function base64UrlEncode(input: string): string {
   return Buffer.from(input, "utf8").toString("base64url");
@@ -31,6 +43,8 @@ function base64UrlEncode(input: string): string {
 function base64UrlDecode(input: string): string {
   return Buffer.from(input, "base64url").toString("utf8");
 }
+
+// --- HMAC SIGNATURE ---
 
 function signHmacHex(value: string): string {
   return crypto
@@ -49,15 +63,18 @@ function signHmacBase64Url(value: string): string {
 function safeEqualText(a: string, b: string): boolean {
   const bufA = Buffer.from(a);
   const bufB = Buffer.from(b);
+
   if (bufA.length !== bufB.length) return false;
+
   return crypto.timingSafeEqual(bufA, bufB);
 }
 
-// --- Password & Kode OTP 6 Digit ---
+// --- PASSWORD & KODE OTP 6 DIGIT ---
 
 export function hashPassword(password: string): string {
   const salt = crypto.randomBytes(16).toString("hex");
   const derived = crypto.scryptSync(password, salt, 64).toString("hex");
+
   return `${salt}:${derived}`;
 }
 
@@ -66,12 +83,15 @@ export function verifyPassword(
   storedHash: string | null | undefined
 ): boolean {
   if (!storedHash) return false;
+
   const parts = storedHash.split(":");
   if (parts.length !== 2) return false;
+
   const [salt, originalHex] = parts;
   if (!salt || !originalHex) return false;
 
   const derivedHex = crypto.scryptSync(password, salt, 64).toString("hex");
+
   return safeEqualText(derivedHex, originalHex);
 }
 
@@ -88,10 +108,11 @@ export function verifyOtpCode(
   storedHash: string | null | undefined
 ): boolean {
   if (!storedHash) return false;
+
   return safeEqualText(hashOtpCode(code), storedHash);
 }
 
-// --- Token & Cookie Sesi ---
+// --- TOKEN & COOKIE SESI ---
 
 export function createSessionToken(
   userId: string,
@@ -102,8 +123,10 @@ export function createSessionToken(
     role,
     exp: Math.floor(Date.now() / 1000) + SESSION_MAX_AGE_SECONDS,
   };
+
   const encodedPayload = base64UrlEncode(JSON.stringify(payload));
   const signature = signHmacBase64Url(encodedPayload);
+
   return `${encodedPayload}.${signature}`;
 }
 
@@ -111,6 +134,7 @@ export function verifySessionToken(
   token: string | undefined | null
 ): SessionPayload | null {
   if (!token) return null;
+
   const parts = token.split(".");
   if (parts.length !== 2) return null;
 
@@ -118,12 +142,14 @@ export function verifySessionToken(
   if (!encodedPayload || !providedSig) return null;
 
   const expectedSig = signHmacBase64Url(encodedPayload);
+
   if (!safeEqualText(providedSig, expectedSig)) return null;
 
   try {
     const parsed = JSON.parse(
       base64UrlDecode(encodedPayload)
     ) as SessionPayload;
+
     if (
       typeof parsed.userId !== "string" ||
       (parsed.role !== "USER" && parsed.role !== "ADMIN") ||
@@ -131,9 +157,11 @@ export function verifySessionToken(
     ) {
       return null;
     }
+
     if (parsed.exp <= Math.floor(Date.now() / 1000)) {
       return null;
     }
+
     return parsed;
   } catch {
     return null;
@@ -143,13 +171,17 @@ export function verifySessionToken(
 export async function getSession(): Promise<SessionPayload | null> {
   const cookieStore = await cookies();
   const rawToken = cookieStore.get(SESSION_COOKIE_NAME)?.value;
+
   return verifySessionToken(rawToken);
 }
 
 export async function getSessionUserId(): Promise<string | null> {
   const session = await getSession();
+
   return session?.userId ?? null;
 }
+
+// --- SET SESSION COOKIE ---
 
 export async function setSessionCookie(
   userId: string,
@@ -157,11 +189,14 @@ export async function setSessionCookie(
 ): Promise<void> {
   const cookieStore = await cookies();
   const token = createSessionToken(userId, role);
+
   const useSecureCookie =
-    process.env.FORCE_HTTPS === "true" ||
-    (process.env.NODE_ENV === "production" &&
-      process.env.ALLOW_HTTP_SESSION !== "true" &&
-      Boolean(process.env.VERCEL));
+    process.env.ALLOW_HTTP_SESSION === "true" &&
+    process.env.NODE_ENV === "production" &&
+    process.env.FORCE_HTTPS !== "true"
+      ? false
+      : process.env.FORCE_HTTPS === "true" ||
+        process.env.NODE_ENV === "production";
 
   cookieStore.set(SESSION_COOKIE_NAME, token, {
     httpOnly: true,
@@ -172,7 +207,10 @@ export async function setSessionCookie(
   });
 }
 
+// --- CLEAR SESSION COOKIE ---
+
 export async function clearSessionCookie(): Promise<void> {
   const cookieStore = await cookies();
+
   cookieStore.delete(SESSION_COOKIE_NAME);
 }

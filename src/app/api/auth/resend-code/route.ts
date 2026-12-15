@@ -1,7 +1,12 @@
+
 import { NextResponse } from "next/server";
 import { db } from "@/lib/db";
-import { generateSixDigitCode, hashOtpCode } from "@/lib/auth/session";
+import {
+  generateSixDigitCode,
+  hashOtpCode,
+} from "@/lib/auth/session";
 import { sendSixDigitCodeEmail } from "@/lib/auth/mailer";
+import { getClientIp, checkRateLimit } from "@/lib/rate-limit";
 
 type ResendPurpose = "VERIFY_EMAIL" | "RESET_PASSWORD";
 
@@ -9,6 +14,7 @@ export async function POST(req: Request) {
   try {
     const body = await req.json().catch(() => ({}));
     const email = String(body.email ?? "").trim().toLowerCase();
+
     const purpose: ResendPurpose =
       body.purpose === "RESET_PASSWORD" ? "RESET_PASSWORD" : "VERIFY_EMAIL";
 
@@ -16,6 +22,23 @@ export async function POST(req: Request) {
       return NextResponse.json(
         { error: "Masukkan alamat email yang valid." },
         { status: 400 }
+      );
+    }
+
+    // RATE LIMIT RESEND CODE
+    const ip = getClientIp(req);
+    const rl = checkRateLimit({
+      key: `otp:resend-code:${ip}:${email}`,
+      limit: 5,
+      windowMs: 10 * 60 * 1000,
+    });
+
+    if (!rl.allowed) {
+      return NextResponse.json(
+        {
+          error: `Terlalu banyak permintaan kode. Tunggu ${rl.retryAfterSeconds} detik lalu coba lagi.`,
+        },
+        { status: 429 }
       );
     }
 

@@ -1,7 +1,12 @@
+
 import { NextResponse } from "next/server";
 import { db } from "@/lib/db";
-import { generateSixDigitCode, hashOtpCode } from "@/lib/auth/session";
+import {
+  generateSixDigitCode,
+  hashOtpCode,
+} from "@/lib/auth/session";
 import { sendSixDigitCodeEmail } from "@/lib/auth/mailer";
+import { getClientIp, checkRateLimit } from "@/lib/rate-limit";
 
 export async function POST(req: Request) {
   try {
@@ -12,6 +17,23 @@ export async function POST(req: Request) {
       return NextResponse.json(
         { error: "Masukkan alamat email yang valid." },
         { status: 400 }
+      );
+    }
+
+    // RATE LIMIT FORGOT PASSWORD
+    const ip = getClientIp(req);
+    const rl = checkRateLimit({
+      key: `otp:forgot-password:${ip}:${email}`,
+      limit: 5,
+      windowMs: 10 * 60 * 1000,
+    });
+
+    if (!rl.allowed) {
+      return NextResponse.json(
+        {
+          error: `Terlalu banyak permintaan kode. Tunggu ${rl.retryAfterSeconds} detik lalu coba lagi.`,
+        },
+        { status: 429 }
       );
     }
 
