@@ -1,3 +1,4 @@
+
 generator client {
   provider = "prisma-client-js"
 }
@@ -120,8 +121,24 @@ model User {
   moderationActions ModerationLog[]    @relation("AdminModeration")
   moderatedTarget   ModerationLog[]    @relation("TargetUserModeration")
 
+  // Progres belajar permanen per akun
+  studyProgress     StudyProgress?
+
   @@index([totalXp(sort: Desc)])
   @@index([role])
+}
+
+model StudyProgress {
+  id                String   @id @default(cuid())
+  userId            String   @unique
+  xpPoints          Int      @default(0)
+  solvedQuestionIds Json     @default("[]")
+  materialsJson     Json     @default("[]")
+  modulesJson       Json     @default("[]")
+  avatarUrl         String?
+  updatedAt         DateTime @updatedAt
+
+  user              User     @relation(fields: [userId], references: [id], onDelete: Cascade)
 }
 
 model Roadmap {
