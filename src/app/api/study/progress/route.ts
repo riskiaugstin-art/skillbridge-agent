@@ -98,8 +98,11 @@ export async function PUT(req: Request) {
   } catch (err) {
     console.error("PUT /api/study/progress error:", err);
     return NextResponse.json(
-      { error: "Gagal menyimpan progres belajar." },
-      { status: 500 }
+      {
+        error:
+          "Gagal menyimpan progres ke database. Pastikan tabel StudyProgress sudah di-push (npx prisma db push).",
+      },
+      { status: 503 }
     );
   }
 }

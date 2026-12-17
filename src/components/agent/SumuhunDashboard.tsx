@@ -237,21 +237,29 @@ export function SumuhunDashboard({
 
     const controller = new AbortController();
     const timeoutId = window.setTimeout(() => {
-      void fetch("/api/study/progress", {
-        method: "PUT",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(payload),
-        signal: controller.signal,
-      }).then((response) => {
-        if (!response.ok) {
-          throw new Error(`PUT /api/study/progress gagal (${response.status}).`);
+      void (async () => {
+        try {
+          const response = await fetch("/api/study/progress", {
+            method: "PUT",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(payload),
+            signal: controller.signal,
+          });
+
+          if (!response.ok) {
+            const errData = await response.json().catch(() => ({}));
+            console.warn(
+              "Simpan progres tertunda:",
+              errData.error || response.status
+            );
+          }
+        } catch (err) {
+          if (!(err instanceof Error && err.name === "AbortError")) {
+            console.warn("Jaringan saat simpan progres:", err);
+          }
         }
-      }).catch((err) => {
-        if (!(err instanceof Error && err.name === "AbortError")) {
-          console.error("Gagal menyinkronkan progres belajar:", err);
-        }
-      });
-    }, 250);
+      })();
+    }, 400);
 
     return () => {
       window.clearTimeout(timeoutId);

@@ -24,6 +24,7 @@ export function StudyQuizEngine({
   const [quizType, setQuizType] = useState<QuizType>("mini_quiz");
   const [questionCount, setQuestionCount] = useState<number>(5);
   const [selectedIds, setSelectedIds] = useState<string[]>([]);
+  const [focusSelection, setFocusSelection] = useState<string>("ALL_MIXED");
 
   const [questions, setQuestions] = useState<GeneratedQuestion[]>([]);
   const [currentIdx, setCurrentIdx] = useState<number>(0);
@@ -46,11 +47,49 @@ export function StudyQuizEngine({
   const [pastedDetected, setPastedDetected] = useState(false);
   const [questionStartMs, setQuestionStartMs] = useState<number>(Date.now());
 
+  // Pelacak hasil untuk satu sesi latihan
+  const [sessionStartMs, setSessionStartMs] = useState<number | null>(null);
+  const [answeredCount, setAnsweredCount] = useState(0);
+  const [correctCount, setCorrectCount] = useState(0);
+  const [sessionEarnedXp, setSessionEarnedXp] = useState(0);
+  const [completedSummary, setCompletedSummary] = useState<{
+    accuracyPct: number;
+    totalSeconds: number;
+    earnedXp: number;
+    totalQuestions: number;
+  } | null>(null);
+
   useEffect(() => {
-    if (materials.length > 0 && selectedIds.length === 0) {
-      setSelectedIds([materials[0].id]);
+    if (materials.length === 0) {
+      setSelectedIds([]);
+      return;
     }
-  }, [materials, selectedIds.length]);
+
+    if (focusSelection === "ALL_MIXED") {
+      setMode("mixed");
+      setSelectedIds(materials.map((m) => m.id));
+      return;
+    }
+
+    if (focusSelection === "SELECTED_MIXED") {
+      setMode("mixed");
+      setSelectedIds((prev) => {
+        const validIds = prev.filter((id) => materials.some((m) => m.id === id));
+        return validIds.length > 0 ? validIds : [materials[0].id];
+      });
+      return;
+    }
+
+    if (materials.some((m) => m.id === focusSelection)) {
+      setMode("focus");
+      setSelectedIds([focusSelection]);
+      return;
+    }
+
+    setFocusSelection("ALL_MIXED");
+    setMode("mixed");
+    setSelectedIds(materials.map((m) => m.id));
+  }, [materials, focusSelection]);
 
   useEffect(() => {
     function handleVisibility() {
@@ -91,6 +130,11 @@ export function StudyQuizEngine({
     setQuestions([]);
     setCurrentIdx(0);
     resetQuestionSignals();
+    setSessionStartMs(null);
+    setAnsweredCount(0);
+    setCorrectCount(0);
+    setSessionEarnedXp(0);
+    setCompletedSummary(null);
 
     try {
       const res = await fetch("/api/study/quiz", {
@@ -113,7 +157,9 @@ export function StudyQuizEngine({
         ? (data.questions as GeneratedQuestion[])
         : [];
       setQuestions(list);
-      setQuestionStartMs(Date.now());
+      const startedAt = Date.now();
+      setSessionStartMs(startedAt);
+      setQuestionStartMs(startedAt);
     } catch (err) {
       setError(
         err instanceof Error ? err.message : "Terjadi kesalahan saat buat soal."
@@ -159,6 +205,33 @@ export function StudyQuizEngine({
       const earnedXp = Number(data.earnedXp ?? 0) || 0;
       const isCorrect = Boolean(data.isCorrect);
 
+      const nextAnsweredCount = answeredCount + 1;
+      const nextCorrectCount = correctCount + (isCorrect ? 1 : 0);
+      const nextSessionEarnedXp = sessionEarnedXp + earnedXp;
+
+      setAnsweredCount(nextAnsweredCount);
+      if (isCorrect) setCorrectCount(nextCorrectCount);
+      setSessionEarnedXp(nextSessionEarnedXp);
+
+      // Ringkasan dibuat setelah penilaian soal terakhir berhasil.
+      if (currentIdx + 1 >= questions.length) {
+        const finishedAt = Date.now();
+        const startedAt = sessionStartMs ?? finishedAt;
+
+        setCompletedSummary({
+          accuracyPct:
+            nextAnsweredCount > 0
+              ? Math.round((nextCorrectCount / nextAnsweredCount) * 100)
+              : 0,
+          totalSeconds: Math.max(
+            0,
+            Math.round((finishedAt - startedAt) / 1000)
+          ),
+          earnedXp: nextSessionEarnedXp,
+          totalQuestions: questions.length,
+        });
+      }
+
       setLastResult({
         isCorrect,
         earnedXp,
@@ -190,7 +263,7 @@ export function StudyQuizEngine({
   const activeQuestion = questions[currentIdx] || null;
 
   return (
-    <section className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
+    <section id="latihan-adaptif-xp-kuis" className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
       <div className="mb-4 flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-3">
         <div>
           <h2 className="text-base font-bold text-slate-900">
@@ -212,10 +285,49 @@ export function StudyQuizEngine({
       ) : (
         <>
           <form onSubmit={handleGenerateQuiz} className="space-y-4">
+            <div>
+              <label className="block text-xs font-semibold text-slate-700">
+                Fokus Modul Latihan
+              </label>
+              <select
+                value={focusSelection}
+                onChange={(e) => {
+                  const val = e.target.value;
+                  setFocusSelection(val);
+                  if (val === "ALL_MIXED") {
+                    setMode("mixed");
+                    setSelectedIds(materials.map((m) => m.id));
+                  } else if (val === "SELECTED_MIXED") {
+                    setMode("mixed");
+                    setSelectedIds((prev) =>
+                      prev.filter((id) => materials.some((m) => m.id === id))
+                    );
+                  } else {
+                    setMode("focus");
+                    setSelectedIds([val]);
+                  }
+                }}
+                className="mt-1 w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-xs text-slate-900 focus:border-[#0B5DAB] focus:outline-none"
+              >
+                <option value="ALL_MIXED">
+                  Campuran Semua Modul (Lintas Materi)
+                </option>
+                <option value="SELECTED_MIXED">
+                  Campuran Modul Terpilih
+                </option>
+                {materials.map((mat) => (
+                  <option key={mat.id} value={mat.id}>
+                    Fokus Modul: {mat.moduleName}
+                  </option>
+                ))}
+              </select>
+            </div>
+
             <div className="flex flex-wrap gap-2">
               <button
                 type="button"
                 onClick={() => {
+                  setFocusSelection(materials[0]?.id ?? "ALL_MIXED");
                   setMode("focus");
                   if (materials[0]) setSelectedIds([materials[0].id]);
                 }}
@@ -230,6 +342,7 @@ export function StudyQuizEngine({
               <button
                 type="button"
                 onClick={() => {
+                  setFocusSelection("ALL_MIXED");
                   setMode("mixed");
                   setSelectedIds(materials.map((m) => m.id));
                 }}
@@ -427,6 +540,59 @@ export function StudyQuizEngine({
                   </div>
                 )}
               </form>
+            </div>
+          )}
+
+          {completedSummary && (
+            <div
+              role="status"
+              className="relative mt-5 overflow-hidden rounded-2xl border border-[#0B5DAB]/30 bg-gradient-to-r from-[#0B5DAB]/10 via-sky-50 to-[#FF7A18]/10 p-5 shadow-sm"
+            >
+              {/* Efek gelombang indikator selesai */}
+              <div className="pointer-events-none absolute -right-6 -top-6 h-24 w-24 animate-ping rounded-full bg-[#0B5DAB]/15" />
+              <div className="pointer-events-none absolute -left-4 bottom-0 h-16 w-16 animate-pulse rounded-full bg-[#FF7A18]/15" />
+
+              <div className="relative z-10">
+                <div className="flex items-center gap-2">
+                  <span className="inline-block h-2.5 w-2.5 animate-ping rounded-full bg-emerald-500" />
+                  <span className="text-xs font-extrabold uppercase tracking-wider text-[#0B5DAB]">
+                    Sesi Soal Selesai
+                  </span>
+                </div>
+
+                <h3 className="mt-1 text-base font-extrabold text-slate-900">
+                  Ringkasan Hasil Latihan
+                </h3>
+
+                <div className="mt-3 grid grid-cols-1 gap-2.5 sm:grid-cols-3">
+                  <div className="rounded-xl border border-white/80 bg-white/90 p-3">
+                    <span className="block text-[11px] font-semibold text-slate-500">
+                      Akurasi
+                    </span>
+                    <span className="text-base font-black text-emerald-700">
+                      {completedSummary.accuracyPct}%
+                    </span>
+                  </div>
+
+                  <div className="rounded-xl border border-white/80 bg-white/90 p-3">
+                    <span className="block text-[11px] font-semibold text-slate-500">
+                      Total Waktu Pengerjaan
+                    </span>
+                    <span className="text-base font-black text-slate-900">
+                      {completedSummary.totalSeconds} detik
+                    </span>
+                  </div>
+
+                  <div className="rounded-xl border border-white/80 bg-white/90 p-3">
+                    <span className="block text-[11px] font-semibold text-slate-500">
+                      XP Didapat
+                    </span>
+                    <span className="text-base font-black text-[#FF7A18]">
+                      +{completedSummary.earnedXp} XP
+                    </span>
+                  </div>
+                </div>
+              </div>
             </div>
           )}
         </>
