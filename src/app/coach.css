@@ -1,0 +1,86 @@
+.mentorDesk {
+  display: grid;
+  gap: 16px;
+  border-top: 7px solid var(--blue);
+  overflow-wrap: anywhere;
+}
+.mentorIntro {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+.mentorIntro strong,
+.mentorFocus a {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: #075bb0;
+}
+.mentorIntro h2 {
+  margin: 4px 0;
+}
+.mentorFocus {
+  display: grid;
+  grid-template-columns: 1.35fr 1fr;
+  gap: 22px;
+  align-items: center;
+  padding: 18px;
+  background: #e2f3ff;
+  border-radius: 16px;
+}
+.mentorFocus progress {
+  width: 100%;
+  display: block;
+  height: 13px;
+  accent-color: #10746e;
+}
+.mentorFocus small {
+  display: block;
+  margin-top: 7px;
+  font-weight: 800;
+}
+.mentorReply {
+  white-space: pre-line;
+  background: #e0f8ea;
+  border-left: 4px solid #08756b;
+  padding: 16px;
+}
+.mentorDesk img {
+  flex: none;
+}
+@media (max-width: 680px) {
+  .mentorIntro {
+    align-items: start;
+    gap: 9px;
+  }
+  .mentorIntro img {
+    width: 46px;
+    height: 46px;
+  }
+  .mentorFocus {
+    grid-template-columns: 1fr;
+    gap: 6px;
+  }
+  .mentorDesk .btn,
+  .mentorDesk button {
+    width: 100%;
+  }
+  .mentorDesk {
+    min-width: 0;
+  }
+}
+
+.mentorDesk select,
+.mentorDesk input {
+  max-width: 100%;
+  min-width: 0;
+}
+.mentorDesk progress {
+  max-width: 100%;
+}
+.mentorDesk .row {
+  min-width: 0;
+}
+.mentorDesk p {
+  line-height: 1.55;
+}

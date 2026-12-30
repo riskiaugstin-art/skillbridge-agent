@@ -1,3 +1,4 @@
+import { guardWrite } from "@/lib/security/request";
 // src/app/api/study/progress/route.ts
 import { NextResponse } from "next/server";
 import { Prisma } from "@prisma/client";
@@ -44,6 +45,8 @@ export async function GET() {
 }
 
 export async function PUT(req: Request) {
+  const blocked = guardWrite(req, "json");
+  if (blocked) return blocked;
   try {
     const sessionUserId = await getSessionUserId();
     if (!sessionUserId) {

@@ -1,3 +1,4 @@
+import { guardWrite } from "@/lib/security/request";
 
 import { NextResponse } from "next/server";
 import { getSessionUserId } from "@/lib/auth/session";
@@ -254,6 +255,8 @@ async function validateQuestionsWithAi(
 }
 
 export async function POST(req: Request) {
+  const blocked = guardWrite(req, "json");
+  if (blocked) return blocked;
   try {
     const sessionUserId = await getSessionUserId();
 

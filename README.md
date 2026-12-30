@@ -1,36 +1,66 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# SUMUHUN
 
-## Getting Started
+Aplikasi belajar berbasis dokumen untuk siswa yang ingin mengubah hasil latihan menjadi jadwal perbaikan. [Situs](https://sumuhun.my.id) · [Demo agen](https://sumuhun.my.id/juri) · [Contoh soal](https://sumuhun.my.id/demo)
 
-First, run the development server:
+## Fitur utama
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+- Unggah modul, tinjau teks dan hasil OCR, setujui bahan latihan dan telusuri kutipan per halaman.
+- Latihan, pembahasan, XP, riwayat kesalahan dan rencana mingguan.
+- Asisten memeriksa latihan dan jadwal, memanggil Qwen lokal untuk memilih parameter sesi, lalu menunggu persetujuan sebelum menulis jadwal.
+- Rak Gratis dengan kontrol privasi, koleksi, ulasan, chat dan duel.
+
+## Teknologi dan prasyarat
+
+Next.js 16, React 19, TypeScript 5, Prisma 7, PostgreSQL, Supabase Storage, Tesseract.js, llama.cpp dan Qwen2.5-0.5B-Instruct. Versi terkunci ada di package-lock.json. Gunakan Node.js 24, npm, PostgreSQL 16 kosong untuk pengembangan, serta bucket Supabase privat untuk unggahan. Docker Compose opsional untuk model lokal dan hosting. Gunakan satu proses web untuk SSE, kuota sementara dan sesi demo.
+
+## Konfigurasi
+
+Salin hosting.env.example menjadi .env privat. Jangan memasukkan data produksi ke lingkungan uji.
+
+| Variabel | Pemakaian |
+|---|---|
+| DATABASE_URL | PostgreSQL milik lingkungan tersebut |
+| SESSION_SECRET | Rahasia acak unik, setidaknya 32 byte |
+| SUPABASE_URL, SUPABASE_SERVICE_ROLE_KEY | Penyimpanan privat, hanya di server |
+| APP_ORIGIN, FORCE_HTTPS, ALLOW_HTTP_SESSION, TRUST_PROXY | Origin dan sesi, percayai hanya proxy yang dikendalikan |
+| EMAIL_FROM, BREVO_API_KEY | Pengirim terverifikasi dan kunci pengiriman OTP |
+| GOOGLE_CLIENT_ID | Klien Google untuk origin aplikasi |
+| SUMUHUN_LOCAL_DOCKER | true untuk layanan mentor-local pada jaringan Docker |
+| DOCUMENT_WORKER_SINCE | Batas awal pekerjaan yang diproses worker |
+| GEMINI_API_KEY, GROQ_API_KEY, OPENROUTER_API_KEY | Integrasi daring opsional, periksa kuota dan izin pengiriman data |
+
+## Menjalankan
+
+Untuk pengembangan lokal langsung, gunakan APP_ORIGIN=http://localhost:3823, FORCE_HTTPS=false, ALLOW_HTTP_SESSION=true, TRUST_PROXY=false dan SUMUHUN_LOCAL_DOCKER=false. Jalankan dari akar repositori setelah konfigurasi siap.
+
+```sh
+npm ci
+npx prisma migrate deploy
+npm run dev -- -p 3823
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Jalankan `npm run worker` pada terminal kedua untuk mengolah berkas. Jalankan `npm run build` untuk memeriksa build produksi. Untuk hosting, atur origin HTTPS, nonaktifkan sesi HTTP, buat model tersedia di models/qwen.gguf, atur SUMUHUN_LOCAL_DOCKER=true dan jalankan layanan berikut dengan .env privat serta database yang sudah dimigrasikan.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+```sh
+docker compose --profile local-ai up -d --build web worker mentor-local
+```
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+Model [Qwen2.5-0.5B-Instruct-GGUF](https://huggingface.co/Qwen/Qwen2.5-0.5B-Instruct-GGUF) varian Q4_K_M disediakan terpisah. Untuk server llama.cpp lokal tanpa Docker, jalankan di loopback port 8091 dengan kunci yang sama seperti models/access.key. Jika model tidak merespons, antarmuka menandai penggunaan aturan cadangan.
 
-## Learn More
+## Contoh penggunaan dan akses demo
 
-To learn more about Next.js, take a look at the following resources:
+Buka [ruang juri](https://sumuhun.my.id/juri) tanpa akun, email atau kata sandi. Pilih tujuan, ajukan, lalu tolak untuk memeriksa bahwa jadwal tetap. Ulangi, setujui usulan, periksa sesi Selasa dan jawab soal. Sesi sintetis berada di memori server hingga 30 menit atau restart. Gunakan akun pribadi terverifikasi untuk alur dokumen lengkap. Aktifkan Plan setelah menyelesaikan latihan dari materi yang disetujui.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Pengujian
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+```sh
+node --conditions=react-server --import tsx --test tests/*.test.cjs
+node --import tsx scripts/test-lesson-cleaning.ts
+npx tsc --noEmit
+```
 
-## Deploy on Vercel
+Tes integrasi memerlukan Docker Linux dan image web yang telah dibangun. Jalankan `IMAGE=sumuhun:local bash scripts/test-mentor.sh` pada host uji. Untuk menguji model aktif, berikan QWEN_NETWORK berisi nama jaringan internal model. Pengujian memakai PostgreSQL sementara dan simulasi pengiriman email. Lihat [arsitektur dan batasan](docs/ARSITEKTUR.md).
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## Lisensi dan kredit
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Kode dan identitas SUMUHUN milik tim pembuat. Tidak ada lisensi penggunaan ulang kode tim yang diberikan melalui dokumen ini. Dependensi pihak ketiga tunduk pada lisensinya masing-masing. Lihat [daftar komponen](docs/KOMPONEN.md), pemberitahuan font di public dan kartu model Qwen. Bantuan ChatGPT/Codex mencakup implementasi, perbaikan, pengujian dan penyusunan dokumentasi. Tim perlu meninjau hasil dan mendeklarasikan kontribusi dalam dokumen lomba.

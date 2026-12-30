@@ -7,16 +7,27 @@
     "build": "next build",
     "start": "next start",
     "lint": "eslint",
-    "postinstall": "prisma skills sync || exit 0"
+    "postinstall": "prisma generate",
+    "worker": "node --env-file-if-exists=.env --conditions=react-server --import tsx src/lib/study/document-worker.ts"
   },
   "dependencies": {
     "@google/genai": "^3.9.0",
+    "@napi-rs/canvas": "^0.1.80",
     "@prisma/adapter-pg": "^7.10.1",
+    "@supabase/supabase-js": "^2.120.1",
+    "google-auth-library": "10.9.1",
     "lucide-react": "^1.91.0",
+    "mammoth": "^1.13.1",
     "next": "16.5.1",
+    "pdf-parse": "^2.4.5",
     "pg": "^8.23.1",
     "react": "19.3.1",
     "react-dom": "19.3.1",
+    "react-markdown": "^10.1.0",
+    "remark-gfm": "^4.0.1",
+    "server-only": "^0.0.1",
+    "sharp": "0.35.6",
+    "tesseract.js": "^7.0.0",
     "zod": "^4.6.7"
   },
   "devDependencies": {
@@ -31,6 +42,7 @@
     "eslint-config-next": "16.5.1",
     "prisma": "^7.10.1",
     "tailwindcss": "4.3.3",
+    "tsx": "^4.23.16",
     "typescript": "^5"
   }
 }

@@ -1,3 +1,4 @@
+import { guardWrite } from "@/lib/security/request";
 // src/app/api/study/grade/route.ts
 import { NextResponse } from "next/server";
 import { getSessionUserId } from "@/lib/auth/session";
@@ -32,6 +33,8 @@ function tokenOverlapScore(a: string, b: string): number {
 }
 
 export async function POST(req: Request) {
+  const blocked = guardWrite(req, "json");
+  if (blocked) return blocked;
   try {
     const sessionUserId = await getSessionUserId();
     if (!sessionUserId) {

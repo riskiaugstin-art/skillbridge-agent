@@ -77,6 +77,8 @@ enum ApprovalStatus {
 }
 
 model User {
+  savedModules ModuleSave[]
+  moduleReviews ModuleReview[]
   id                String             @id @default(cuid())
   email             String             @unique
   passwordHash      String?
@@ -109,6 +111,15 @@ model User {
   createdAt         DateTime           @default(now())
   updatedAt         DateTime           @updatedAt
 
+  posts CampusPost[]
+  comments CampusComment[]
+  likes CampusLike[]
+  following CampusFollow[] @relation("Source")
+  followers CampusFollow[] @relation("Target")
+  inbox CampusNotice[] @relation("Recipient")
+  actions CampusNotice[] @relation("Actor")
+  sent CampusMessage[] @relation("Sender")
+  received CampusMessage[] @relation("Receiver")
   roadmaps          Roadmap[]
   xpLogs            XpLog[]
   activityLogs      StudyActivityLog[]
@@ -123,6 +134,11 @@ model User {
 
   // Progres belajar permanen per akun
   studyProgress     StudyProgress?
+  studyDocuments    StudyDocument[]
+  attempts          StudyAttempt[]
+  learningData LearningData[]
+  challenges StudyDuel[] @relation("Challenger")
+  invitations StudyDuel[] @relation("Opponent")
 
   @@index([totalXp(sort: Desc)])
   @@index([role])
@@ -348,4 +364,290 @@ model ModerationLog {
   targetUser   User     @relation("TargetUserModeration", fields: [targetUserId], references: [id])
 
   @@index([targetUserId, createdAt])
+}
+
+enum StudyDocumentStatus {
+  UPLOADED
+  QUEUED
+  PROCESSING
+  READY
+  FAILED
+  ARCHIVED
+}
+
+enum DocumentJobStatus {
+  QUEUED
+  RUNNING
+  COMPLETED
+  FAILED
+  CANCELED
+}
+
+model StudyDocument {
+  saves ModuleSave[]
+  reviews ModuleReview[]
+  id            String              @id @default(cuid())
+  userId        String
+  isShared      Boolean             @default(false)
+  moduleName    String
+  title         String?
+  fileName      String
+  mimeType      String
+  fileSize      BigInt
+  sha256        String
+  storageBucket String              @default("study-documents")
+  storagePath   String              @unique
+  status        StudyDocumentStatus @default(UPLOADED)
+  pageCount     Int                 @default(0)
+  metadata      Json?
+  processedAt   DateTime?
+  deletedAt     DateTime?
+  createdAt     DateTime            @default(now())
+  updatedAt     DateTime            @updatedAt
+
+  user          User                @relation(fields: [userId], references: [id], onDelete: Cascade)
+  pages         DocumentPage[]
+  chunks        DocumentChunk[]
+  assets        DocumentAsset[]
+  analyses      DocumentAnalysis[]
+  jobs          DocumentJob[]
+
+  @@unique([userId, sha256])
+  @@index([userId, createdAt])
+  @@index([userId, status])
+}
+
+model DocumentPage {
+  id          String         @id @default(cuid())
+  documentId  String
+  pageNumber  Int
+  text        String         @db.Text
+  charCount   Int            @default(0)
+  metadata    Json?
+  createdAt   DateTime       @default(now())
+  updatedAt   DateTime       @updatedAt
+
+  document    StudyDocument  @relation(fields: [documentId], references: [id], onDelete: Cascade)
+  chunks      DocumentChunk[]
+  assets      DocumentAsset[]
+
+  @@unique([documentId, pageNumber])
+  @@index([documentId, pageNumber])
+}
+
+model DocumentChunk {
+  id             String         @id @default(cuid())
+  documentId     String
+  pageId         String?
+  chunkIndex     Int
+  pageStart      Int?
+  pageEnd        Int?
+  content        String         @db.Text
+  tokenCount     Int            @default(0)
+  metadata       Json?
+  createdAt      DateTime       @default(now())
+
+  document       StudyDocument  @relation(fields: [documentId], references: [id], onDelete: Cascade)
+  page           DocumentPage?  @relation(fields: [pageId], references: [id], onDelete: SetNull)
+
+  @@unique([documentId, chunkIndex])
+  @@index([documentId, pageStart, pageEnd])
+}
+
+model DocumentAsset {
+  id            String         @id @default(cuid())
+  documentId    String
+  pageId        String?
+  assetType     String
+  fileName      String
+  mimeType      String
+  fileSize      BigInt
+  storageBucket String         @default("study-documents")
+  storagePath   String         @unique
+  width         Int?
+  height        Int?
+  metadata      Json?
+  createdAt     DateTime       @default(now())
+
+  document      StudyDocument  @relation(fields: [documentId], references: [id], onDelete: Cascade)
+  page          DocumentPage?  @relation(fields: [pageId], references: [id], onDelete: SetNull)
+
+  @@index([documentId, pageId])
+}
+
+model DocumentAnalysis {
+  id           String         @id @default(cuid())
+  documentId   String
+  provider     String
+  model        String?
+  status       String         @default("COMPLETED")
+  isWinner     Boolean        @default(false)
+  durationMs   Int?
+  inputTokens  Int?
+  outputTokens Int?
+  resultJson   Json?
+  errorMessage String?        @db.Text
+  createdAt    DateTime       @default(now())
+
+  document     StudyDocument  @relation(fields: [documentId], references: [id], onDelete: Cascade)
+
+  @@index([documentId, createdAt])
+  @@index([documentId, isWinner])
+}
+
+model DocumentJob {
+  id           String         @id @default(cuid())
+  documentId   String
+  jobType      String
+  status       DocumentJobStatus @default(QUEUED)
+  attempts     Int            @default(0)
+  maxAttempts  Int            @default(3)
+  availableAt  DateTime       @default(now())
+  startedAt    DateTime?
+  completedAt  DateTime?
+  errorMessage String?        @db.Text
+  payload      Json?
+  createdAt    DateTime       @default(now())
+  updatedAt    DateTime       @updatedAt
+
+  document     StudyDocument  @relation(fields: [documentId], references: [id], onDelete: Cascade)
+
+  @@index([status, availableAt])
+  @@index([documentId, createdAt])
+}
+
+
+model StudyAttempt {
+ id String @id @default(cuid())
+ userId String
+ user User @relation(fields:[userId], references:[id], onDelete:Cascade)
+ mixed Boolean
+ questions Json
+ answers Json?
+ points Int @default(0)
+ createdAt DateTime @default(now())
+ finishedAt DateTime?
+ @@index([userId,finishedAt])
+}
+
+
+model CampusPost {
+  id String @id @default(cuid())
+  authorId String
+  author User @relation(fields:[authorId],references:[id],onDelete:Cascade)
+  body String @db.VarChar(500)
+  theme String @db.VarChar(12)
+  createdAt DateTime @default(now())
+  comments CampusComment[]
+  likes CampusLike[]
+  notices CampusNotice[]
+  @@index([createdAt])
+  @@index([authorId,createdAt])
+}
+model CampusComment {
+  id String @id @default(cuid())
+  postId String
+  post CampusPost @relation(fields:[postId],references:[id],onDelete:Cascade)
+  authorId String
+  author User @relation(fields:[authorId],references:[id],onDelete:Cascade)
+  body String @db.VarChar(350)
+  createdAt DateTime @default(now())
+  @@index([postId,createdAt])
+  @@index([authorId])
+}
+model CampusLike {
+  postId String
+  post CampusPost @relation(fields:[postId],references:[id],onDelete:Cascade)
+  userId String
+  user User @relation(fields:[userId],references:[id],onDelete:Cascade)
+  @@id([postId,userId])
+  @@index([userId])
+}
+model CampusFollow {
+  sourceId String
+  source User @relation("Source",fields:[sourceId],references:[id],onDelete:Cascade)
+  targetId String
+  target User @relation("Target",fields:[targetId],references:[id],onDelete:Cascade)
+  @@id([sourceId,targetId])
+  @@index([targetId])
+}
+model CampusNotice {
+  id String @id @default(cuid())
+  userId String
+  recipient User @relation("Recipient",fields:[userId],references:[id],onDelete:Cascade)
+  actorId String?
+  actor User? @relation("Actor",fields:[actorId],references:[id],onDelete:Cascade)
+  kind String @db.VarChar(24)
+  postId String?
+  post CampusPost? @relation(fields:[postId],references:[id],onDelete:Cascade)
+  detail String @db.VarChar(180)
+  createdAt DateTime @default(now())
+  readAt DateTime?
+  @@index([userId,createdAt])
+  @@index([userId,readAt])
+  @@index([actorId])
+  @@index([postId])
+}
+model CampusMessage {
+  id String @id @default(cuid())
+  senderId String
+  sender User @relation("Sender",fields:[senderId],references:[id],onDelete:Cascade)
+  receiverId String
+  receiver User @relation("Receiver",fields:[receiverId],references:[id],onDelete:Cascade)
+  body String @db.VarChar(1500)
+  theme String? @db.VarChar(12)
+  createdAt DateTime @default(now())
+  readAt DateTime?
+  clientId String
+  replyTo String?
+  reply CampusMessage? @relation("Replies",fields:[replyTo],references:[id],onDelete:SetNull)
+  replies CampusMessage[] @relation("Replies")
+  @@unique([senderId,clientId])
+  @@index([replyTo])
+  @@index([senderId,receiverId,createdAt])
+  @@index([receiverId,readAt,createdAt])
+}
+
+model LearningData {
+  userId String
+  slot String
+  data Json
+  version Int @default(1)
+  user User @relation(fields:[userId],references:[id],onDelete:Cascade)
+  @@id([userId,slot])
+}
+
+model StudyDuel {
+  id String @id @default(cuid())
+  fromId String
+  toId String
+  challenger User @relation("Challenger",fields:[fromId],references:[id],onDelete:Cascade)
+  opponent User @relation("Opponent",fields:[toId],references:[id],onDelete:Cascade)
+  questions Json
+  firstScore Int?
+  secondScore Int?
+  createdAt DateTime @default(now())
+  @@index([fromId,createdAt])
+  @@index([toId,createdAt])
+}
+
+model ModuleSave {
+  userId String
+  documentId String
+  user User @relation(fields:[userId],references:[id],onDelete:Cascade)
+  document StudyDocument @relation(fields:[documentId],references:[id],onDelete:Cascade)
+  @@id([userId,documentId])
+  @@index([documentId])
+}
+
+model ModuleReview {
+  userId String
+  documentId String
+  rating Int
+  body String @db.VarChar(500)
+  updatedAt DateTime @updatedAt
+  user User @relation(fields:[userId],references:[id],onDelete:Cascade)
+  document StudyDocument @relation(fields:[documentId],references:[id],onDelete:Cascade)
+  @@id([userId,documentId])
+  @@index([documentId,updatedAt])
 }

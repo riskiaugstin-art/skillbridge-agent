@@ -8,7 +8,7 @@ async function AuthContent({
   searchParams: Promise<{ mode?: string }>;
 }) {
   const params = await searchParams;
-  const initialMode = params.mode === "signup" ? "signup" : "login";
+  const initialMode = params.mode === "signup" || params.mode === "forgot" ? params.mode : "login";
   return <SumuhunAuthForm initialMode={initialMode} />;
 }
 

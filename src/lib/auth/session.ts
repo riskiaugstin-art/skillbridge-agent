@@ -1,5 +1,6 @@
 
 // src/lib/auth/session.ts
+import { db } from "@/lib/db";
 import crypto from "node:crypto";
 import { cookies } from "next/headers";
 
@@ -16,17 +17,19 @@ export type SessionPayload = {
 
 // --- SESSION SECRET ---
 
+const developmentSecret = crypto.randomBytes(32).toString("hex");
+
 function getSessionSecret(): string {
   const secret =
     process.env.SESSION_SECRET ||
     process.env.AUTH_SESSION_SECRET;
 
-  if (secret && secret.length >= 32) {
+  if (secret && secret.length >= 32 && !secret.startsWith("ganti-dengan-")) {
     return secret;
   }
 
   if (process.env.NODE_ENV !== "production") {
-    return "dev-only-sumuhun-secret-change-in-prod-2026-min32chars";
+    return developmentSecret;
   }
 
   throw new Error(
@@ -133,7 +136,7 @@ export function createSessionToken(
 export function verifySessionToken(
   token: string | undefined | null
 ): SessionPayload | null {
-  if (!token) return null;
+  if (!token || token.length > 2048) return null;
 
   const parts = token.split(".");
   if (parts.length !== 2) return null;
@@ -153,7 +156,7 @@ export function verifySessionToken(
     if (
       typeof parsed.userId !== "string" ||
       (parsed.role !== "USER" && parsed.role !== "ADMIN") ||
-      typeof parsed.exp !== "number"
+      !Number.isSafeInteger(parsed.exp) || !parsed.userId
     ) {
       return null;
     }
@@ -172,7 +175,14 @@ export async function getSession(): Promise<SessionPayload | null> {
   const cookieStore = await cookies();
   const rawToken = cookieStore.get(SESSION_COOKIE_NAME)?.value;
 
-  return verifySessionToken(rawToken);
+  const session = verifySessionToken(rawToken);
+  if (!session) return null;
+  const user = await db.user.findUnique({
+    where: { id: session.userId },
+    select: { role: true, isSuspended: true, emailVerifiedAt: true },
+  });
+  if (!user || user.isSuspended || !user.emailVerifiedAt) return null;
+  return { ...session, role: user.role === "ADMIN" ? "ADMIN" : "USER" };
 }
 
 export async function getSessionUserId(): Promise<string | null> {

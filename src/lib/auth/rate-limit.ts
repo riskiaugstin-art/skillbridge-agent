@@ -6,7 +6,15 @@ type RateEntry = {
 
 const rateStore = new Map<string, RateEntry>();
 
+setInterval(() => {
+  const now = Date.now();
+  for (const [key, entry] of rateStore) {
+    if (entry.resetAt <= now) rateStore.delete(key);
+  }
+}, 60000).unref();
+
 export function getClientIp(req: Request): string {
+  if (process.env.TRUST_PROXY !== "true") return "local";
   const forwarded = req.headers.get("x-forwarded-for");
   if (forwarded) {
     const first = forwarded.split(",")[0]?.trim();
@@ -22,6 +30,9 @@ export function checkRateLimit(options: {
   windowMs: number;
 }): { allowed: boolean; retryAfterSeconds: number } {
   const now = Date.now();
+  if (rateStore.size >= 10000 && !rateStore.has(options.key)) {
+    return { allowed: false, retryAfterSeconds: 60 };
+  }
   const current = rateStore.get(options.key);
 
   if (!current || current.resetAt <= now) {

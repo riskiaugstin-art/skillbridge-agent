@@ -1,4 +1,4 @@
-// src/lib/auth/mailer.ts
+import {checkRateLimit} from "./rate-limit";
 type SendCodeParams = {
   to: string;
   code: string;
@@ -15,13 +15,13 @@ function parseSender(rawFrom: string): { name: string; email: string } {
   }
   return {
     name: "SUMUHUN",
-    email: rawFrom.trim() || "btelegm@gmail.com",
+    email: rawFrom.trim(),
   };
 }
 
 function buildEmailContent(
   code: string,
-  purpose: "VERIFY_EMAIL" | "RESET_PASSWORD"
+  purpose: "VERIFY_EMAIL" | "RESET_PASSWORD",
 ) {
   if (purpose === "VERIFY_EMAIL") {
     return {
@@ -61,15 +61,17 @@ export async function sendSixDigitCodeEmail({
   code,
   purpose,
 }: SendCodeParams): Promise<void> {
-  const sender = parseSender(
-    process.env.EMAIL_FROM || "SUMUHUN <btelegm@gmail.com>"
-  );
+  if(!checkRateLimit({key:"outgoing:"+to.toLowerCase(),limit:5,windowMs:900000}).allowed ||
+     !checkRateLimit({key:"outgoing:global",limit:120,windowMs:86400000}).allowed)
+    throw new Error("Batas pengiriman email tercapai.");
+  const sender = parseSender(process.env.EMAIL_FROM || "");
   const content = buildEmailContent(code, purpose);
   const brevoApiKey = process.env.BREVO_API_KEY;
 
-  if (brevoApiKey) {
+  if (brevoApiKey && sender.email) {
     const res = await fetch("https://api.brevo.com/v3/smtp/email", {
       method: "POST",
+      signal: AbortSignal.timeout(12000),
       headers: {
         "api-key": brevoApiKey,
         "Content-Type": "application/json",
@@ -85,14 +87,8 @@ export async function sendSixDigitCodeEmail({
     });
 
     if (!res.ok) {
-      const errText = await res.text();
-      throw new Error(`Brevo API error (${res.status}): ${errText}`);
+      throw new Error("Brevo HTTP " + res.status);
     }
-    return;
-  }
-
-  if (process.env.NODE_ENV !== "production") {
-    console.log(`[SUMUHUN DEV MAIL | ${purpose}] -> ${to}: ${code}`);
     return;
   }
 

@@ -1,4 +1,4 @@
-// src/lib/security/file-scanner.ts
+
 export type FileScanResult =
   | { safe: true; ext: string; mimeType: string }
   | { safe: false; error: string; code: string };
@@ -11,12 +11,12 @@ const ALLOWED_EXTENSIONS = new Map<string, string>([
   [".log", "text/plain"],
   [".pdf", "application/pdf"],
   [
-    ".doc",
-    "application/msword",
-  ],
-  [
     ".docx",
     "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+  ],
+  [
+    ".pptx",
+    "application/vnd.openxmlformats-officedocument.presentationml.presentation",
   ],
   [".png", "image/png"],
   [".jpg", "image/jpeg"],
@@ -24,57 +24,27 @@ const ALLOWED_EXTENSIONS = new Map<string, string>([
 ]);
 
 const BLOCKED_EXTENSIONS = new Set([
-  ".exe",
-  ".dll",
-  ".bat",
-  ".cmd",
-  ".com",
-  ".msi",
-  ".scr",
-  ".pif",
-  ".vbs",
-  ".vbe",
-  ".js",
-  ".mjs",
-  ".cjs",
-  ".ts",
-  ".tsx",
-  ".jsx",
-  ".jse",
-  ".wsf",
-  ".wsh",
-  ".ps1",
-  ".sh",
-  ".bash",
-  ".php",
-  ".py",
-  ".rb",
-  ".pl",
-  ".jar",
-  ".apk",
-  ".dmg",
-  ".iso",
-  ".zip",
-  ".rar",
-  ".7z",
-  ".tar",
-  ".gz",
-  ".html",
-  ".htm",
-  ".svg",
-  ".xml",
+  ".exe", ".dll", ".bat", ".cmd", ".com", ".msi",
+  ".scr", ".pif", ".vbs", ".vbe", ".js", ".mjs",
+  ".cjs", ".ts", ".tsx", ".jsx", ".jse", ".wsf",
+  ".wsh", ".ps1", ".sh", ".bash", ".php", ".py",
+  ".rb", ".pl", ".jar", ".apk", ".dmg", ".iso",
+  ".zip", ".rar", ".7z", ".tar", ".gz", ".html",
+  ".htm", ".svg", ".xml",
 ]);
 
-const SUSPICIOUS_TEXT_PATTERNS: Array<{ pattern: RegExp; label: string }> = [
+const SUSPICIOUS_TEXT_PATTERNS: Array<{
+  pattern: RegExp;
+  label: string;
+}> = [
   { pattern: /<script[\s>]/i, label: "tag skrip aktif" },
   { pattern: /javascript\s*:/i, label: "URI skrip berbahaya" },
   {
-    pattern:
-      /powershell(\.exe)?\s+-(enc|encodedcommand|bypass|windowstyle)/i,
+    pattern: /powershell(\.exe)?\s+-(enc|encodedcommand|bypass|windowstyle)/i,
     label: "perintah PowerShell berisiko",
   },
   {
-    pattern: /\b(rm\s+-rf\s+\/|mkfs\.|dd\s+if=|format\s+[a-z]:)\b/i,
+    pattern: /(rm\s+-rf\s+\/|mkfs\.|dd\s+if=|format\s+[a-z]:)/i,
     label: "perintah destruktif sistem",
   },
   {
@@ -83,63 +53,64 @@ const SUSPICIOUS_TEXT_PATTERNS: Array<{ pattern: RegExp; label: string }> = [
   },
 ];
 
+const TEXT_EXTENSIONS = new Set([
+  ".txt",
+  ".md",
+  ".csv",
+  ".json",
+  ".log",
+]);
+
 function getExtension(fileName: string): string {
-  const idx = fileName.lastIndexOf(".");
-  if (idx === -1) return "";
-  return fileName.slice(idx).toLowerCase();
+  const normalized = fileName.replace(/\\/g, "/");
+  const baseName = normalized.split("/").pop() || "";
+  const idx = baseName.lastIndexOf(".");
+
+  if (idx <= 0) return "";
+
+  return baseName.slice(idx).toLowerCase();
 }
 
-function hasPdfHeader(buf: Buffer): boolean {
-  return buf.subarray(0, 5).toString("utf8") === "%PDF-";
+function hasPdfHeader(buffer: Buffer): boolean {
+  return buffer.subarray(0, 5).toString("ascii") === "%PDF-";
 }
 
-function hasPngHeader(buf: Buffer): boolean {
+function hasPngHeader(buffer: Buffer): boolean {
   return (
-    buf.byteLength >= 8 &&
-    buf[0] === 0x89 &&
-    buf[1] === 0x50 &&
-    buf[2] === 0x4e &&
-    buf[3] === 0x47 &&
-    buf[4] === 0x0d &&
-    buf[5] === 0x0a &&
-    buf[6] === 0x1a &&
-    buf[7] === 0x0a
+    buffer.length >= 8 &&
+    buffer[0] === 0x89 &&
+    buffer[1] === 0x50 &&
+    buffer[2] === 0x4e &&
+    buffer[3] === 0x47 &&
+    buffer[4] === 0x0d &&
+    buffer[5] === 0x0a &&
+    buffer[6] === 0x1a &&
+    buffer[7] === 0x0a
   );
 }
 
-function hasJpegHeader(buf: Buffer): boolean {
+function hasJpegHeader(buffer: Buffer): boolean {
   return (
-    buf.byteLength >= 3 &&
-    buf[0] === 0xff &&
-    buf[1] === 0xd8 &&
-    buf[2] === 0xff
+    buffer.length >= 3 &&
+    buffer[0] === 0xff &&
+    buffer[1] === 0xd8 &&
+    buffer[2] === 0xff
   );
 }
 
-function hasZipOrDocxHeader(buf: Buffer): boolean {
-  // DOCX adalah arsip ZIP (PK\x03\x04)
+function hasZipHeader(buffer: Buffer): boolean {
   return (
-    buf.byteLength >= 4 &&
-    buf[0] === 0x50 &&
-    buf[1] === 0x4b &&
-    buf[2] === 0x03 &&
-    buf[3] === 0x04
+    buffer.length >= 4 &&
+    buffer[0] === 0x50 &&
+    buffer[1] === 0x4b &&
+    buffer[2] === 0x03 &&
+    buffer[3] === 0x04
   );
 }
 
-function hasOleDocHeader(buf: Buffer): boolean {
-  // Legacy .doc (CFB / OLE compound file)
-  return (
-    buf.byteLength >= 8 &&
-    buf[0] === 0xd0 &&
-    buf[1] === 0xcf &&
-    buf[2] === 0x11 &&
-    buf[3] === 0xe0 &&
-    buf[4] === 0xa1 &&
-    buf[5] === 0xb1 &&
-    buf[6] === 0x1a &&
-    buf[7] === 0xe1
-  );
+function isValidUtf8(buffer: Buffer): boolean {
+  const decoded = buffer.toString("utf8");
+  return !decoded.includes("\uFFFD");
 }
 
 export async function scanUploadedStudyFile(
@@ -154,7 +125,7 @@ export async function scanUploadedStudyFile(
       safe: false,
       code: "MISSING_EXTENSION",
       error:
-        "File harus memiliki ekstensi valid (.pdf, .doc, .docx, .png, .jpg, .jpeg, .txt, .md, .csv).",
+        "File harus memiliki ekstensi valid (.pdf, .docx, .pptx, .png, .jpg, .jpeg, atau .txt).",
     };
   }
 
@@ -166,16 +137,27 @@ export async function scanUploadedStudyFile(
     };
   }
 
+  if (ext === ".doc") {
+    return {
+      safe: false,
+      code: "LEGACY_DOC_UNSUPPORTED",
+      error:
+        "Format Word lama (.doc) belum didukung. Simpan dokumen sebagai .docx atau PDF terlebih dahulu.",
+    };
+  }
+
   const mimeType = ALLOWED_EXTENSIONS.get(ext);
+
   if (!mimeType) {
     return {
       safe: false,
       code: "UNSUPPORTED_EXTENSION",
-      error: `Format ${ext} belum didukung. Gunakan PDF, Word (.doc/.docx), gambar (.png/.jpg/.jpeg), atau file teks (.txt/.md/.csv).`,
+      error:
+        `Format ${ext} belum didukung. Gunakan PDF, DOCX, PPTX, PNG, JPG, atau TXT.`,
     };
   }
 
-  if (buffer.byteLength === 0) {
+  if (buffer.length === 0) {
     return {
       safe: false,
       code: "EMPTY_FILE",
@@ -183,21 +165,22 @@ export async function scanUploadedStudyFile(
     };
   }
 
-  // Tolak Windows PE/EXE (MZ) dan Linux ELF di semua format
+  // Tolak Windows executable (MZ).
   if (
-    buffer.byteLength >= 2 &&
+    buffer.length >= 2 &&
     buffer[0] === 0x4d &&
     buffer[1] === 0x5a
   ) {
     return {
       safe: false,
       code: "EXECUTABLE_SIGNATURE",
-      error: "File ditolak karena terdeteksi header executable berbahaya.",
+      error: "File ditolak karena terdeteksi header executable.",
     };
   }
 
+  // Tolak Linux executable (ELF).
   if (
-    buffer.byteLength >= 4 &&
+    buffer.length >= 4 &&
     buffer[0] === 0x7f &&
     buffer[1] === 0x45 &&
     buffer[2] === 0x4c &&
@@ -210,12 +193,11 @@ export async function scanUploadedStudyFile(
     };
   }
 
-  // Validasi signature asli sesuai format
   if (ext === ".pdf" && !hasPdfHeader(buffer)) {
     return {
       safe: false,
       code: "INVALID_PDF_HEADER",
-      error: "File berekstensi .pdf tidak memiliki header PDF yang valid.",
+      error: "File berekstensi PDF tidak memiliki header PDF yang valid.",
     };
   }
 
@@ -223,36 +205,39 @@ export async function scanUploadedStudyFile(
     return {
       safe: false,
       code: "INVALID_PNG_HEADER",
-      error: "File berekstensi .png tidak valid atau rusak.",
+      error: "File PNG tidak valid atau rusak.",
     };
   }
 
-  if ((ext === ".jpg" || ext === ".jpeg") && !hasJpegHeader(buffer)) {
+  if (
+    (ext === ".jpg" || ext === ".jpeg") &&
+    !hasJpegHeader(buffer)
+  ) {
     return {
       safe: false,
       code: "INVALID_JPEG_HEADER",
-      error: "File berekstensi .jpg/.jpeg tidak valid atau rusak.",
+      error: "File JPG/JPEG tidak valid atau rusak.",
     };
   }
 
-  if (ext === ".docx" && !hasZipOrDocxHeader(buffer)) {
+  if (
+    (ext === ".docx" || ext === ".pptx") &&
+    !hasZipHeader(buffer)
+  ) {
     return {
       safe: false,
-      code: "INVALID_DOCX_HEADER",
-      error: "File .docx tidak valid.",
+      code:
+        ext === ".docx"
+          ? "INVALID_DOCX_HEADER"
+          : "INVALID_PPTX_HEADER",
+      error:
+        ext === ".docx"
+          ? "File DOCX tidak memiliki signature ZIP yang valid."
+          : "File PPTX tidak memiliki signature ZIP yang valid.",
     };
   }
 
-  if (ext === ".doc" && !hasOleDocHeader(buffer)) {
-    return {
-      safe: false,
-      code: "INVALID_DOC_HEADER",
-      error: "File .doc tidak valid.",
-    };
-  }
-
-  // Untuk file teks murni, tolak null-byte & pola skrip berbahaya
-  if ([".txt", ".md", ".csv", ".json", ".log"].includes(ext)) {
+  if (TEXT_EXTENSIONS.has(ext)) {
     if (buffer.includes(0x00)) {
       return {
         safe: false,
@@ -261,17 +246,43 @@ export async function scanUploadedStudyFile(
       };
     }
 
+    if (!isValidUtf8(buffer)) {
+      return {
+        safe: false,
+        code: "INVALID_TEXT_ENCODING",
+        error: "Encoding file teks tidak valid. Simpan file menggunakan UTF-8.",
+      };
+    }
+
     const textSample = buffer.toString("utf8").slice(0, 80000);
+
     for (const item of SUSPICIOUS_TEXT_PATTERNS) {
       if (item.pattern.test(textSample)) {
         return {
           safe: false,
           code: "SUSPICIOUS_CONTENT",
-          error: `File ditolak karena terdeteksi pola mencurigakan (${item.label}).`,
+          error:
+            `File ditolak karena terdeteksi pola mencurigakan (${item.label}).`,
+        };
+      }
+    }
+
+    if (ext === ".json") {
+      try {
+        JSON.parse(buffer.toString("utf8"));
+      } catch {
+        return {
+          safe: false,
+          code: "INVALID_JSON",
+          error: "Isi file JSON tidak valid.",
         };
       }
     }
   }
 
-  return { safe: true, ext, mimeType };
+  return {
+    safe: true,
+    ext,
+    mimeType,
+  };
 }

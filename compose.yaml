@@ -1,0 +1,32 @@
+name: sumuhun
+x-common: &common
+  image: sumuhun:local
+  build: .
+  env_file: .env
+  environment:
+    FORCE_HTTPS: "true"
+    ALLOW_HTTP_SESSION: "false"
+    PORT: "3000"
+services:
+  mentor-local:
+    healthcheck:
+      test: ["CMD", "curl", "-fsS", "http://127.0.0.1:8091/health"]
+      interval: 15s
+      start_period: 30s
+    image: ghcr.io/ggml-org/llama.cpp:server
+    profiles: ["local-ai"]
+    volumes: ["./models/qwen.gguf:/models/qwen.gguf:ro"]
+    command: ["-m","/models/qwen.gguf","-c","2048","-np","1","-t","2","--host","0.0.0.0","--port","8091"]
+    restart: unless-stopped
+  migrate:
+    <<: *common
+    command: ["node","node_modules/prisma/build/index.js","migrate","deploy"]
+    profiles: ["release"]
+  web:
+    <<: *common
+    ports: ["127.0.0.1:3000:3000"]
+    restart: unless-stopped
+  worker:
+    <<: *common
+    command: ["node","--conditions=react-server","--import","tsx","src/lib/study/document-worker.ts"]
+    restart: unless-stopped

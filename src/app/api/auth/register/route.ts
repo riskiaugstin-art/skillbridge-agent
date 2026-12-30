@@ -1,4 +1,4 @@
-
+import { guardWrite } from "@/lib/security/request";
 import { NextResponse } from "next/server";
 import { db } from "@/lib/db";
 import {
@@ -7,7 +7,7 @@ import {
   hashPassword,
 } from "@/lib/auth/session";
 import { sendSixDigitCodeEmail } from "@/lib/auth/mailer";
-import { getClientIp, checkRateLimit } from "@/lib/rate-limit";
+import { getClientIp, checkRateLimit } from "@/lib/auth/rate-limit";
 
 function buildBaseUsername(email: string, displayName: string): string {
   const prefix = email.split("@")[0] || displayName || "sumuhun_user";
@@ -23,27 +23,31 @@ function buildBaseUsername(email: string, displayName: string): string {
 }
 
 export async function POST(req: Request) {
+  const blocked = guardWrite(req, "auth");
+  if (blocked) return blocked;
   try {
     const body = await req.json();
 
     const displayName = String(body.displayName ?? body.name ?? "").trim();
-    const email = String(body.email ?? "").trim().toLowerCase();
+    const email = String(body.email ?? "")
+      .trim()
+      .toLowerCase();
     const password = String(body.password ?? "");
     const confirmPassword = String(
-      body.confirmPassword ?? body.passwordConfirmation ?? ""
+      body.confirmPassword ?? body.passwordConfirmation ?? "",
     );
 
     if (displayName.length < 2) {
       return NextResponse.json(
         { error: "Nama lengkap minimal 2 karakter." },
-        { status: 400 }
+        { status: 400 },
       );
     }
 
-    if (!email || !email.includes("@")) {
+    if (email.length>254 || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
       return NextResponse.json(
         { error: "Format email tidak valid." },
-        { status: 400 }
+        { status: 400 },
       );
     }
 
@@ -60,33 +64,36 @@ export async function POST(req: Request) {
         {
           error: `Terlalu banyak permintaan kode. Tunggu ${rl.retryAfterSeconds} detik lalu coba lagi.`,
         },
-        { status: 429 }
+        { status: 429 },
       );
     }
 
+    if (password.length > 128) return NextResponse.json({error:"Maksimal 128 karakter."},{status:400});
     if (password.length < 8) {
       return NextResponse.json(
         { error: "Password minimal 8 karakter." },
-        { status: 400 }
+        { status: 400 },
       );
     }
 
     if (password !== confirmPassword) {
       return NextResponse.json(
         { error: "Konfirmasi password tidak cocok." },
-        { status: 400 }
+        { status: 400 },
       );
     }
 
     const existingUser = await db.user.findUnique({
       where: { email },
-      select: { id: true },
+      select: { id: true, emailVerifiedAt: true },
     });
 
     if (existingUser) {
+      if (!existingUser.emailVerifiedAt)
+        return NextResponse.json({ needsVerification: true }, { status: 409 });
       return NextResponse.json(
         { error: "Email sudah terdaftar. Silakan login." },
-        { status: 409 }
+        { status: 409 },
       );
     }
 
@@ -115,8 +122,8 @@ export async function POST(req: Request) {
       await tx.roadmap.create({
         data: {
           userId: created.id,
-          title: "Roadmap Belajar SUMUHUN",
-          targetRole: "Full-Stack Developer",
+          title: "Rencana belajar",
+          targetRole: "Belajar mandiri",
           weeklyHoursTarget: 10,
         },
       });
@@ -124,11 +131,21 @@ export async function POST(req: Request) {
       return created;
     });
 
-    await sendSixDigitCodeEmail({
-      to: email,
-      code: verificationCode,
-      purpose: "VERIFY_EMAIL",
-    });
+    try {
+      await sendSixDigitCodeEmail({
+        to: email,
+        code: verificationCode,
+        purpose: "VERIFY_EMAIL",
+      });
+    } catch {
+      return NextResponse.json(
+        {
+          needsVerification: true,
+          message: "Akun dibuat. Email belum terkirim, pilih kirim ulang.",
+        },
+        { status: 503 },
+      );
+    }
 
     return NextResponse.json(
       {
@@ -137,13 +154,13 @@ export async function POST(req: Request) {
         userId: user.id,
         email: user.email,
       },
-      { status: 201 }
+      { status: 201 },
     );
   } catch (err) {
-    console.error("POST /api/auth/register error:", err);
+    console.error("POST /api/auth/register error:", err instanceof Error ? err.name : "unknown");
     return NextResponse.json(
       { error: "Gagal mendaftarkan akun baru." },
-      { status: 500 }
+      { status: 500 },
     );
   }
 }

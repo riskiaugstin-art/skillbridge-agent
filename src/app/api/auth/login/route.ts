@@ -1,19 +1,25 @@
+import { guardWrite } from "@/lib/security/request";
 // src/app/api/auth/login/route.ts
 import { NextResponse } from "next/server";
 import { db } from "@/lib/db";
-import { setSessionCookie, verifyPassword } from "@/lib/auth/session";
+import { completeLogin } from "@/lib/auth/identity";
+import { verifyPassword } from "@/lib/auth/session";
 import { checkRateLimit, getClientIp } from "@/lib/auth/rate-limit";
 
 export async function POST(req: Request) {
+  const blocked = guardWrite(req, "auth");
+  if (blocked) return blocked;
   try {
     const body = await req.json();
-    const email = String(body.email ?? "").trim().toLowerCase();
+    const email = String(body.email ?? "")
+      .trim()
+      .toLowerCase();
     const password = String(body.password ?? "");
 
-    if (!email || !password) {
+    if (!email || !password || email.length > 254 || password.length > 1024) {
       return NextResponse.json(
         { error: "Email dan password wajib diisi." },
-        { status: 400 }
+        { status: 400 },
       );
     }
 
@@ -24,12 +30,12 @@ export async function POST(req: Request) {
       windowMs: 15 * 60 * 1000,
     });
 
-    if (!rl.allowed) {
+    if (!rl.allowed || !checkRateLimit({ key: "account-login:" + email, limit: 15, windowMs: 900000 }).allowed) {
       return NextResponse.json(
         {
-          error: `Terlalu banyak percobaan login. Coba lagi dalam ${rl.retryAfterSeconds} detik.`,
+          error: `Terlalu banyak percobaan login. Coba lagi dalam ${rl.retryAfterSeconds || 900} detik.`,
         },
-        { status: 429 }
+        { status: 429 },
       );
     }
 
@@ -49,14 +55,14 @@ export async function POST(req: Request) {
     if (!user || !verifyPassword(password, user.passwordHash)) {
       return NextResponse.json(
         { error: "Email atau password salah." },
-        { status: 401 }
+        { status: 401 },
       );
     }
 
     if (user.isSuspended) {
       return NextResponse.json(
         { error: "Akun Anda sedang ditangguhkan." },
-        { status: 403 }
+        { status: 403 },
       );
     }
 
@@ -68,11 +74,11 @@ export async function POST(req: Request) {
           needsVerification: true,
           email: user.email,
         },
-        { status: 403 }
+        { status: 403 },
       );
     }
 
-    await setSessionCookie(user.id);
+    await completeLogin(user.id, "Email", req);
 
     return NextResponse.json({
       message: "Login berhasil.",
@@ -85,10 +91,10 @@ export async function POST(req: Request) {
       },
     });
   } catch (err) {
-    console.error("POST /api/auth/login error:", err);
+    console.error("POST /api/auth/login error:", err instanceof Error ? err.name : "unknown");
     return NextResponse.json(
       { error: "Terjadi kesalahan saat proses login." },
-      { status: 500 }
+      { status: 500 },
     );
   }
 }
