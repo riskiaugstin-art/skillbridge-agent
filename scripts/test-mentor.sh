@@ -24,6 +24,7 @@ JS
 docker run --rm -d --name agent-test-web --network sumu-agent-test -v "$work/mock.cjs:/mock.cjs:ro" -e NODE_OPTIONS=--require=/mock.cjs -e SUMUHUN_LOCAL_DOCKER=true -e BREVO_API_KEY=mock -e EMAIL_FROM=test@example.invalid -e DATABASE_URL=$url -e FORCE_HTTPS=false -e ALLOW_HTTP_SESSION=true -e SUPABASE_URL=https://test.invalid -e SUPABASE_SERVICE_ROLE_KEY=test -e SESSION_SECRET="$(openssl rand -hex 40)" "$image"
 if [ "${QWEN_NETWORK:-}" != "" ]; then docker network connect "$QWEN_NETWORK" agent-test-web; fi
 sleep 5
+docker cp scripts/prune-guests.cjs agent-test-web:/app/prune-guests.cjs
 docker exec -i agent-test-web node <<'JS'
 const {Client}=require("pg"),a=require("node:assert/strict"),fs=require("node:fs"),c=require("node:crypto");
 (async()=>{
@@ -72,6 +73,7 @@ a.equal((await home()).saved.length,0);
 await decide(run,"APPROVED");
 a.equal((await home()).saved[0].data[0].id,"sample");
 console.log("Practice -> focus -> session saved only after approval OK");
+const regular=cookie;
 const t=Date.now();
 const proposal=await call("juri",{action:"plan",goal:0});
 console.log("Judge",proposal.plan.engine,proposal.plan.topic.title, Date.now()-t,"ms");
@@ -86,6 +88,35 @@ const last=await call("juri",{action:"plan",goal:2});
 a.equal(last.plan.topic.title,"Modus");a.equal(last.plan.session.minutes,40);
 console.log("3 goals OK",next.plan.engine,last.plan.engine);
 console.log("Judge review, reject, new session, save and answer OK");
+cookie=regular;
+await call("campus?guest=1",{});a.ok(cookie===regular);
+cookie="";
+await call("campus?guest=1",{});
+const g=await home();a.match(g.user.id,/^guest_/);a.equal(g.user.isPublicProfile,false);a.ok(g.lessons[0].points.length);
+a.ok(g.recommendations.length);
+const guestDoc=g.lessons[0].id;
+await call("campus?guest=1",{});a.equal((await home()).user.id,g.user.id);
+await call("campus",{action:"visibility",id:guestDoc,shared:true,rights:true},403);
+const read=path=>fetch(api+path,{headers:{cookie}});
+a.equal((await read("campus?file="+guestDoc)).status,200);
+a.equal((await read("campus?shelf=")).status,403);
+a.ok([401,403].includes((await read("community?view=counts")).status));
+a.equal((await read("community/live")).status,401);
+const gr=await request("Ubah target menjadi 6 jam");
+await decide(gr,"APPROVED");a.equal((await home()).agent.roadmap.weeklyHoursTarget,6);
+const qa=await call("campus",{action:"start",total:1,picks:[{id:guestDoc,points:[0],count:1}],typed:true});
+await call("campus",{action:"finish",id:qa.id,answers:["median"]});
+await call("auth/logout",{});a.equal((await read("campus")).status,401);
+await call("campus?guest=1",{});a.notEqual((await home()).user.id,g.user.id);
+a.equal((await read("campus?file="+guestDoc)).status,404);
+a.equal((await read("campus?file=sample")).status,404);
+console.log("Guest isolation, community denial, practice, scheduling, logout and member preservation OK");
+const fresh=(await home()).user.id;
+await db.query('UPDATE "User" SET "createdAt"=now()-interval \'3 hours\' WHERE id=$1',[g.user.id]);
+require("node:child_process").execFileSync("node",["prune-guests.cjs","--apply"]);
+const remaining=(await db.query('SELECT id FROM "User"')).rows.map(u=>u.id);
+a.ok(!remaining.includes(g.user.id)&&remaining.includes(fresh)&&remaining.includes(uid));
+console.log("Only expired guest removed OK");
 await db.end();
 })().catch(e=>{console.error(e.message,e.stack?.split("\n")[1]);process.exit(1)});
 JS

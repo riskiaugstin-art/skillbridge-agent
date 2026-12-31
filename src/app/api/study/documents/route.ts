@@ -5,7 +5,7 @@ import { getSession } from "@/lib/auth/session";
 
 export async function GET() {
   try {
-    const session = await getSession();
+    const session = await getSession(true);
 
     if (!session?.userId) {
       return NextResponse.json(

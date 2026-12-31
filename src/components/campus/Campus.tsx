@@ -24,6 +24,7 @@ export default function Campus({ initial }: { initial: Home }) {
   const [focus, setFocus] = useState<string[]>([]);
   const [page, id, index] = route.split("/");
   const { user, lessons, last } = data;
+  const guest=user.id.startsWith("guest_");
   const videoKey = "video:" + user.id;
   const { setFriend } = model;
   useEffect(() => {
@@ -101,7 +102,7 @@ export default function Campus({ initial }: { initial: Home }) {
     run(async () => {
       if (!(await fetch("/api/auth/logout", { method: "POST" })).ok)
         throw Error("Coba keluar lagi.");
-      location.replace("/auth");
+      location.replace(guest?"/":"/auth");
     });
   function screen() {
     if (data.light && needsText)
@@ -192,14 +193,14 @@ export default function Campus({ initial }: { initial: Home }) {
           add={page === "tambah-video"}
         />
       );
-    if (page === "battle") return <Setup key={id} peer={id} player={user} />;
+    if (page === "battle") return <Setup key={id} peer={id} player={guest?undefined:user} />;
     if (page === "lawan") return <Waiting />;
     if (page === "duel")
       return <Duel storageKey={"duel:" + user.id + data.week} />;
     if (page === "hasil-battle")
       return <BattleResult storageKey={"duel:" + user.id + data.week} />;
     if (["beranda", "diskusi", "chat", "teman-belajar"].includes(page))
-      return <Social page={page} me={user.id} id={id} origin={index} />;
+      return guest?<Community page={page==="diskusi"?"beranda":page==="teman-belajar"?"pengguna":page} weekXP={data.activity.reduce((n,d)=>n+d.xp,0)} origin={index}/>:<Social page={page} me={user.id} id={id} origin={index} />;
     if (
       [
         "contoh",
@@ -251,11 +252,13 @@ export default function Campus({ initial }: { initial: Home }) {
     <Demo.Provider
       value={{
         ...model,
+        guest,
         profile: user,
         xp: user.xp,
       }}
     >
       <Shell page={page} logout={logout}>
+        {guest&&<div className="guestStrip"><span><b>Tamu · 2 jam</b> Data contoh dan teman bot. Progres sementara.</span><a href="/auth">Masuk</a></div>}
         {error && page !== "tinjau" && (
           <p role="alert" className="warn">
             {error}

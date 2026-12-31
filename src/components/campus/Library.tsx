@@ -17,7 +17,7 @@ import {
 } from "lucide-react";
 import type { Lesson } from "@/lib/study/practice";
 import type { Home } from "@/lib/study/campus";
-import { go } from "./model";
+import { catalog,friends,go } from "./model";
 import { api, type Task } from "./Study";
 import { Tabs } from "./ui";
 const status = [
@@ -135,6 +135,7 @@ export function Library({
     [file, select] = useState<File>(),
     [drag, hover] = useState(false),
     [loading, mark] = useState("");
+  const guest=data.user.id.startsWith("guest_");
   const [sharing,share]=useState<File>();
   const [consent,agree]=useState<File>();
   const [preview,previewAt]=useState(0);
@@ -382,7 +383,7 @@ export function Library({
           {l.status==="PROCESSING"?"Sedang membaca file…":data.light?status.find(([key])=>key===l.status)?.[1]:l.points.length+" poin"}
         </small>
       </div>
-      {(review||l.isShared)&&<button disabled={busy||(!l.isShared&&!data.user.isPublicProfile)} onClick={()=>{
+      {!guest&&(review||l.isShared)&&<button disabled={busy||(!l.isShared&&!data.user.isPublicProfile)} onClick={()=>{
  if(!l.isShared&&!window.confirm("Bagikan "+l.fileName+"? Semua anggota bisa mengunduh file asli. Pastikan kamu punya izin dan tidak ada data pribadi. Salinan yang sudah diunduh tidak bisa ditarik."))return;
  run(async()=>{await api({action:"visibility",id:l.id,shared:!l.isShared,rights:!l.isShared});await reload()})
  }}>{l.isShared?"Jadikan privat":data.user.isPublicProfile?"Bagikan gratis":"Profil privat"}</button>}
@@ -434,14 +435,17 @@ export function Library({
           ["upload", "Upload"],
         ]}
       />
-      {chosen==="gratis"?<Shelf/>:page === "upload" ? (
+      {chosen==="gratis"?guest?<section className="sea stack"><h2>Rak Gratis · Bot</h2>{catalog.map((lesson,i)=>{
+        const text=lesson.points.map(p=>p.name+"\n"+p.detail+" "+p.example).join("\n\n");
+        return <article className="paper stack" key={lesson.title}><h3>{lesson.title}</h3><span>{friends[i%friends.length].name} · Bot</span><div className="row wrap"><button className="yellow" disabled={busy} onClick={()=>send(new File([text],lesson.title+".txt",{type:"text/plain"}))}>Simpan ke materi</button><a className="btn" download={lesson.title+".txt"} href={"data:text/plain;charset=utf-8,"+encodeURIComponent(text)}>Unduh</a></div></article>
+      })}</section>:<Shelf/>:page === "upload" ? (
         <section className="sea stack">
           <h1>Unggah materi</h1>
           <p>
             Setelah diunggah, dokumen masuk antrean pemrosesan dan dapat dikirim
             ke penyedia AI. Periksa hasil bacaan sebelum mulai latihan.
           </p>
-          {data.ai && <label className="tick row">
+          {!guest&&data.ai && <label className="tick row">
             <input type="checkbox" checked={visual} onChange={event => enableVisual(event.target.checked)} />
             Izinkan Gemini membaca gambar dan grafik (hingga 4 halaman PDF atau satu foto). Jika layanan visual tidak tersedia, analisis memakai teks.
           </label>}
@@ -475,18 +479,18 @@ export function Library({
             />
             <div className="bluePanel stack">
               <h2>Detail modul</h2>
-              <label>Akses modul
+              {guest?<p>Privat · Maksimal 3 unggahan, masing-masing 5 MB. Hindari data pribadi.</p>:<label>Akses modul
               <select disabled={!file||busy} value={file&&sharing===file?"public":"private"} onChange={e=>{share(e.target.value==="public"?file:undefined);agree(undefined)}}>
               <option value="private">Privat - hanya saya</option>
               <option value="public" disabled={!data.user.isPublicProfile}>Publik - Rak Gratis dan profil</option>
-              </select></label>
-              {!data.user.isPublicProfile&&<p>Aktifkan profil publik untuk berbagi.</p>}
+              </select></label>}
+              {!guest&&!data.user.isPublicProfile&&<p>Aktifkan profil publik untuk berbagi.</p>}
               {file&&sharing===file&&<label><input type="checkbox" checked={consent===file} onChange={e=>agree(e.target.checked?file:undefined)}/> Saya berhak membagikan file ini. Setelah saya setujui, semua anggota bisa mengunduh file asli beserta namanya. Salinan yang sudah diunduh tidak bisa ditarik.</label>}
               <p>{file ? file.name : "Nama modul mengikuti nama file."}</p>
               <small>
                 {file
                   ? (file.size / 1024 / 1024).toFixed(2) + " MB"
-                  : "PDF, DOCX, TXT, MD, JPG atau PNG · Maks. 20 MB"}
+                  : guest?"PDF, DOCX, TXT, MD, JPG atau PNG · Maks. 5 MB":"PDF, DOCX, TXT, MD, JPG atau PNG · Maks. 20 MB"}
               </small>
               <button
                 className="yellow"

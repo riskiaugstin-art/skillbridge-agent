@@ -25,7 +25,7 @@ import {
 import { computeRankFromXp, SUMUHUN_TIERS } from "@/lib/study/rank-system";
 import type { Home } from "@/lib/study/campus";
 import { Modal, Photo, Progress, Rank } from "./ui";
-import { fmt, go } from "./model";
+import { friends, useApp, fmt, go } from "./model";
 
 const short = ["Sen", "Sel", "Rab", "Kam", "Jum", "Sab", "Min"];
 export function Banner({ data, plan = false }: { data: Home; plan?: boolean }) {
@@ -129,9 +129,11 @@ export function Banner({ data, plan = false }: { data: Home; plan?: boolean }) {
 export function Board({ data, page }: { data: Home; page: string }) {
   const { user: u, last, lessons } = data,
     rank = computeRankFromXp(u.xp);
-  const { data: links } = useLive<{
+  const {guest,following}=useApp();
+  const { data: counts } = useLive<{
     _count: { followers: number; following: number };
-  }>("counts");
+  }>(guest?"":"counts");
+  const links=guest?{_count:{followers:friends.length,following:following.length}}:counts;
   const close = () => go("profil");
   const level = Math.floor(u.xp / 1000);
   const next = rank.subDivisionMaxXp;
@@ -305,7 +307,7 @@ export function Board({ data, page }: { data: Home; page: string }) {
               </a>
             </div>
           ) : page === "teman" || page === "mengikuti" ? (
-            <Connections me={u.id} following={page === "mengikuti"} />
+            guest?<div className="stack">{friends.map((f,i)=>page==="teman"||following.includes(i)?<a key={i} className="btn" href={"#pengguna/"+i}>{f.name} · Bot</a>:null)}</div>:<Connections me={u.id} following={page === "mengikuti"} />
           ) : page === "koleksi" ? (
             <div className="stack bluePanel">
               {lessons.length === 0 && <p>Belum ada file.</p>}

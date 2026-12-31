@@ -10,7 +10,7 @@ import {
   Trophy,
   Zap,
 } from "lucide-react";
-import { fmt, rankOf, thresholds, tiers, go, useApp } from "./model";
+import { friends, fmt, rankOf, thresholds, tiers, go, useApp } from "./model";
 import { Photo, Rank, Modal, Progress } from "./ui";
 
 type Player = {
@@ -183,6 +183,7 @@ function Rules({ xp }: { xp: number }) {
   );
 }
 export function XpArena({
+  weekXP,visit,write,
   showRules,
 }: {
   weekXP: number;
@@ -190,8 +191,8 @@ export function XpArena({
   write: (id: number) => void;
   showRules: boolean;
 }) {
-  const { xp, weekView, setWeekView } = useApp();
-  const { data, error } = useLive<
+  const { guest,profile,xp, weekView, setWeekView } = useApp();
+  const { data:live, error } = useLive<
     {
       id: string;
       name: string;
@@ -200,7 +201,8 @@ export function XpArena({
       xp: number;
       self: boolean;
     }[]
-  >("league&period=" + (weekView ? "week" : "all"), 30000);
+  >(guest?"":"league&period=" + (weekView ? "week" : "all"), 30000);
+  const data=guest?[...friends.map((f,i)=>({id:String(i),name:f.name+" · Bot",score:weekView?90-15*i:f.xp,xp:f.xp,self:false,place:0})),{id:"me",name:profile.name,score:weekView?weekXP:xp,xp,self:true,place:0}].sort((a,b)=>b.score-a.score).map((p,i)=>({...p,place:i+1})):live;
   if (!data)
     return (
       <div className="paper" role="status">
@@ -219,14 +221,14 @@ export function XpArena({
   const rank = rankOf(xp);
   const highest = xp >= thresholds.at(-1)!;
   const open = (id: number) =>
-    id < 0 ? go("profil") : go("teman-belajar/" + data[id].id + "/arena");
+    id < 0 ? go("profil") : guest?visit(Number(data[id].id)):go("teman-belajar/" + data[id].id + "/arena");
   return (
     <>
       <div className="clubHeading">
         <div>
           <h1>Arena XP</h1>
           <small>
-            Peringkat profil publik · Pilih teman untuk melihat profil.
+            {guest?"Klasemen tamu bersama bot":"Peringkat profil publik · Pilih teman untuk melihat profil."}
           </small>
         </div>
         <div className="scoreSwitcher" role="group" aria-label="Rentang XP">
@@ -282,7 +284,7 @@ export function XpArena({
                 ) : (
                   <button
                     className="leagueMail"
-                    onClick={() => go("chat/" + data[id].id)}
+                    onClick={() => guest?write(Number(data[id].id)):go("chat/" + data[id].id)}
                     title={"Kirim ucapan ke " + name}
                     aria-label={"Kirim ucapan ke " + name}
                   >

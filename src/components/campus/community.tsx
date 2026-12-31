@@ -705,9 +705,7 @@ export function Community({
                 </button>
                 {messages[friend]?.map((s, i) =>
                   typeof s === "string" ? (
-                    <p className="mine" key={i}>
-                      {s}
-                    </p>
+                    <div key={i}><p className="mine">{s}</p><p>{f.name} · Bot — {/duel|main|battle/i.test(s)?<a href="#battle">Yuk, pilih tier dan mulai duel!</a>:/materi|modul/i.test(s)?<a href="#materi/READY">Ayo baca modul di koleksi.</a>:<a href="#latihan">Sudah coba latihan hari ini?</a>}</p></div>
                   ) : (
                     <SentPost card={s} friend={friend} key={i} />
                   ),

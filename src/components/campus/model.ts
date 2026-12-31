@@ -270,6 +270,7 @@ export function useModel() {
   const [email, setEmail] = useState("dira@example.com");
   const lesson = lessons[active] ?? catalog[0];
   return {
+    guest:false,
     profile,
     setProfile,
     xp,

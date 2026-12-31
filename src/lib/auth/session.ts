@@ -5,6 +5,7 @@ import crypto from "node:crypto";
 import { cookies } from "next/headers";
 
 export const SESSION_COOKIE_NAME = "sb_session";
+const sessionAge=(id:string)=>id.startsWith("guest_")?7200:SESSION_MAX_AGE_SECONDS;
 const SESSION_MAX_AGE_SECONDS = 60 * 60 * 24 * 7; // 7 hari
 
 export type SessionRole = "USER" | "ADMIN";
@@ -124,7 +125,7 @@ export function createSessionToken(
   const payload: SessionPayload = {
     userId,
     role,
-    exp: Math.floor(Date.now() / 1000) + SESSION_MAX_AGE_SECONDS,
+    exp: Math.floor(Date.now() / 1000) + sessionAge(userId),
   };
 
   const encodedPayload = base64UrlEncode(JSON.stringify(payload));
@@ -171,22 +172,24 @@ export function verifySessionToken(
   }
 }
 
-export async function getSession(): Promise<SessionPayload | null> {
+export async function getSession(allowGuest=false): Promise<SessionPayload | null> {
   const cookieStore = await cookies();
   const rawToken = cookieStore.get(SESSION_COOKIE_NAME)?.value;
 
   const session = verifySessionToken(rawToken);
   if (!session) return null;
+  const guest=session.userId.startsWith('guest_');
+  if(guest&&!allowGuest)return null;
   const user = await db.user.findUnique({
     where: { id: session.userId },
     select: { role: true, isSuspended: true, emailVerifiedAt: true },
   });
-  if (!user || user.isSuspended || !user.emailVerifiedAt) return null;
+  if (!user || user.isSuspended || (guest ? user.emailVerifiedAt || user.role !== 'USER' : !user.emailVerifiedAt)) return null;
   return { ...session, role: user.role === "ADMIN" ? "ADMIN" : "USER" };
 }
 
-export async function getSessionUserId(): Promise<string | null> {
-  const session = await getSession();
+export async function getSessionUserId(allowGuest=false): Promise<string | null> {
+  const session = await getSession(allowGuest);
 
   return session?.userId ?? null;
 }
@@ -213,7 +216,7 @@ export async function setSessionCookie(
     sameSite: "lax",
     secure: useSecureCookie,
     path: "/",
-    maxAge: SESSION_MAX_AGE_SECONDS,
+    maxAge: sessionAge(userId),
   });
 }
 

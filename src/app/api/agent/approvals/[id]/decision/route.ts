@@ -13,7 +13,7 @@ const fail=(error:string,status:number)=>Response.json({error},{status});
 export async function POST(req:Request,ctx:{params:Promise<{id:string}>}){
   const blocked = guardWrite(req,"auth");
   if(blocked)return blocked;
-  const userId=await getSessionUserId();
+  const userId=await getSessionUserId(true);
   if(!userId)return fail("Masuk untuk memutuskan.",401);
   const {id}=await ctx.params;
   const decision=(await req.json().catch(()=>null))?.decision;

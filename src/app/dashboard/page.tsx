@@ -7,7 +7,7 @@ import Campus from "@/components/campus/Campus";
 
 async function StudentDashboard() {
   await connection();
-  const id = await getSessionUserId();
+  const id = await getSessionUserId(true);
   if (!id) redirect("/auth");
   return <Campus key={id} initial={await home(id,true)} />;
 }

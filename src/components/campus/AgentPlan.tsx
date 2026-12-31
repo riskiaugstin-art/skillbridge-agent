@@ -82,7 +82,7 @@ export function AgentPlan({
         </p>
       )}
       <div className="stack">
-        {!roadmap && <p className="paper">Buka Jadwal untuk menyusun rencana atau coba <a href="/juri">demo Asisten</a>.</p>}
+        {!roadmap && <p className="paper">Buka Jadwal untuk menyusun rencana sebelum memakai Asisten.</p>}
         {roadmap && (
           <section className="paper stack">
             <div className="row between wrap">

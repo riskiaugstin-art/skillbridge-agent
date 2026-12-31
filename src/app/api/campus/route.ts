@@ -1,3 +1,4 @@
+import {enterGuest} from "@/lib/study/guest";
 import { studyTool, toolInput } from "@/lib/study/tool";
 import { localBrief } from "@/lib/study/local-brief";
 import { checkRateLimit } from "@/lib/auth/rate-limit";
@@ -20,10 +21,12 @@ import { z } from "zod";
 const fail = (error: string, status = 400) =>
   Response.json({ error }, { status });
 export async function GET(req: Request) {
-  const userId = await getSessionUserId();
+  const userId = await getSessionUserId(true);
   if (!userId) return fail("Masuk kembali.", 401);
   const params = new URL(req.url).searchParams;
   const id = params.get("file");
+  const guest=userId.startsWith("guest_");
+  if(guest && (params.has("reviews")||params.has("shelf")))return fail("Rak tamu terpisah.",403);
   const shared = {
     ...documentScope, status: "READY" as const, isShared: true,
     user: { isPublicProfile: true, isSuspended: false, emailVerifiedAt: { not: null } },
@@ -68,9 +71,13 @@ export async function GET(req: Request) {
   }
   if (!id) return Response.json(await home(userId));
   const doc = await db.studyDocument.findFirst({
-    where: { id, OR: [{ userId, ...documentScope }, shared] },
+    where: { id, OR: [{ userId, ...documentScope }, ...(guest?[]:[shared])] },
   });
   if (!doc) return fail("Berkas tidak tersedia.", 404);
+  if(guest && doc.storagePath===userId+"/contoh.txt"){
+    const page=await db.documentPage.findFirstOrThrow({where:{documentId:doc.id}});
+    return new Response(page.text,{headers:{"Content-Type":"text/plain; charset=utf-8","Content-Disposition":"attachment; filename=Statistika.txt","Cache-Control":"no-store"}});
+  }
   const { data: file, error } = await supabaseAdmin.storage
     .from(doc.storageBucket)
     .download(doc.storagePath);
@@ -101,13 +108,15 @@ const quiz = z.object({
 export async function POST(req: Request) {
   const blocked = guardWrite(req, "json");
   if (blocked) return blocked;
-  const userId = await getSessionUserId();
+  if(new URL(req.url).searchParams.get("guest")==="1")return enterGuest(req);
+  const userId = await getSessionUserId(true);
   if (!userId) return fail("Sesi habis. Silakan masuk kembali.", 401);
   try {
     if (!req.headers.get("content-type")?.startsWith("application/json"))
       return fail("Gunakan JSON.", 415);
     const body = await req.json();
     const id = String(body.id || "");
+    if(userId.startsWith("guest_") && ["visibility","saveModule","reviewModule"].includes(body.action))return fail("Fitur publik membutuhkan akun.",403);
     switch (body.action) {
       case "brief": {
         const input=z.object({id:z.string().min(1).max(100),focus:z.number().int().nonnegative().nullable()}).parse(body);

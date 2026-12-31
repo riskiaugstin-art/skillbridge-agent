@@ -1,6 +1,6 @@
 # SUMUHUN
 
-Aplikasi belajar berbasis dokumen untuk siswa yang ingin mengubah hasil latihan menjadi jadwal perbaikan. [Situs](https://sumuhun.my.id) · [Demo agen](https://sumuhun.my.id/juri) · [Contoh soal](https://sumuhun.my.id/demo)
+Aplikasi belajar berbasis dokumen untuk siswa yang ingin mengubah hasil latihan menjadi jadwal perbaikan. [Situs](https://sumuhun.my.id) · [Masuk sebagai tamu](https://sumuhun.my.id/demo)
 
 ## Fitur utama
 
@@ -11,7 +11,7 @@ Aplikasi belajar berbasis dokumen untuk siswa yang ingin mengubah hasil latihan 
 
 ## Teknologi dan prasyarat
 
-Next.js 16, React 19, TypeScript 5, Prisma 7, PostgreSQL, Supabase Storage, Tesseract.js, llama.cpp dan Qwen2.5-0.5B-Instruct. Versi terkunci ada di package-lock.json. Gunakan Node.js 24, npm, PostgreSQL 16 kosong untuk pengembangan, serta bucket Supabase privat untuk unggahan. Docker Compose opsional untuk model lokal dan hosting. Gunakan satu proses web untuk SSE, kuota sementara dan sesi demo.
+Next.js 16, React 19, TypeScript 5, Prisma 7, PostgreSQL, Supabase Storage, Tesseract.js, llama.cpp dan Qwen2.5-0.5B-Instruct. Versi terkunci ada di package-lock.json. Gunakan Node.js 24, npm, PostgreSQL 16 kosong untuk pengembangan, serta bucket Supabase privat untuk unggahan. Docker Compose opsional untuk model lokal dan hosting. Gunakan satu proses web untuk SSE, kuota sementara dan pembatasan unggahan tamu.
 
 ## Konfigurasi
 
@@ -49,7 +49,7 @@ Model [Qwen2.5-0.5B-Instruct-GGUF](https://huggingface.co/Qwen/Qwen2.5-0.5B-Inst
 
 ## Contoh penggunaan dan akses demo
 
-Buka [ruang juri](https://sumuhun.my.id/juri) tanpa akun, email atau kata sandi. Pilih tujuan, ajukan, lalu tolak untuk memeriksa bahwa jadwal tetap. Ulangi, setujui usulan, periksa sesi Selasa dan jawab soal. Sesi sintetis berada di memori server hingga 30 menit atau restart. Gunakan akun pribadi terverifikasi untuk alur dokumen lengkap. Aktifkan Plan setelah menyelesaikan latihan dari materi yang disetujui.
+Buka [dasbor tamu](https://sumuhun.my.id/demo) atau pilih Coba tanpa login. Buka Materi → Selesai untuk membaca contoh, Belajar untuk latihan dan duel bot, atau Plan → Asisten untuk mengajukan sesi. Tinjau lalu tolak atau setujui. Progres tamu sementara selama dua jam dan tidak berpindah ke akun terdaftar. Jika akun sudah aktif, dasbor akun itu dipertahankan.
 
 ## Pengujian
 

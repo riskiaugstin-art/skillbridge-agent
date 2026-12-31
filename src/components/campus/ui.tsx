@@ -208,7 +208,7 @@ export function Shell({
   logout: () => void;
   children: ReactNode;
 }) {
-  const { profile } = useApp();
+  const { profile,guest } = useApp();
   const group =
     navigation.find(
       (m) => m.id === page || m.pages.split(" ").includes(page),
@@ -218,7 +218,7 @@ export function Shell({
       <aside>
         <div className="suBrand">
           <Logo inside />
-          <BellMenu />
+          {guest?<a href="#chat" className="btn compact" aria-label="Chat bot">Bot</a>:<BellMenu />}
         </div>
         <div className="sidebar">
           <nav aria-label="Menu utama">

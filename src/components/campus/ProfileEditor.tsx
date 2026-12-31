@@ -91,7 +91,7 @@ export default function ProfileEditor({ user, busy, run, reload }: Props) {
             <textarea placeholder="Apa yang sedang kamu pelajari?" value={bio} onChange={e => setBio(e.target.value)} maxLength={280} rows={4} />
           </label>
           <div className="privacyBox">
-            <button role="switch" aria-checked={visible} aria-describedby="visibilityHint" type="button" onClick={() => setVisible(!visible)}>
+            <button disabled={user.id.startsWith("guest_")} role="switch" aria-checked={visible} aria-describedby="visibilityHint" type="button" onClick={() => setVisible(!visible)}>
               <PrivacyIcon /> Profil publik <i />
             </button>
             <p id="visibilityHint">{visible ? "Teman bisa menemukan profil dan kabarmu di komunitas serta melihat peringkatmu." : "Profil dan kabarmu disembunyikan dari daftar publik. Interaksi baru dinonaktifkan. Pesan dan notifikasi lama tetap ada."}</p>

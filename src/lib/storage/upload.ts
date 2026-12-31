@@ -24,7 +24,7 @@ export async function uploadStudyDocument({
   title,
 }: UploadStudyDocumentInput) {
   // 1. Periksa sesi login.
-  const session = await getSession();
+  const session = await getSession(true);
 
   if (!session) {
     throw new Error("Kamu harus login terlebih dahulu.");

@@ -11,7 +11,7 @@ const fail=(error:string,status=400)=>Response.json({error},{status});
 export async function POST(req:Request){
   const blocked = guardWrite(req,"auth");
   if(blocked)return blocked;
-  const userId=await getSessionUserId();
+  const userId=await getSessionUserId(true);
   if(!userId)return fail("Masuk untuk menjalankan asisten.",401);
   const input=z.object({goalPrompt:z.string().trim().min(3).max(500),roadmapId:z.string().max(100).optional()}).safeParse(await req.json().catch(()=>null));
   if(!input.success)return fail("Tulis tujuan belajar dengan 3–500 karakter.");

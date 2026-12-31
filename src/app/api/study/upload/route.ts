@@ -1,4 +1,5 @@
 import { getSessionUserId } from "@/lib/auth/session";
+import {checkRateLimit} from "@/lib/auth/rate-limit";
 import { guardWrite } from "@/lib/security/request";
 
 import { NextResponse } from "next/server";
@@ -12,8 +13,17 @@ export async function POST(request: Request) {
 
 
   try {
-    if (!(await getSessionUserId())) return NextResponse.json({ error: "Silakan masuk." }, { status: 401 });
+    const uid=await getSessionUserId(true);
+    if (!uid) return NextResponse.json({ error: "Silakan masuk." }, { status: 401 });
+    const guest=uid.startsWith("guest_");
+    if(guest&&!checkRateLimit({key:"guest-file:"+uid,limit:3,windowMs:7200000}).allowed)return NextResponse.json({error:"Batas unggahan tamu tercapai."},{status:429});
     const formData = await request.formData();
+    if(guest){
+      const upload=formData.get("file");
+      if(upload instanceof File&&upload.size>5242880)return NextResponse.json({error:"Ukuran maksimum tamu 5 MB."},{status:413});
+      formData.delete("visibility");
+      formData.delete("visual");
+    }
 
     const file = formData.get("file");
     const moduleName = String(formData.get("moduleName") ?? "").trim();

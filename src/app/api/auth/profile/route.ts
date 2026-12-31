@@ -10,7 +10,7 @@ export async function PATCH(req: Request) {
   const blocked = guardWrite(req, "profile");
   if (blocked) return blocked;
   try {
-    const id = await getSessionUserId();
+    const id = await getSessionUserId(true);
     if (!id) return fail("Silakan masuk terlebih dahulu.", 401);
     if (!checkRateLimit({ key: "profile:" + id, limit: 15, windowMs: 60000 }).allowed)
       return fail("Terlalu sering menyimpan. Coba lagi sebentar.", 429);
@@ -21,7 +21,7 @@ export async function PATCH(req: Request) {
     if (avatarUrl === null) return fail("Foto tidak valid. Pilih foto lain.", 400);
     const user = await db.user.update({
       where: { id, isSuspended: false },
-      data: { ...fields, avatarUrl },
+      data: { ...fields, avatarUrl, ...(id.startsWith('guest_')?{isPublicProfile:false}:{}) },
       select: { id: true, displayName: true },
     });
     return Response.json(user);

@@ -402,6 +402,7 @@ body:has(dialog[open]) {
     transform: translateY(0) scale(1);
   }
 }
+.guestStrip{display:flex;align-items:center;justify-content:space-between;gap:12px;background:#fff7d3;color:#122c4d;padding:10px 14px;border:2px solid #122c4d;border-radius:14px;font-size:14px;line-height:1.45}.guestStrip b{color:#08665d;margin-right:8px}.guestStrip a{color:#004dae;font-weight:900;text-decoration:underline}
 /* Public website */
 .landing {
   background: var(--teal);

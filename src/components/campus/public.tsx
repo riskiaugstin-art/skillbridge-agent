@@ -473,7 +473,7 @@ export function Landing() {
             {[
               [
                 "Bisa coba tanpa akun?",
-                "Bisa. Buka demo untuk membaca modul contoh, menjawab tiga soal, dan memeriksa hasil. Masuk untuk memakai berkas sendiri dan menyimpan progres.",
+                "Bisa. Pilih Coba tanpa login untuk membuka dasbor tamu selama dua jam. Kamu bisa latihan, mencoba Asisten dan duel dengan bot. Masuk untuk menyimpan progres jangka panjang.",
               ],
               [
                 "File apa yang bisa aku unggah?",

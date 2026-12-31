@@ -27,6 +27,6 @@ flowchart TD
 
 ## Ruang juri dan batasan
 
-GET dan POST /api/juri memakai tiga skenario sintetis dan fungsi pemilihan yang sama. Penyimpanan sementara di memori terpisah dari data peserta. Demo hanya mengubah sesi simulasi. Beberapa permintaan serentak untuk tujuan yang sama dapat berbagi satu inferensi. Rencana demo dapat hilang setelah restart. Dukungan beberapa replika memerlukan penyimpanan sesi, pembatas laju dan pengiriman acara bersama.
+/juri mengarah ke /demo. Caddy tidak meneruskan API juri lama. POST /api/campus?guest=1 menyiapkan pengguna sementara privat, contoh latihan, modul dan roadmap. Cookie sesi berlaku dua jam. Hanya rute belajar dan profil yang menerima sesi ini. Komunitas menggunakan bot di sisi klien. Mode tamu tidak mempunyai akses ke komunitas dan rak publik. Jika sudah ada sesi aktif, aplikasi mempertahankannya. Jalankan scripts/prune-guests.cjs secara berkala dengan konfigurasi aplikasi. Mode bawaan hanya menghitung kandidat. Opsi --apply membersihkan sesi tamu berusia lebih dari 130 menit yang tidak memiliki pekerjaan aktif.
 
 Qwen memilih kutipan sumber. Pemeriksaan kandidat dan bukti mengurangi fragmen administratif, tetapi akurasi scan, rumus, grafik dan simpulan tetap perlu diperiksa. Penentuan jawaban dan perubahan data berjalan di server. Data produksi, akun pribadi dan kredensial tidak diperlukan dalam demo.

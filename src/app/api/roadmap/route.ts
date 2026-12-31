@@ -7,7 +7,7 @@ export async function PATCH(req: Request) {
   const blocked = guardWrite(req, "json");
   if (blocked) return blocked;
   try {
-    const sessionUserId = await getSessionUserId();
+    const sessionUserId = await getSessionUserId(true);
     if (!sessionUserId) {
       return NextResponse.json(
         { error: "Sesi login tidak ditemukan. Silakan login terlebih dahulu." },
