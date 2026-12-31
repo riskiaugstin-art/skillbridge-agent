@@ -13,7 +13,11 @@ Katalog rintisan untuk ditinjau bersama guru. Setiap baris adalah satu bab, term
 
 Perkiraan 1.410–1.551 mengasumsikan seluruh 47 kategori diajarkan setiap tahun. Untuk menghitung kebutuhan, kumpulkan alur tujuan pembelajaran tiap sekolah, petakan kompetensi per fase, gabungkan bab bersama dan hitung bab khusus program satu per satu. Jadwal PKL dan muatan lokal mengikuti sekolah. Materi agama reguler saat ini baru memuat contoh PAI.
 
-Setiap bab menguji tiga konsep melalui arti, contoh dan situasi. Satu sesi memuat enam soal. Bank berisi 735 variasi berbasis konsep, 108 variasi berparameter dan 10 pertanyaan dari versi awal. Variasi dapat menguji gagasan yang sama. Uraian dibahas melalui contoh jawaban dan tidak dinilai otomatis.
+Target editorial 1.551 bab. Tersedia 59 bab pelajaran dan 10 pengantar bidang. Sisa target 1.482 bab. Ada 510 entri kamus yang dihitung per bab. Istilah bisa berulang dengan makna sesuai konteks.
+
+[Panduan Matematika fase E dan F, hlm. 23–24](https://repositori.kemendikdasmen.go.id/33608/1/5.%20Final%20Panduan%20Mata%20Pelajaran%20Matematika_12_09_2025_Revisi%203.pdf#page=23) menjadi dasar pemilihan 20 topik baru. Urutan semester merupakan saran. Bab diskon mengulang prasyarat. Semua bab perlu tinjauan guru sebelum diberi status final.
+
+Setiap bab menguji tiga konsep melalui arti, contoh dan situasi. Satu sesi memuat enam soal. Bank berisi 1.035 variasi berbasis konsep, 348 variasi berparameter dan 10 pertanyaan dari versi awal. Variasi dapat menguji gagasan yang sama. Uraian dibahas melalui contoh jawaban dan tidak dinilai otomatis.
 
 ## Daftar tinjauan
 
@@ -68,4 +72,24 @@ Setiap bab menguji tiga konsep melalui arti, contoh dan situasi. Satu sesi memua
 | Prakarya dan Kewirausahaan | 12 genap | [Menguji peluang produk](https://sumuhun.my.id/dashboard#materi/smk/pkwu) | Segmen konsumen, Proposisi nilai, Validasi | |
 | Praktik Kerja Lapangan | 12 genap | [Menulis jurnal kerja](https://sumuhun.my.id/dashboard#materi/smk/pkl) | Kegiatan, Hasil, Refleksi | |
 | Seni dan Ekonomi Kreatif | 12 genap | [Dari ide ke video pendek](https://sumuhun.my.id/dashboard#materi/smk/kreatif) | Praproduksi, Produksi, Pascaproduksi | |
+| Matematika | 10 ganjil | [Sifat pangkat bulat](https://sumuhun.my.id/dashboard#materi/smk/pangkat) | Basis, Eksponen, Pangkat negatif | |
+| Matematika | 10 ganjil | [Bentuk akar dan pangkat pecahan](https://sumuhun.my.id/dashboard#materi/smk/akar) | Radikan, Kuadrat sempurna, Akar sejenis | |
+| Matematika | 10 ganjil | [Pertumbuhan eksponensial](https://sumuhun.my.id/dashboard#materi/smk/eksponensial) | Nilai awal, Faktor pertumbuhan, Faktor peluruhan | |
+| Matematika | 10 ganjil | [Sistem persamaan linear tiga variabel](https://sumuhun.my.id/dashboard#materi/smk/spl) | Eliminasi, Substitusi, Verifikasi | |
+| Matematika | 10 ganjil | [Daerah penyelesaian pertidaksamaan](https://sumuhun.my.id/dashboard#materi/smk/daerah) | Garis batas, Titik uji, Daerah layak | |
+| Matematika | 10 ganjil | [Akar persamaan kuadrat](https://sumuhun.my.id/dashboard#materi/smk/kuadrat) | Faktorisasi, Akar persamaan, Diskriminan | |
+| Matematika | 10 genap | [Grafik dan titik puncak fungsi kuadrat](https://sumuhun.my.id/dashboard#materi/smk/parabola) | Parabola, Sumbu simetri, Titik puncak | |
+| Matematika | 10 genap | [Perbandingan trigonometri](https://sumuhun.my.id/dashboard#materi/smk/trig) | Sinus, Kosinus, Tangen | |
+| Matematika | 10 genap | [Kuartil dan sebaran data](https://sumuhun.my.id/dashboard#materi/smk/kuartil) | Median, Kuartil bawah, Jangkauan interkuartil | |
+| Matematika | 10 genap | [Memilih dan membaca grafik data](https://sumuhun.my.id/dashboard#materi/smk/histogram) | Histogram, Diagram titik, Diagram batang kategori | |
+| Matematika | 11 ganjil | [Barisan dan deret aritmetika](https://sumuhun.my.id/dashboard#materi/smk/aritmetika) | Beda, Suku ke-n, Jumlah n suku | |
+| Matematika | 11 ganjil | [Barisan dan deret geometri](https://sumuhun.my.id/dashboard#materi/smk/geometri) | Rasio, Suku pertama, Deret geometri | |
+| Matematika | 11 ganjil | [Pertumbuhan sederhana dan majemuk](https://sumuhun.my.id/dashboard#materi/smk/majemuk) | Nilai pokok, Pertumbuhan sederhana, Pertumbuhan majemuk | |
+| Matematika | 11 genap | [Komposisi fungsi](https://sumuhun.my.id/dashboard#materi/smk/komposisi) | Domain, Range, Komposisi | |
+| Matematika | 11 genap | [Membalik aturan fungsi](https://sumuhun.my.id/dashboard#materi/smk/invers) | Fungsi invers, Satu-ke-satu, Pembatasan domain | |
+| Matematika | 11 genap | [Sudut pusat dan sudut keliling](https://sumuhun.my.id/dashboard#materi/smk/lingkaran) | Sudut pusat, Sudut keliling, Diameter | |
+| Matematika | 12 ganjil | [Diagram pencar dan korelasi](https://sumuhun.my.id/dashboard#materi/smk/scatter) | Korelasi positif, Korelasi negatif, Pencilan | |
+| Matematika | 12 ganjil | [Peluang gabungan kejadian](https://sumuhun.my.id/dashboard#materi/smk/peluang) | Irisan, Gabungan, Komplemen | |
+| Matematika | 12 genap | [Peluang bersyarat](https://sumuhun.my.id/dashboard#materi/smk/syarat) | Peluang bersyarat, Peluang irisan, Kejadian independen | |
+| Matematika | 12 genap | [Permutasi dan kombinasi](https://sumuhun.my.id/dashboard#materi/smk/kombinasi) | Aturan perkalian, Permutasi, Kombinasi | |
 

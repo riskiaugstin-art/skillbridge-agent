@@ -420,6 +420,13 @@ body:has(dialog[open]) {
 .app-frame .smk .workbook button{height:auto;min-height:46px;white-space:normal;line-height:1.5;padding:12px;overflow-wrap:anywhere}
 .workbook article{border-top:2px dashed #bbd8d8;padding-top:18px}
 .workbook article h3{margin:0 0 8px;color:#0056ab}
+.smk .workbook article,.smk .workbook strong{line-height:1.75}
+.app-frame .smk .workbook button.termHint{display:inline;width:auto;min-width:0;min-height:0;margin:0;padding:0;background:none;color:#065b67;border:0;box-shadow:none;font:inherit;text-decoration:underline dotted;text-underline-offset:4px;transform:none}
+.workbook .termMeaning{background:#fff2ac;color:#142033;border-radius:4px}
+.workbook dl{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:10px}
+.workbook dl div{background:#edf8f5;color:#142033;border-left:4px solid #11746e;padding:12px;border-radius:10px}
+.workbook dt{font-weight:900;color:#085856}
+.workbook dd{margin:4px 0 0}
 .workbook article p{margin-top:10px}
 .app-frame .battleLobby .duelModes button{padding:8px 3px;min-width:0;flex-wrap:wrap;font-size:clamp(12px,2vw,16px)}
 .guestStrip{display:flex;align-items:center;justify-content:space-between;gap:12px;background:#fff7d3;color:#122c4d;padding:10px 14px;border:2px solid #122c4d;border-radius:14px;font-size:14px;line-height:1.45}.guestStrip b{color:#08665d;margin-right:8px}.guestStrip a{color:#004dae;font-weight:900;text-decoration:underline}

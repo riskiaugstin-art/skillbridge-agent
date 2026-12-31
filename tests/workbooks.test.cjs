@@ -24,5 +24,12 @@ test("Semua bab, bidang dan paket soal",()=>{
   }
  }
  console.log('Variasi',count)
+ for(const b of library){
+   assert.ok(b.depth.length>160 && b.pitfall && b.glossary.length>=2,b.id)
+   const terms=[...b.points,...b.glossary]
+   assert.equal(new Set(terms.map(t=>t[0].toLowerCase())).size,terms.length,b.id)
+   for(const [term,meaning] of terms)assert.ok(term.trim()&&meaning.trim(),b.id)
+   if(b.subject==='Matematika')assert.ok(bank(b).length>=27,b.id)
+ }
  for(const school of ['SMA','MA','SMK','MAK'])for(const term of ['10a','10b','11a','11b','12a','12b'])assert.ok(library.some(b=>b.term===term&&visible(b,school)),school+term)
 })

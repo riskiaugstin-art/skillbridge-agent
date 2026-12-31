@@ -27,7 +27,35 @@
         "Rp120.000 × 0,75 = Rp90.000 yang dibayar.",
         "Biaya membeli barang setelah semua voucher pengurang harga diterapkan."
       ]
-    ]
+    ],
+    "glossary": [
+      [
+        "Persentase",
+        "Perbandingan terhadap seratus bagian"
+      ],
+      [
+        "Dasar persentase",
+        "Nilai yang dianggap sebagai keseluruhan atau 100%"
+      ],
+      [
+        "Diskon berturut-turut",
+        "Potongan yang diterapkan satu demi satu pada sisa harga"
+      ],
+      [
+        "Voucher",
+        "Kupon dengan syarat pemakaian tertentu"
+      ],
+      [
+        "Pajak",
+        "Pungutan berdasarkan ketentuan yang berlaku"
+      ],
+      [
+        "Ongkir",
+        "Biaya pengiriman"
+      ]
+    ],
+    "depth": "Bayangkan harga sebagai 100 petak. Setelah diskon 20%, tersisa 80 petak. Potongan kedua sebesar 10% mengambil sepersepuluh dari 80 petak itu, yaitu 8 petak. Jadi total yang hilang 28 dari 100 petak awal. Cara gambar ini juga menjelaskan mengapa sisa harga bisa dihitung dengan perkalian 0,8 × 0,9.",
+    "pitfall": "Dari Rp72.000 setelah dua potongan tadi, pulihkan harga awal dengan membagi 0,72. Menambah 28% pada harga akhir menghasilkan angka lain karena dasar hitungnya sudah berubah."
   },
   {
     "id": "en-help",
@@ -57,7 +85,31 @@
         "No, thank you. I’m fine. — Tidak perlu, terima kasih.",
         "Thanks, but I can do it myself."
       ]
-    ]
+    ],
+    "glossary": [
+      [
+        "Can",
+        "Dapat atau boleh, tergantung kalimat"
+      ],
+      [
+        "May",
+        "Boleh, sering untuk meminta izin dengan sopan"
+      ],
+      [
+        "Kata kerja dasar",
+        "Bentuk seperti help atau carry tanpa tambahan akhiran"
+      ],
+      [
+        "Formal",
+        "Ragam yang lazim dalam situasi resmi"
+      ],
+      [
+        "Please",
+        "Penanda kesopanan seperti tolong atau silakan"
+      ]
+    ],
+    "depth": "Bayangkan seorang tamu berhenti di depan papan ruangan. “Can I help you?” membuka percakapan tanpa menebak kebutuhannya. Setelah tamu berkata “I’m looking for Room B” atau “Saya mencari ruang B”, barulah kamu menawarkan tindakan tertentu. “Can I show you the way?” memberinya pilihan untuk menerima atau menolak.",
+    "pitfall": "Periksa pelaku dan bentuk kata kerja. “Can I carrying” perlu diubah menjadi “Can I carry”. Jika tamu berkata “I’m just looking”, ia sedang melihat-lihat. Beri ruang dan tawarkan bantuan bila diperlukan."
   },
   {
     "id": "info-if",
@@ -87,7 +139,35 @@
         "Tampilkan Cukup saat stok 7 gagal memenuhi stok ≤ 5.",
         "Tampilkan Belum lulus karena nilai 74 tidak memenuhi syarat nilai ≥ 75."
       ]
-    ]
+    ],
+    "glossary": [
+      [
+        "Percabangan",
+        "Cara memilih jalur instruksi berdasarkan syarat"
+      ],
+      [
+        "Operator",
+        "Tanda untuk melakukan operasi atau perbandingan"
+      ],
+      [
+        "Boolean",
+        "Jenis nilai dengan dua kemungkinan, benar atau salah"
+      ],
+      [
+        "if",
+        "Penanda awal pemeriksaan syarat"
+      ],
+      [
+        "else",
+        "Bagian yang dijalankan bila syarat gagal"
+      ],
+      [
+        "Nilai batas",
+        "Nilai tempat keputusan dapat berubah"
+      ]
+    ],
+    "depth": "Buat tabel kecil berisi masukan, hasil perbandingan dan pesan. Untuk stok 4, 5, 6 dengan aturan ≤ 5, urutannya benar, benar, salah. Jika kode menghasilkan benar, salah, salah, kesalahan ada tepat pada batas. Ini petunjuk bahwa tanda sama dengan mungkin terlewat.",
+    "pitfall": "Periksa masukan sebelum memilih cabang. Stok −1 memang lebih kecil dari 5, tetapi perlu ditandai sebagai data tidak valid jika gudang hanya menerima bilangan cacah."
   },
   {
     "id": "pai-amanah",
@@ -117,7 +197,31 @@
         "Mendengarkan kedua peminjam sebelum menyimpulkan siapa yang bertanggung jawab.",
         "Memakai aturan antrean yang sama untuk sahabat dan siswa yang baru dikenal."
       ]
-    ]
+    ],
+    "glossary": [
+      [
+        "QS",
+        "Singkatan Qur’an Surah"
+      ],
+      [
+        "Wewenang",
+        "Hak untuk melakukan tindakan tertentu"
+      ],
+      [
+        "Prosedur",
+        "Urutan kerja yang telah ditetapkan"
+      ],
+      [
+        "Dugaan",
+        "Perkiraan yang masih perlu bukti"
+      ],
+      [
+        "Amanah",
+        "Kepercayaan yang harus dijaga dan ditunaikan"
+      ]
+    ],
+    "depth": "Saat menerima tugas, pastikan apa yang dipercayakan, siapa yang berhak menerima kembali, dan kapan harus diserahkan. Selama tugas berlangsung, catat perubahan kondisi. Saat serah terima, berikan informasi yang diperlukan penerima. Tanggung jawab ini tetap berlaku walaupun pemberi tugas tidak mengawasi.",
+    "pitfall": "Kalimat “alat retak setelah dipinjam kelompok B” belum membuktikan kelompok B penyebabnya. Bedakan urutan kejadian dari bukti penyebab agar menjaga amanah tetap sejalan dengan keadilan."
   },
   {
     "id": "indo-observasi",
@@ -147,7 +251,31 @@
         "Rak mungkin kosong karena hari hujan.",
         "Diduga pengunjung berkurang akibat perubahan jadwal kelas."
       ]
-    ]
+    ],
+    "glossary": [
+      [
+        "Observasi",
+        "Pengamatan terarah pada suatu objek"
+      ],
+      [
+        "Objek",
+        "Hal yang diamati"
+      ],
+      [
+        "Indikator",
+        "Tanda yang dipakai untuk menilai suatu keadaan"
+      ],
+      [
+        "Simpulan",
+        "Pernyataan yang ditarik dari hasil pengamatan"
+      ],
+      [
+        "Satuan",
+        "Ukuran baku seperti menit atau meter"
+      ]
+    ],
+    "depth": "Pilih satu hal yang dapat dicatat dengan cara sama oleh dua pengamat. Untuk waktu antre, tetapkan awal saat pembeli masuk barisan dan akhir saat mulai dilayani. Jika satu pengamat berhenti ketika pembeli membayar, hasilnya mencakup waktu pelayanan juga. Samakan aturan sebelum membandingkan hasil.",
+    "pitfall": "Jumlah orang yang sedang mengantre pada pukul 08.00 berbeda dari jumlah orang yang sudah dilayani selama sepuluh menit. Periksa apakah laporan menyatakan keadaan pada satu waktu atau perubahan selama suatu selang."
   },
   {
     "id": "pancasila",
@@ -177,7 +305,27 @@
         "Kelompok yang membuat video memperoleh tambahan waktu pemutaran sesuai kebutuhan.",
         "Sekolah menyediakan bahan cetak bagi peserta yang tidak dapat mengakses berkas daring."
       ]
-    ]
+    ],
+    "glossary": [
+      [
+        "Kepentingan",
+        "Hal yang dianggap penting oleh pihak tertentu"
+      ],
+      [
+        "Mufakat",
+        "Kesepakatan bersama setelah pembahasan"
+      ],
+      [
+        "Keberatan",
+        "Alasan untuk tidak menyetujui usul"
+      ],
+      [
+        "Evaluasi",
+        "Penilaian atas hasil pelaksanaan"
+      ]
+    ],
+    "depth": "Kaitkan proses rapat dengan sila keempat dan pembagian manfaat dengan sila kelima. Catat lebih dahulu kebutuhan paling mendasar setiap kelompok. Jika video perlu delapan menit dan ada sepuluh menit tersedia, periksa apakah kelompok lain dapat memakai bahan cetak. Tanyakan pula apakah mereka setuju dan punya akses.",
+    "pitfall": "Kesepakatan sulit diperiksa bila hanya berbunyi “bergiliran”. Tambahkan urutan, durasi dan cara mengatasi gangguan agar semua pihak bisa menilai pelaksanaannya."
   },
   {
     "id": "sejarah",
@@ -207,7 +355,35 @@
         "Membandingkan cerita saksi dengan isi notulen.",
         "Menilai apakah narasumber melihat sendiri kejadian yang ia ceritakan."
       ]
-    ]
+    ],
+    "glossary": [
+      [
+        "Sumber primer",
+        "Jejak langsung dari masa atau pelaku yang diteliti"
+      ],
+      [
+        "Sumber sekunder",
+        "Uraian yang menafsirkan sumber lain"
+      ],
+      [
+        "Kronologi",
+        "Urutan peristiwa menurut waktu"
+      ],
+      [
+        "Arsip",
+        "Rekaman kegiatan yang disimpan"
+      ],
+      [
+        "Notulen",
+        "Catatan jalannya rapat"
+      ],
+      [
+        "Interpretasi",
+        "Penafsiran hubungan antarpetunjuk"
+      ]
+    ],
+    "depth": "Beri setiap sumber kartu berisi pembuat, waktu pembuatan, tujuan dan informasi penting. Buku transaksi dapat menunjukkan tanggal penjualan pertama yang tercatat. Undangan menjelaskan jadwal yang direncanakan. Foto bisa membantu memeriksa apakah acaranya benar berlangsung. Susun kronologi setelah mengetahui fungsi setiap sumber.",
+    "pitfall": "Dua artikel yang menyalin satu berita lama mempunyai asal informasi yang sama. Cari kesaksian mandiri sebelum menyatakan dua sumber saling menguatkan."
   },
   {
     "id": "pjok",
@@ -237,7 +413,31 @@
         "Umpan terobosan mencapai penyerang di belakang penjaga.",
         "Pemain menggiring bola menembus celah dua bek."
       ]
-    ]
+    ],
+    "glossary": [
+      [
+        "Umpan",
+        "Operan bola ke rekan"
+      ],
+      [
+        "Jalur umpan",
+        "Ruang di antara pengirim dan penerima"
+      ],
+      [
+        "Gelandang",
+        "Pemain yang berperan di bagian tengah"
+      ],
+      [
+        "Bek",
+        "Pemain bertahan"
+      ],
+      [
+        "Sayap",
+        "Pemain yang bergerak di sisi lapangan"
+      ]
+    ],
+    "depth": "Gambar titik A, B dan C pada selembar kertas. Tarik garis dari A ke B dan A ke C, lalu letakkan satu penjaga pada garis A ke B. Bila kedua garis hampir bertumpuk, penjaga bisa menutup keduanya. Geser C sampai arah kedua garis jelas berbeda. Inilah alasan pemain tanpa bola perlu bergerak.",
+    "pitfall": "Ruang kosong di balik penjaga belum tentu dapat dimanfaatkan. Pertimbangkan apakah pengirim memiliki jalur bebas dan penerima dapat tiba saat bola datang."
   },
   {
     "id": "quran",
@@ -267,7 +467,31 @@
         "Menahan kabar yang masih meragukan.",
         "Mengoreksi kabar salah yang pernah dibagikan kepada teman."
       ]
-    ]
+    ],
+    "glossary": [
+      [
+        "Tabayun",
+        "Meneliti dan memperjelas kebenaran kabar"
+      ],
+      [
+        "Riwayat",
+        "Berita atau keterangan yang disampaikan melalui periwayatan"
+      ],
+      [
+        "Rujukan",
+        "Sumber yang dapat ditelusuri"
+      ],
+      [
+        "Konteks",
+        "Keadaan yang membantu memahami maksud pernyataan"
+      ],
+      [
+        "Hadis",
+        "Riwayat tentang perkataan, perbuatan atau persetujuan Nabi"
+      ]
+    ],
+    "depth": "Pisahkan tiga lapisan saat membaca sebuah pesan agama. Salin dahulu bagian yang diklaim berasal dari sumber. Tandai bagian yang merupakan penjelasan pengirim. Terakhir, temukan ajakan bertindaknya. Sumber yang benar dapat disertai penafsiran atau ajakan yang masih perlu diperiksa.",
+    "pitfall": "Jika potongan gambar tidak memuat asal, tulis bahwa rujukan belum ditemukan. Hindari penilaian tentang keaslian riwayat hanya berdasarkan banyaknya orang yang membagikan."
   },
   {
     "id": "akhlak",
@@ -297,7 +521,27 @@
         "Menepati jadwal piket selama satu semester.",
         "Tetap mencatat pengeluaran dengan teliti setiap pekan meski tidak diawasi."
       ]
-    ]
+    ],
+    "glossary": [
+      [
+        "Akidah",
+        "Keyakinan mendasar dalam agama"
+      ],
+      [
+        "Akhlak",
+        "Sifat yang tampak melalui kebiasaan berperilaku"
+      ],
+      [
+        "Niat",
+        "Tujuan dalam hati ketika bertindak"
+      ],
+      [
+        "Kontribusi",
+        "Sumbangan dalam kerja bersama"
+      ]
+    ],
+    "depth": "Perhatikan satu peristiwa dari tiga sisi. Saat data keliru, kejujuran tampak pada kesediaan menyebut kesalahan. Kerendahan hati tampak saat mendengarkan koreksi. Keteguhan terlihat sesudah rapat, ketika anggota tetap memeriksa data meskipun tidak lagi diingatkan. Satu orang bisa menunjukkan ketiganya.",
+    "pitfall": "Gunakan bukti perilaku saat memberi umpan balik. Ucapan “dua catatan belum lengkap” lebih membantu daripada memberi cap buruk pada watak teman."
   },
   {
     "id": "fikih",
@@ -327,7 +571,27 @@
         "Teman menitipkan tas untuk dijaga.",
         "Pemilik menitipkan kunci tanpa memberi izin memakainya."
       ]
-    ]
+    ],
+    "glossary": [
+      [
+        "Muamalah",
+        "Hubungan antarmanusia dalam urusan kehidupan seperti transaksi"
+      ],
+      [
+        "Akad",
+        "Kesepakatan yang menimbulkan hak dan kewajiban"
+      ],
+      [
+        "Imbalan",
+        "Balasan atas barang, jasa atau manfaat"
+      ],
+      [
+        "Kepemilikan",
+        "Hak atas suatu barang"
+      ]
+    ],
+    "depth": "Gunakan satu benda yang sama untuk membedakan tiga hubungan. Jika kamera dibeli, pembeli menjadi pemilik. Jika disewa, penyewa memakai kamera sesuai waktu yang disepakati lalu mengembalikannya. Jika dititipkan, penerima berkewajiban menjaga. Jadi tindakan membawa kamera belum menunjukkan akadnya.",
+    "pitfall": "Jangan menggolongkan setiap penyerahan sementara sebagai sewa. Tanyakan izin memakai barang, kesepakatan biaya dan kewajiban pengembalian. Kasus gabungan perlu dibahas dengan guru."
   },
   {
     "id": "ski",
@@ -357,7 +621,31 @@
         "Menyusun cara penyelesaian baru atas masalah hitung.",
         "Membandingkan hasil pengamatan dengan dugaan lama dan memperbarui model."
       ]
-    ]
+    ],
+    "glossary": [
+      [
+        "Abbasiyah",
+        "Dinasti yang memerintah kekhalifahan sejak pertengahan abad kedelapan"
+      ],
+      [
+        "Dinasti",
+        "Rangkaian penguasa dari satu keluarga"
+      ],
+      [
+        "Manuskrip",
+        "Naskah tulisan tangan"
+      ],
+      [
+        "Argumen",
+        "Alasan yang dipakai untuk mendukung pendapat"
+      ],
+      [
+        "Padanan",
+        "Ungkapan lain dengan makna sebanding"
+      ]
+    ],
+    "depth": "Bayangkan sebuah masalah hitung yang ditulis dalam bahasa yang belum dikuasai murid. Penerjemah memilih istilah yang dipahami pembaca. Penyalin memperbanyak hasil terjemahan. Guru dan murid mencoba penyelesaian pada angka lain. Urutan ilustratif ini memperlihatkan bagaimana pengetahuan dapat beredar sekaligus berkembang.",
+    "pitfall": "Gunakan bukti yang cocok dengan pertanyaan. Jumlah salinan memberi petunjuk tentang peredaran sebuah teks. Untuk menemukan gagasan baru, bandingkan isi, penjelasan dan metode pada naskah yang berbeda."
   },
   {
     "id": "fisika",
@@ -387,7 +675,35 @@
         "Lintasan 40 m selama 20 s menghasilkan 2 m/s.",
         "Sepeda menempuh total 90 m dalam 30 s sehingga hasilnya 3 m/s."
       ]
-    ]
+    ],
+    "glossary": [
+      [
+        "Posisi",
+        "Letak benda terhadap titik acuan"
+      ],
+      [
+        "Titik acuan",
+        "Tempat yang dipilih sebagai patokan"
+      ],
+      [
+        "Skalar",
+        "Besaran yang cukup dinyatakan dengan nilai dan satuan"
+      ],
+      [
+        "Vektor",
+        "Besaran yang juga memerlukan arah"
+      ],
+      [
+        "Kecepatan rata-rata",
+        "Perpindahan dibagi selang waktu"
+      ],
+      [
+        "m/s",
+        "Meter per detik"
+      ]
+    ],
+    "depth": "Gambar garis bilangan dari 0 sampai 30. Gerak pertama berakhir di 30. Gerak kedua berakhir di 20. Untuk menghitung jarak, jumlahkan panjang kedua panah tanpa tanda arah. Untuk perpindahan, hubungkan ujung terakhir ke titik awal dengan panah dari 0 ke 20. Selang waktunya sama untuk kedua perhitungan.",
+    "pitfall": "Jika berjalan pulang sampai gerbang, perpindahan dan kecepatan rata-rata menjadi nol. Jarak serta kelajuan rata-rata tetap positif karena kamu benar-benar bergerak."
   },
   {
     "id": "kimia",
@@ -417,7 +733,35 @@
         "Air dan gula dalam satu gelas.",
         "Wadah berisi O₂ dan N₂ yang tidak bereaksi satu sama lain."
       ]
-    ]
+    ],
+    "glossary": [
+      [
+        "Atom",
+        "Unit dasar suatu unsur yang menyimpan identitas kimianya"
+      ],
+      [
+        "Molekul",
+        "Gabungan atom yang berikatan sebagai satu kesatuan"
+      ],
+      [
+        "Ikatan kimia",
+        "Interaksi yang mempertahankan atom atau ion bersama"
+      ],
+      [
+        "Zat murni",
+        "Zat dengan komposisi kimia tertentu"
+      ],
+      [
+        "Komposisi",
+        "Jenis dan perbandingan penyusun"
+      ],
+      [
+        "Ion",
+        "Partikel bermuatan listrik"
+      ]
+    ],
+    "depth": "Baca angka kecil pada rumus sebagai jumlah atom dalam satu partikel. Pada CO₂ ada satu atom karbon dan dua atom oksigen. Dua molekul CO₂ berarti ada dua atom karbon dan empat atom oksigen. Menambah jumlah molekul yang sama memperbesar jumlah sampel sambil menjaga perbandingan atomnya.",
+    "pitfall": "Warna seragam belum membuktikan zat murni. Larutan gula yang bening tetap mengandung air dan gula. Tanyakan apakah perbandingan penyusunnya bisa diubah tanpa membentuk zat baru."
   },
   {
     "id": "biologi",
@@ -447,7 +791,35 @@
         "Hutan mangrove dan padang rumput.",
         "Danau air tawar dan terumbu karang memiliki kondisi fisik serta komunitas berbeda."
       ]
-    ]
+    ],
+    "glossary": [
+      [
+        "Individu",
+        "Satu makhluk hidup"
+      ],
+      [
+        "Spesies",
+        "Kelompok organisme yang digolongkan sebagai satu jenis"
+      ],
+      [
+        "Gen",
+        "Bagian materi genetik yang membawa informasi"
+      ],
+      [
+        "Varietas",
+        "Kelompok dalam satu spesies tumbuhan dengan sifat pembeda"
+      ],
+      [
+        "Kultivar",
+        "Kelompok tanaman yang dipilih dan dipelihara karena sifat tertentu"
+      ],
+      [
+        "Komunitas",
+        "Populasi berbagai jenis yang hidup bersama"
+      ]
+    ],
+    "depth": "Saat mendata taman, buat baris terpisah untuk setiap jenis dan kolom untuk jumlah individu. Jumlah baris berisi data menunjukkan banyak jenis. Jumlah seluruh angka menunjukkan banyak individu. Untuk membahas variasi dalam satu spesies, kumpulkan informasi tambahan tentang asal dan pewarisan sifat.",
+    "pitfall": "Dua tanaman sejenis yang berbeda tinggi bisa menerima jumlah cahaya berbeda. Pengamatan tinggi saja belum cukup untuk mengatakan perbedaan itu diwariskan."
   },
   {
     "id": "ekonomi",
@@ -477,7 +849,27 @@
         "Kesempatan mengikuti klub hilang saat memilih musik.",
         "Pendapatan dari pesanan terbaik yang harus ditolak karena mesin sudah digunakan."
       ]
-    ]
+    ],
+    "glossary": [
+      [
+        "Sumber daya",
+        "Hal yang dapat dimanfaatkan untuk memenuhi kebutuhan"
+      ],
+      [
+        "Alternatif",
+        "Pilihan lain yang mungkin dilakukan"
+      ],
+      [
+        "Manfaat",
+        "Hasil yang dianggap bernilai"
+      ],
+      [
+        "Prioritas",
+        "Urutan yang didahulukan"
+      ]
+    ],
+    "depth": "Tuliskan tiga opsi yang benar-benar dapat kamu ambil dalam waktu yang sama. Coret pilihan yang tidak mungkin, misalnya klub yang tutup. Urutkan sisanya. Setelah satu kegiatan dipilih, lihat kegiatan terbaik yang masih mungkin dilakukan seandainya pilihan tadi dibatalkan. Nilai yang terlepas itulah biaya peluang.",
+    "pitfall": "Biaya peluang bisa berupa waktu bersama keluarga atau pengalaman berlatih. Bandingkan hanya opsi yang saling menghalangi. Dua kegiatan yang bisa dikerjakan berurutan belum tentu menjadi pilihan yang bersaing."
   },
   {
     "id": "geografi",
@@ -507,7 +899,27 @@
         "1 cm mewakili 250 m.",
         "Batang pengukur yang menunjukkan panjang setara 2 km."
       ]
-    ]
+    ],
+    "glossary": [
+      [
+        "Simbol",
+        "Tanda untuk mewakili objek"
+      ],
+      [
+        "Skala angka",
+        "Perbandingan jarak yang ditulis dalam angka"
+      ],
+      [
+        "Skala grafis",
+        "Batang yang menunjukkan hubungan panjang gambar dan jarak nyata"
+      ],
+      [
+        "Jarak lurus",
+        "Panjang garis terpendek pada bidang antara dua titik"
+      ]
+    ],
+    "depth": "Tuliskan satuan di setiap langkah. Pada skala 1 banding 25.000, satu sentimeter mewakili 25.000 cm atau 250 m. Bila panjang garis 4,5 cm, pecah menjadi empat bagian penuh dan setengah bagian. Hasilnya 1.000 m ditambah 125 m, yaitu 1,125 km.",
+    "pitfall": "Jika peta diperbesar dua kali, angka skala lama tidak lagi cocok dengan hasil pengukuran penggaris. Batang skala yang ikut diperbesar sebanding masih bisa dipakai."
   },
   {
     "id": "sosiologi",
@@ -537,7 +949,31 @@
         "Dua pihak bersengketa menyepakati kompromi.",
         "Mediator membantu mengakhiri perselisihan jadwal ruang."
       ]
-    ]
+    ],
+    "glossary": [
+      [
+        "Kontak sosial",
+        "Hubungan awal antara pihak yang berinteraksi"
+      ],
+      [
+        "Komunikasi",
+        "Proses menyampaikan dan menafsirkan pesan"
+      ],
+      [
+        "Kompromi",
+        "Kesediaan masing-masing pihak mengurangi tuntutan"
+      ],
+      [
+        "Mediator",
+        "Pihak ketiga yang membantu perundingan"
+      ],
+      [
+        "Interaksi sosial",
+        "Hubungan timbal balik antarpihak"
+      ]
+    ],
+    "depth": "Tentukan siapa yang sedang diamati dan kapan. Dua tim dapat bersaing selama pertandingan lalu bersama-sama membersihkan lapangan. Jika muncul sengketa hasil, pertemuan yang dibantu guru dapat meredakan pertentangan. Satu peristiwa panjang bisa memuat beberapa bentuk interaksi.",
+    "pitfall": "Perhatikan tujuan kegiatan. Orang yang berada di ruangan sama belum tentu bekerja sama. Cari pembagian tugas dan hasil yang ingin dicapai bersama."
   },
   {
     "id": "antropologi",
@@ -567,7 +1003,27 @@
         "Peneliti menggolongkan jamuan sebagai pertukaran sosial.",
         "Pengamat membandingkan pola pembagian tugas dengan teori pembagian kerja."
       ]
-    ]
+    ],
+    "glossary": [
+      [
+        "Budaya",
+        "Pola pengetahuan, kebiasaan dan makna yang dipelajari bersama"
+      ],
+      [
+        "Pelaku",
+        "Orang yang menjalankan kegiatan"
+      ],
+      [
+        "Penafsiran",
+        "Upaya menjelaskan arti sebuah temuan"
+      ],
+      [
+        "Kerangka analisis",
+        "Cara menata informasi untuk menjawab pertanyaan"
+      ]
+    ],
+    "depth": "Buat tiga kolom dalam catatan lapangan. Kolom pertama mencatat apa yang terlihat. Kolom kedua mencatat keterangan warga dengan menyebut sumbernya secara aman. Kolom ketiga berisi penafsiranmu. Bila keterangan warga berbeda, pertahankan kedua versi dan cari konteksnya.",
+    "pitfall": "Kata etik dalam pasangan emik dan etik mengacu pada sudut analisis dari luar. Etika penelitian membahas tanggung jawab seperti meminta izin dan menghormati privasi."
   },
   {
     "id": "ipas",
@@ -597,7 +1053,31 @@
         "Jam pengamatan dibuat sama setiap hari.",
         "Jenis menu sengaja disamakan selama dua tahap pengamatan."
       ]
-    ]
+    ],
+    "glossary": [
+      [
+        "Variabel",
+        "Hal yang bisa berubah atau diukur"
+      ],
+      [
+        "Transaksi",
+        "Satu kegiatan jual beli yang dicatat"
+      ],
+      [
+        "Hipotesis",
+        "Dugaan yang dapat diuji"
+      ],
+      [
+        "Rasio",
+        "Perbandingan dua besaran"
+      ],
+      [
+        "Massa",
+        "Banyaknya materi yang diukur misalnya dalam gram"
+      ]
+    ],
+    "depth": "Untuk membandingkan dua hari, bagi jumlah bungkus dengan jumlah transaksi hari tersebut. Kalikan 100 agar pembaca membayangkan dua hari dengan 100 transaksi masing-masing. Perubahan dari 50 ke 30 berarti turun 20 bungkus per 100 transaksi, atau turun 40% dari angka awal.",
+    "pitfall": "Jika jumlah transaksi nol, pembagian tidak dapat dilakukan. Tandai hari itu sebagai data yang tidak bisa dibandingkan dan jelaskan alasannya."
   },
   {
     "id": "musik",
@@ -627,7 +1107,35 @@
         "Penyanyi beralih dari do ke sol di atasnya.",
         "Melodi yang sama dinyanyikan satu oktaf lebih tinggi."
       ]
-    ]
+    ],
+    "glossary": [
+      [
+        "Ketukan",
+        "Denyut teratur untuk mengikuti waktu musik"
+      ],
+      [
+        "Metronom",
+        "Alat penjaga ketukan"
+      ],
+      [
+        "Refrain",
+        "Bagian yang kembali berulang dalam lagu"
+      ],
+      [
+        "Oktaf",
+        "Jarak nada ke nada senama berikutnya"
+      ],
+      [
+        "Dirigen",
+        "Pemimpin kelompok musik"
+      ],
+      [
+        "Durasi",
+        "Lama bunyi berlangsung"
+      ]
+    ],
+    "depth": "Ketuk meja delapan kali pada 60 ketukan per menit. Setiap ketukan berjarak satu detik. Ulangi dengan suara ketukan lebih pelan tetapi pertahankan jarak waktunya. Kemudian naikkan menjadi 120 ketukan per menit. Jarak waktu antar ketukan sekarang setengah detik, meski kekuatan ketukan bisa tetap sama.",
+    "pitfall": "Kata pelan dapat berarti lembut atau lambat. Gunakan permintaan yang terukur seperti kurangi volume atau turunkan tempo agar pemain memahami maksud yang sama."
   },
   {
     "id": "rupa",
@@ -657,7 +1165,27 @@
         "Nama pembicara diletakkan tepat di bawah fotonya.",
         "Alamat dan peta disatukan dalam satu blok."
       ]
-    ]
+    ],
+    "glossary": [
+      [
+        "Ruang kosong",
+        "Bagian desain yang sengaja dibiarkan bebas"
+      ],
+      [
+        "Tipografi",
+        "Pengaturan bentuk dan susunan huruf"
+      ],
+      [
+        "Elemen",
+        "Bagian penyusun desain"
+      ],
+      [
+        "Latar",
+        "Bidang di belakang objek"
+      ]
+    ],
+    "depth": "Tampilkan poster selama tiga detik, kemudian tutup. Tanyakan hal pertama yang diingat teman. Bila yang diingat hanya hiasan, periksa kembali ukuran judul dan kekuatan warna. Ulangi pengujian dengan satu perubahan agar kamu tahu bagian yang berpengaruh.",
+    "pitfall": "Memperbesar semua tulisan sekaligus mempertahankan persaingan antarteks. Tentukan satu pesan utama, kemudian buat rincian tetap terbaca pada jarak baca yang diinginkan."
   },
   {
     "id": "teater",
@@ -687,7 +1215,31 @@
         "Rani mengajukan pertukaran jadwal.",
         "Dimas menawarkan latihan bersama sebelum pentas."
       ]
-    ]
+    ],
+    "glossary": [
+      [
+        "Adegan",
+        "Bagian cerita yang menampilkan satu rangkaian tindakan"
+      ],
+      [
+        "Tokoh",
+        "Orang atau peran dalam cerita"
+      ],
+      [
+        "Dialog",
+        "Percakapan antartokoh"
+      ],
+      [
+        "Jeda",
+        "Hentian singkat dalam ucapan atau gerak"
+      ],
+      [
+        "Intonasi",
+        "Naik turunnya suara ketika berbicara"
+      ]
+    ],
+    "depth": "Tulis tujuan dengan kata kerja seperti meyakinkan, meminta atau menenangkan. Saat tokoh menemui penolakan, ubah cara mencapai tujuan. Ia dapat beralih dari memohon menjadi memberi bukti. Perubahan tindakan membuat penonton bisa mengikuti perkembangan adegan meski tempatnya tetap sama.",
+    "pitfall": "Keterangan “tokoh sedih” belum memberi pemain tindakan yang jelas. Coba tentukan apa yang ia lakukan, misalnya menahan teman agar tidak pergi."
   },
   {
     "id": "tari",
@@ -717,7 +1269,31 @@
         "Lambaian dilakukan lembut.",
         "Gerak penutup diberi tekanan tegas."
       ]
-    ]
+    ],
+    "glossary": [
+      [
+        "Motif gerak",
+        "Susunan gerak pendek yang dapat dikembangkan"
+      ],
+      [
+        "Level",
+        "Ketinggian posisi tubuh"
+      ],
+      [
+        "Aksen",
+        "Penekanan pada bagian gerak"
+      ],
+      [
+        "Hitungan",
+        "Patokan waktu untuk menyusun gerak"
+      ],
+      [
+        "Pola lantai",
+        "Susunan atau lintasan penari dalam ruang"
+      ]
+    ],
+    "depth": "Catat motif dengan tiga pertanyaan. Ke mana gerak diarahkan, berapa hitungan yang diperlukan dan bagaimana tekanannya? Dua penari dapat bergerak menuju arah sama dalam empat hitungan, tetapi satu memberi tekanan di awal dan satu di akhir. Penonton akan menangkap karakter berbeda.",
+    "pitfall": "Gerak kuat dapat dilakukan perlahan. Untuk memeriksa unsur yang berubah, jaga dua unsur lain tetap sama pada setiap percobaan."
   },
   {
     "id": "prakarya",
@@ -747,7 +1323,27 @@
         "Saat diuji hanya delapan pensil yang muat.",
         "Hasil ukur melampaui batas lebar meja."
       ]
-    ]
+    ],
+    "glossary": [
+      [
+        "Pengguna",
+        "Orang yang memakai produk"
+      ],
+      [
+        "Maket",
+        "Model fisik suatu rancangan"
+      ],
+      [
+        "Revisi",
+        "Perubahan berdasarkan hasil pemeriksaan"
+      ],
+      [
+        "Kriteria",
+        "Ukuran untuk menilai keberhasilan"
+      ]
+    ],
+    "depth": "Ubah keinginan menjadi syarat yang dapat diuji. Kalimat “cukup besar” bisa diganti dengan “muat sepuluh pensil dan satu penghapus”. Catat ukuran alas, tinggi dan jumlah alat yang bisa masuk. Setelah mencoba satu perubahan, bandingkan catatan lama dengan hasil baru.",
+    "pitfall": "Model yang tampak stabil saat kosong masih perlu diuji saat penuh. Pakai isi yang sama dan letakkan pada permukaan yang sama agar perbandingan adil."
   },
   {
     "id": "kka",
@@ -777,7 +1373,31 @@
         "Foto baru yang baru dibuka setelah model dipilih.",
         "Gambar dari meja lain yang disisihkan sampai evaluasi akhir."
       ]
-    ]
+    ],
+    "glossary": [
+      [
+        "Model",
+        "Aturan komputasi yang dipelajari dari contoh"
+      ],
+      [
+        "Parameter",
+        "Nilai di dalam model yang disesuaikan selama pelatihan"
+      ],
+      [
+        "Akurasi",
+        "Jumlah prediksi benar dibagi jumlah seluruh prediksi"
+      ],
+      [
+        "Prediksi",
+        "Hasil perkiraan model"
+      ],
+      [
+        "Kategori",
+        "Kelompok dengan ciri tertentu"
+      ]
+    ],
+    "depth": "Anggap ada 18 foto pulpen dan dua foto pensil. Jika model selalu menjawab pulpen, ia benar 18 kali dari 20 tetapi gagal pada semua pensil. Pisahkan hasil per kelas. Lalu susun pengujian kedua dengan jumlah foto kedua jenis seimbang dan latar yang beragam.",
+    "pitfall": "Memasukkan salinan foto latihan ke kelompok pengujian dapat memberi kesan hasil terlalu baik. Pisahkan juga foto yang hampir sama dari satu rangkaian pemotretan."
   },
   {
     "id": "mtkl",
@@ -807,7 +1427,35 @@
         "P(0) menghasilkan 4.",
         "Menghitung nilai x² + 1 saat x = −2 dan memperoleh 5."
       ]
-    ]
+    ],
+    "glossary": [
+      [
+        "Suku",
+        "Bagian penjumlahan aljabar beserta tandanya"
+      ],
+      [
+        "Koefisien",
+        "Bilangan pengali bagian variabel"
+      ],
+      [
+        "Konstanta",
+        "Suku yang nilainya tetap"
+      ],
+      [
+        "Derajat",
+        "Pangkat tertinggi dengan koefisien tidak nol"
+      ],
+      [
+        "Variabel",
+        "Lambang yang dapat mewakili nilai berbeda"
+      ],
+      [
+        "Basis",
+        "Bilangan atau ekspresi yang dipangkatkan"
+      ]
+    ],
+    "depth": "Susun polinomial seperti kolom nilai tempat. Letakkan x² di bawah x², x di bawah x dan konstanta di bawah konstanta. Bila sebuah pangkat tidak muncul, isikan koefisien nol. Pada pengurangan, beri kurung pada seluruh polinomial kedua sebelum mendistribusikan tanda minus.",
+    "pitfall": "Untuk x = −2, tulis (−2)² = 4. Ekspresi −2² bernilai −4 karena pangkat dikerjakan sebelum tanda minus di luar."
   },
   {
     "id": "indol",
@@ -837,7 +1485,31 @@
         "Anggapan ruang selalu kosong dibantah dengan catatan peminjaman.",
         "Klaim semua setuju dipatahkan oleh adanya tujuh suara menolak."
       ]
-    ]
+    ],
+    "glossary": [
+      [
+        "Editorial",
+        "Tulisan yang menyampaikan sikap redaksi"
+      ],
+      [
+        "Redaksi",
+        "Tim yang mengelola isi penerbitan"
+      ],
+      [
+        "Klaim",
+        "Pernyataan yang memerlukan dukungan"
+      ],
+      [
+        "Survei",
+        "Pengumpulan jawaban berdasarkan pertanyaan terencana"
+      ],
+      [
+        "Responden",
+        "Orang yang menjawab survei"
+      ]
+    ],
+    "depth": "Tandai kalimat usulan dengan satu warna dan bukti dengan warna lain. Di antara keduanya, tuliskan alasan penghubung. Bila banyak siswa tiba menjelang tutup, tambahan waktu mungkin memberi kesempatan membaca. Usulan itu perlu mempertimbangkan jadwal petugas dan jumlah siswa yang benar-benar akan menggunakan layanan.",
+    "pitfall": "Delapan belas dari 25 responden berarti 72% responden. Menulis 72% seluruh sekolah memerlukan alasan bahwa responden mewakili siswa lain."
   },
   {
     "id": "enl",
@@ -867,7 +1539,39 @@
         "The gate was locked. Therefore, we waited.",
         "The road flooded. As a result, the bus stopped."
       ]
-    ]
+    ],
+    "glossary": [
+      [
+        "Argument",
+        "Pendapat yang didukung alasan"
+      ],
+      [
+        "However",
+        "Namun"
+      ],
+      [
+        "Although",
+        "Walaupun"
+      ],
+      [
+        "Therefore",
+        "Oleh karena itu"
+      ],
+      [
+        "As a result",
+        "Akibatnya"
+      ],
+      [
+        "In addition",
+        "Selain itu"
+      ],
+      [
+        "Klausa",
+        "Kelompok kata dengan subjek dan predikat"
+      ]
+    ],
+    "depth": "Bandingkan “Although it rained, we played” dengan “It rained. However, we played.” Keduanya menyampaikan bahwa kami tetap bermain walaupun hujan. Although memperkenalkan bagian yang bergantung pada bagian utama. However dapat menghubungkan dua kalimat lengkap yang dipisahkan titik.",
+    "pitfall": "Hindari menulis “Although it rained, but we played” dalam latihan ini. Pilih “Although it rained, we played” atau “It rained, but we played”."
   },
   {
     "id": "pkwu",
@@ -897,7 +1601,27 @@
         "Mengukur jumlah pesanan percobaan.",
         "Mengamati apakah siswa benar-benar memakai model selama sepekan."
       ]
-    ]
+    ],
+    "glossary": [
+      [
+        "Asumsi",
+        "Anggapan yang perlu diuji"
+      ],
+      [
+        "Pesanan percobaan",
+        "Permintaan awal untuk menguji minat"
+      ],
+      [
+        "Desain",
+        "Rancangan bentuk dan kegunaan produk"
+      ],
+      [
+        "Konsumen",
+        "Orang yang menggunakan barang atau jasa"
+      ]
+    ],
+    "depth": "Amati calon pengguna pada saat masalah benar-benar terjadi. Tanyakan kapan terakhir kali bekal mereka tumpah dan cara mereka mengatasinya. Bila banyak yang kesulitan membersihkan tutup wadah, kemudahan mencuci bisa lebih berarti daripada menambah warna. Uji kedua kemungkinan dengan model sederhana.",
+    "pitfall": "Pujian bisa muncul karena teman ingin bersikap ramah. Catat secara terpisah jumlah yang memuji, mencoba dan memesan agar keputusan didukung perilaku nyata."
   },
   {
     "id": "pkk",
@@ -927,7 +1651,31 @@
         "40 buku terjual seharga Rp5.000 menghasilkan Rp200.000.",
         "Uang penjualan 12 produk sebelum membayar bahan."
       ]
-    ]
+    ],
+    "glossary": [
+      [
+        "Laba",
+        "Selisih positif pendapatan dan seluruh biaya"
+      ],
+      [
+        "Rugi",
+        "Keadaan ketika biaya lebih besar daripada pendapatan"
+      ],
+      [
+        "Titik impas",
+        "Jumlah penjualan saat pendapatan sama dengan biaya"
+      ],
+      [
+        "Unit",
+        "Satu buah produk"
+      ],
+      [
+        "Periode",
+        "Rentang waktu perhitungan"
+      ]
+    ],
+    "depth": "Setiap buku yang terjual menghasilkan Rp5.000. Sisihkan Rp3.000 untuk mengganti bahan buku itu. Sisa Rp2.000 per buku mula-mula menutup biaya tetap Rp40.000. Setelah 20 buku terjual, penjualan berikutnya mulai menambah laba jika biaya dan harga per unit tetap.",
+    "pitfall": "Menyebut Rp2.000 sebagai laba bersih per buku sejak penjualan pertama mengabaikan sewa. Cek perhitungan dengan skenario satu buku terjual dan biaya sewa tetap harus dibayar."
   },
   {
     "id": "pkl",
@@ -957,7 +1705,31 @@
         "Besok saya akan memakai daftar periksa agar kolom tidak terlewat.",
         "Saya perlu berlatih mengurutkan data agar waktu pengerjaan berkurang."
       ]
-    ]
+    ],
+    "glossary": [
+      [
+        "PKL",
+        "Praktik Kerja Lapangan"
+      ],
+      [
+        "Jurnal",
+        "Catatan kegiatan berdasarkan waktu"
+      ],
+      [
+        "Data internal",
+        "Informasi untuk penggunaan di dalam organisasi"
+      ],
+      [
+        "Umpan balik",
+        "Tanggapan untuk memperbaiki pekerjaan"
+      ],
+      [
+        "Daftar periksa",
+        "Daftar hal yang harus dicek"
+      ]
+    ],
+    "depth": "Gunakan pola waktu, tugas, cara, hasil dan rencana. Kalimat “membantu administrasi” dapat diperjelas dengan menyebut kegiatan menyortir berkas menurut tanggal. Tambahkan jumlah yang diperiksa dan kendala yang muncul. Pembimbing kemudian bisa menilai langkah mana yang sudah dikuasai.",
+    "pitfall": "Hindari memindahkan identitas dari formulir asli ke jurnal latihan. Untuk menunjukkan proses, gunakan angka rekap atau contoh rekaan yang disetujui pembimbing."
   },
   {
     "id": "lokal",
@@ -987,7 +1759,31 @@
         "Sapaan dipakai saat bertemu orang yang lebih tua.",
         "Ungkapan hanya digunakan dalam upacara tertentu."
       ]
-    ]
+    ],
+    "glossary": [
+      [
+        "Kosakata",
+        "Kumpulan kata dalam bahasa tertentu"
+      ],
+      [
+        "Penutur",
+        "Orang yang memakai suatu bahasa"
+      ],
+      [
+        "Narasumber",
+        "Orang yang memberi informasi"
+      ],
+      [
+        "Pelafalan",
+        "Cara mengucapkan kata"
+      ],
+      [
+        "Padanan",
+        "Kata dengan arti yang mendekati dalam bahasa lain"
+      ]
+    ],
+    "depth": "Mintalah penutur membuat kalimat lengkap sebelum menerjemahkan kata. Tanyakan kepada siapa kalimat itu biasa diucapkan. Perbedaan usia atau hubungan sosial dapat memengaruhi bentuk sapaan. Simpan contoh kalimat bersama keterangan wilayah dan situasi pemakaian.",
+    "pitfall": "Jika satu terjemahan tidak memuat rasa hormat yang ada dalam kata asli, tambahkan catatan penggunaan. Periksa kembali catatan itu bersama penutur sebelum membagikannya."
   },
   {
     "id": "konstruksi",
@@ -1017,7 +1813,35 @@
         "Tinggi lantai terhadap plafon pada irisan A–A.",
         "Hubungan ruang dalam dengan struktur atap pada bidang irisan."
       ]
-    ]
+    ],
+    "glossary": [
+      [
+        "Fasad",
+        "Sisi luar bangunan yang terlihat"
+      ],
+      [
+        "Plafon",
+        "Bidang penutup bagian atas ruang"
+      ],
+      [
+        "Horizontal",
+        "Sejajar dengan bidang datar"
+      ],
+      [
+        "Vertikal",
+        "Tegak terhadap bidang datar"
+      ],
+      [
+        "Garis potong",
+        "Penanda letak irisan pada gambar"
+      ],
+      [
+        "DPIB",
+        "Desain Pemodelan dan Informasi Bangunan"
+      ]
+    ],
+    "depth": "Mulai dari nama ruang di denah. Ikuti garis potong A–A dan lihat arah panah untuk mengetahui sisi yang dipandang. Pada gambar potongan, cari penanda ketinggian lantai dan plafon. Selisih kedua penanda menunjukkan tinggi bersih ruangan bila keduanya memakai acuan yang sama.",
+    "pitfall": "Gambar tampak dapat menunjukkan letak jendela dari luar. Untuk mengetahui ruang mana yang dilayani jendela itu, cocokkan dengan denah pada sisi yang sama."
   },
   {
     "id": "manufaktur",
@@ -1047,7 +1871,31 @@
         "20,2 mm untuk 20 ± 0,2 mm.",
         "15,1 mm untuk 15 ± 0,1 mm."
       ]
-    ]
+    ],
+    "glossary": [
+      [
+        "Toleransi",
+        "Rentang penyimpangan ukuran yang diizinkan"
+      ],
+      [
+        "Poros",
+        "Komponen yang menjadi sumbu atau meneruskan putaran"
+      ],
+      [
+        "mm",
+        "Milimeter, seperseribu meter"
+      ],
+      [
+        "±",
+        "Tanda untuk batas tambah dan kurang yang sama besar"
+      ],
+      [
+        "Penyimpangan",
+        "Selisih ukuran aktual dari ukuran acuan"
+      ]
+    ],
+    "depth": "Bayangkan garis bilangan dengan tanda di 19,8 dan 20,2. Warnai semua angka di antaranya beserta kedua ujungnya. Panjang daerah yang diterima adalah 20,2 − 19,8 = 0,4 mm. Satu sisi boleh bergeser 0,2 mm dari ukuran acuan.",
+    "pitfall": "Toleransi total pada kasus ini 0,4 mm. Memakai ± 0,4 mm justru menghasilkan rentang dua kali lebih lebar."
   },
   {
     "id": "energi",
@@ -1077,7 +1925,31 @@
         "100 W selama 3 jam menghasilkan 300 Wh.",
         "Meter mencatat pemakaian 2 kWh."
       ]
-    ]
+    ],
+    "glossary": [
+      [
+        "W",
+        "Watt, satuan daya"
+      ],
+      [
+        "Wh",
+        "Watt-jam, energi dari daya satu watt selama satu jam"
+      ],
+      [
+        "kW",
+        "Kilowatt atau seribu watt"
+      ],
+      [
+        "kWh",
+        "Kilowatt-jam atau seribu watt-jam"
+      ],
+      [
+        "Panel surya",
+        "Perangkat yang mengubah cahaya menjadi energi listrik"
+      ]
+    ],
+    "depth": "Susun tabel dengan kolom waktu, daya rata-rata dan energi. Jika interval hanya 30 menit, masukkan 0,5 jam. Daya 200 W selama setengah jam menghasilkan 100 Wh. Dua interval masing-masing 100 Wh menghasilkan 200 Wh, walaupun pembacaan dayanya dapat berbeda.",
+    "pitfall": "Jangan menambahkan angka watt dari dua waktu berbeda lalu menyebut hasilnya energi. Hitung dulu lamanya tiap pembacaan mewakili keluaran panel."
   },
   {
     "id": "ti",
@@ -1107,7 +1979,31 @@
         "Pesan Buku tersedia pada layar.",
         "Bukti peminjaman yang dicetak."
       ]
-    ]
+    ],
+    "glossary": [
+      [
+        "PPLG",
+        "Pengembangan Perangkat Lunak dan Gim"
+      ],
+      [
+        "Pemindai",
+        "Alat yang membaca kode menjadi data"
+      ],
+      [
+        "Aplikasi",
+        "Program untuk membantu tugas tertentu"
+      ],
+      [
+        "Basis data",
+        "Kumpulan data yang disusun agar dapat dicari dan diolah"
+      ],
+      [
+        "Validasi",
+        "Pemeriksaan kesesuaian data dengan aturan"
+      ]
+    ],
+    "depth": "Telusuri tiga contoh. Kode A ditemukan dengan stok 2, kode B ditemukan dengan stok 0, kode C tidak ditemukan. Bedakan keluaran Tersedia, Sedang dipinjam dan Kode tidak dikenal. Tabel ini membantu memeriksa apakah semua hasil pencarian ditangani oleh program.",
+    "pitfall": "Koneksi yang gagal juga dapat menyebabkan data tidak tampil. Sediakan pesan khusus bila pencarian belum berhasil agar pengguna tidak mengira stok habis."
   },
   {
     "id": "kesehatan",
@@ -1137,7 +2033,27 @@
         "Petugas menunjukkan lokasi meja informasi.",
         "Petugas menyerahkan panduan pengisian."
       ]
-    ]
+    ],
+    "glossary": [
+      [
+        "Fiktif",
+        "Dibuat sebagai contoh"
+      ],
+      [
+        "Netral",
+        "Tidak memihak atau memberi penilaian pribadi"
+      ],
+      [
+        "Motivasi",
+        "Alasan yang mendorong tindakan"
+      ],
+      [
+        "Privasi",
+        "Hak menjaga informasi pribadi"
+      ]
+    ],
+    "depth": "Susun kejadian menurut waktu. Awali keterangan dengan “pengunjung menyampaikan” jika sumbernya ucapan orang tersebut. Gunakan “petugas melihat” jika berasal dari pengamatan langsung. Tutup dengan bantuan yang benar-benar sudah diberikan. Pembaca dapat membedakan kebutuhan, temuan dan respons.",
+    "pitfall": "Kalimat “sudah dibantu” belum menjelaskan bantuan yang diberikan. Catat tindakan yang relevan dan hindari memuat informasi pribadi yang tidak dibutuhkan untuk tugas."
   },
   {
     "id": "agri",
@@ -1167,7 +2083,31 @@
         "60 kg dari 20 m² setara 3 kg/m².",
         "Kebun menghasilkan 5 ton per hektare."
       ]
-    ]
+    ],
+    "glossary": [
+      [
+        "Hektare",
+        "Satuan luas sebesar 10.000 meter persegi"
+      ],
+      [
+        "m²",
+        "Meter persegi, luas persegi bersisi satu meter"
+      ],
+      [
+        "kg",
+        "Kilogram, satuan massa"
+      ],
+      [
+        "Ton",
+        "Seribu kilogram"
+      ],
+      [
+        "Periode panen",
+        "Rentang waktu pengambilan hasil"
+      ]
+    ],
+    "depth": "Untuk membandingkan 5 ton per hektare dengan 0,6 kg per meter persegi, ubah ton menjadi 5.000 kg. Bagi dengan 10.000 m² sehingga hasil pertama setara 0,5 kg per m². Kini perbandingan langsung menunjukkan angka kedua lebih tinggi untuk masa panen setara.",
+    "pitfall": "Total panen satu tahun dapat mencakup beberapa siklus tanam. Samakan lama pengamatan sebelum menghubungkan selisih hasil dengan cara budidaya."
   },
   {
     "id": "maritim",
@@ -1197,7 +2137,27 @@
         "Selang dari pukul 08.00 hingga 09.30 adalah 1,5 jam.",
         "Lama pelayaran dihitung 120 menit."
       ]
-    ]
+    ],
+    "glossary": [
+      [
+        "Mil laut",
+        "Satuan panjang sebesar 1.852 meter"
+      ],
+      [
+        "Knot",
+        "Satu mil laut per jam"
+      ],
+      [
+        "Laju",
+        "Jarak yang ditempuh per satuan waktu"
+      ],
+      [
+        "Simulasi",
+        "Model sederhana untuk mempelajari suatu keadaan"
+      ]
+    ],
+    "depth": "Buat garis waktu dengan tanda setiap 15 menit. Pada 12 knot, kapal menempuh seperempat dari 12 mil laut dalam setiap interval tersebut. Artinya 3 mil laut per interval. Dalam 45 menit ada tiga interval sehingga panjang lintasan 9 mil laut.",
+    "pitfall": "Angka 1 jam 30 menit ditulis 1,5 jam. Jika ditulis 1,30 jam, bagian desimalnya hanya mewakili 18 menit."
   },
   {
     "id": "bisnis",
@@ -1227,7 +2187,31 @@
         "Penjual menandatangani tanda terima pembayaran.",
         "Penerima uang menerbitkan bukti pelunasan tunai."
       ]
-    ]
+    ],
+    "glossary": [
+      [
+        "Pemasok",
+        "Pihak yang menyediakan barang"
+      ],
+      [
+        "Transaksi",
+        "Kegiatan pertukaran yang dicatat"
+      ],
+      [
+        "Tagihan",
+        "Jumlah yang diminta untuk dibayar"
+      ],
+      [
+        "Pelunasan",
+        "Pembayaran seluruh sisa kewajiban"
+      ],
+      [
+        "Klarifikasi",
+        "Permintaan penjelasan untuk memperjelas keadaan"
+      ]
+    ],
+    "depth": "Urutkan dokumen berdasarkan nomor transaksi. Periksa apa yang diminta pembeli, jumlah yang benar-benar diterima dan nilai yang diminta penjual. Jika pesanan 12 buku dan pengiriman pertama 8, cari keterangan tentang 4 buku yang tersisa sebelum menganggap pesanan lengkap.",
+    "pitfall": "Nomor transaksi lebih andal untuk mencocokkan berkas daripada nama pembeli saja. Pelanggan yang sama dapat melakukan dua pembelian pada hari yang sama."
   },
   {
     "id": "wisata",
@@ -1257,7 +2241,27 @@
         "Memeriksa tagihan akhir sebelum keberangkatan.",
         "Menerima kembali akses kamar saat tamu meninggalkan hotel."
       ]
-    ]
+    ],
+    "glossary": [
+      [
+        "Tamu",
+        "Pengguna layanan penginapan"
+      ],
+      [
+        "Konfirmasi",
+        "Penegasan kembali rincian yang disepakati"
+      ],
+      [
+        "Masa inap",
+        "Rentang penggunaan kamar"
+      ],
+      [
+        "Fiktif",
+        "Rekaan untuk keperluan latihan"
+      ]
+    ],
+    "depth": "Gambar kotak tanggal 6, 7 dan 8. Beri tanda di sela 6 menuju 7 dan 7 menuju 8. Ada dua malam meskipun tiga angka tanggal tertulis. Cara ini juga berlaku saat tanggal masuk dan keluar melintasi batas bulan.",
+    "pitfall": "Jangan menghitung tanggal keberangkatan sebagai tambahan satu malam bila tamu keluar sesuai jadwal. Perubahan rencana perlu diteruskan kepada bagian yang menangani ketersediaan kamar."
   },
   {
     "id": "kreatif",
@@ -1287,7 +2291,31 @@
         "Memotong rekaman dan menyelaraskan suara.",
         "Menambahkan takarir pada video yang selesai direkam."
       ]
-    ]
+    ],
+    "glossary": [
+      [
+        "Storyboard",
+        "Rangkaian sketsa urutan adegan"
+      ],
+      [
+        "Takarir",
+        "Teks yang mewakili ucapan atau informasi bunyi"
+      ],
+      [
+        "Durasi",
+        "Lama penayangan"
+      ],
+      [
+        "Naskah",
+        "Rencana tertulis adegan, dialog dan suara"
+      ],
+      [
+        "Animasi",
+        "Rangkaian gambar yang memberi kesan gerak"
+      ]
+    ],
+    "depth": "Buat tiga kolom berisi gambar, suara dan durasi. Gambar pertama memperlihatkan tempat sampah penuh. Gambar kedua menunjukkan cara isi ulang. Gambar terakhir memperjelas ajakan. Putar tanpa suara untuk mengecek pesan visual, lalu dengarkan tanpa gambar untuk memeriksa apakah narasi mudah diikuti.",
+    "pitfall": "Menambahkan teks panjang pada detik terakhir membuat penonton kekurangan waktu. Bacakan takarir dengan kecepatan wajar dan sesuaikan durasi sebelum mengekspor video."
   },
   {
     "id": "arab",
@@ -1317,7 +2345,31 @@
         "Kamu mengucapkan sampai jumpa pada akhir percakapan.",
         "Kamu menutup pertemuan dengan salam perpisahan."
       ]
-    ]
+    ],
+    "glossary": [
+      [
+        "Marḥaban",
+        "Halo atau selamat datang"
+      ],
+      [
+        "Syukran",
+        "Terima kasih"
+      ],
+      [
+        "Ilā",
+        "Sampai atau menuju"
+      ],
+      [
+        "Al-liqā’",
+        "Pertemuan"
+      ],
+      [
+        "Transliterasi",
+        "Penulisan suatu aksara dengan aksara lain"
+      ]
+    ],
+    "depth": "Dalam إِلَى اللِّقَاءِ, bagian إِلَى menunjukkan arah atau batas, sedangkan اللِّقَاءِ berkaitan dengan pertemuan. Jika digabung sebagai salam perpisahan, maknanya sampai jumpa. Bacalah teks Arab dari kanan ke kiri, lalu gunakan tulisan Latin sebagai bantuan pengucapan.",
+    "pitfall": "Ketika teman memberimu buku, pilih شُكْرًا untuk menghargai bantuan. مَرْحَبًا dipakai saat menyambut seseorang."
   },
   {
     "id": "jp",
@@ -1347,7 +2399,31 @@
         "Kamu berpisah dengan teman yang akan ditemui lagi besok.",
         "Kamu berkata sampai besok kepada teman sekelas."
       ]
-    ]
+    ],
+    "glossary": [
+      [
+        "Konnichiwa",
+        "Sapaan pada siang hari"
+      ],
+      [
+        "Arigatō gozaimasu",
+        "Terima kasih dalam ragam sopan"
+      ],
+      [
+        "Mata",
+        "Lagi"
+      ],
+      [
+        "Ashita",
+        "Besok"
+      ],
+      [
+        "Hiragana",
+        "Aksara Jepang untuk menuliskan bunyi suku kata"
+      ]
+    ],
+    "depth": "Perhatikan bagian akhir こんにちは. Huruf は pada sapaan ini dibaca wa. Untuk berpamitan, gabungkan また yang berarti lagi dan 明日 yang dibaca ashita atau besok. Dalam percakapan dengan teman, gabungan ini menyatakan harapan bertemu lagi besok.",
+    "pitfall": "Jika rencana bertemu besok belum ada, bagian ashita dapat dihilangkan dalam percakapan santai. またね atau mata ne berarti sampai jumpa."
   },
   {
     "id": "zh",
@@ -1377,7 +2453,35 @@
         "Kamu mengucapkan sampai jumpa pada akhir percakapan.",
         "Kamu menutup pertemuan dengan salam perpisahan."
       ]
-    ]
+    ],
+    "glossary": [
+      [
+        "Nǐ",
+        "Kamu"
+      ],
+      [
+        "Hǎo",
+        "Baik"
+      ],
+      [
+        "Xièxie",
+        "Terima kasih"
+      ],
+      [
+        "Zài",
+        "Lagi dalam ungkapan perpisahan"
+      ],
+      [
+        "Jiàn",
+        "Bertemu"
+      ],
+      [
+        "Pinyin",
+        "Penulisan bunyi Mandarin dengan huruf Latin"
+      ]
+    ],
+    "depth": "Dalam 你好, dua karakter bersama-sama menjadi sapaan. Dalam 再见, gagasan bertemu lagi menjadi ungkapan perpisahan. Tanda di atas vokal pada pinyin membantu mengenali nada. Bacalah tiap ungkapan sebagai satu kesatuan yang memiliki fungsi percakapan.",
+    "pitfall": "Kata 谢谢 menyampaikan penghargaan atas tindakan orang lain. Untuk menutup percakapan sesudah menerima bantuan, kamu dapat mengucapkan 谢谢 lalu 再见."
   },
   {
     "id": "ko",
@@ -1407,7 +2511,31 @@
         "Kamu tetap di tempat dan orang lain pergi.",
         "Kamu melepas tamu yang pulang sementara kamu tetap di kelas."
       ]
-    ]
+    ],
+    "glossary": [
+      [
+        "Annyeonghaseyo",
+        "Salam sopan ketika bertemu"
+      ],
+      [
+        "Gamsahamnida",
+        "Terima kasih"
+      ],
+      [
+        "Gaseyo",
+        "Silakan pergi dalam bentuk hormat"
+      ],
+      [
+        "Gyeseyo",
+        "Silakan tetap tinggal dalam bentuk hormat"
+      ],
+      [
+        "Hangeul",
+        "Aksara Korea"
+      ]
+    ],
+    "depth": "Bahasa Korea membedakan ucapan perpisahan menurut siapa yang pergi. Saat kamu tetap di toko dan tamu pulang, ucapkan 안녕히 가세요. Jika kamu pulang sementara gurumu tetap di sekolah, ucapkan 안녕히 계세요 atau annyeonghi gyeseyo.",
+    "pitfall": "Gunakan posisi lawan bicara sebagai petunjuk. Bila orang yang disapa tetap tinggal, pilih bentuk gyeseyo."
   },
   {
     "id": "de",
@@ -1437,7 +2565,19 @@
         "Kamu mengucapkan sampai jumpa pada akhir percakapan.",
         "Kamu menutup pertemuan dengan salam perpisahan."
       ]
-    ]
+    ],
+    "glossary": [
+      [
+        "Tag",
+        "Hari"
+      ],
+      [
+        "Danke",
+        "Terima kasih"
+      ]
+    ],
+    "depth": "Perhatikan huruf kapital dalam Guten Tag. Kata benda dalam bahasa Jerman seperti Tag diawali huruf besar meski berada di tengah kalimat. Setelah menyapa petugas dan mendapatkan bantuan, gunakan Danke schön. Akhiri percakapan secara sopan dengan Auf Wiedersehen.",
+    "pitfall": "Saat menulis, jangan menghilangkan dua titik di atas ö pada schön. Jika papan ketik tidak mendukungnya, bentuk schoen dapat mewakili ejaan tersebut."
   },
   {
     "id": "fr",
@@ -1467,6 +2607,954 @@
         "Kamu mengucapkan sampai jumpa pada akhir percakapan.",
         "Kamu menutup pertemuan dengan salam perpisahan."
       ]
-    ]
+    ],
+    "glossary": [
+      [
+        "Merci",
+        "Terima kasih"
+      ],
+      [
+        "Beaucoup",
+        "Banyak"
+      ],
+      [
+        "Bonsoir",
+        "Selamat sore atau malam ketika menyapa"
+      ]
+    ],
+    "depth": "Pisahkan fungsi ungkapan dari waktu pemakaian. Saat memasuki toko pada siang hari, gunakan Bonjour. Pada malam hari, gunakan Bonsoir. Sesudah petugas memberi petunjuk, gabungan Merci dan beaucoup memperkuat rasa terima kasih.",
+    "pitfall": "Bila percakapan selesai setelah memperoleh bantuan, dua tindakan bahasa dapat muncul berurutan. Merci beaucoup menghargai bantuan, kemudian Au revoir menandai perpisahan."
+  },
+  {
+    "id": "pangkat",
+    "subject": "Matematika",
+    "title": "Sifat pangkat bulat",
+    "term": "10a",
+    "track": "all",
+    "lead": "Sebuah kotak berisi 2 kantong, setiap kantong berisi 2 bungkus, masing-masing memuat 2 kartu. Tiga tingkat penggandaan menghasilkan 2 × 2 × 2 = 8 kartu. Notasi 2³ memadatkan perkalian itu.",
+    "task": "Hitung (2³)² ÷ 2⁴ melalui dua cara.",
+    "solution": "Kalikan eksponen dalam kurung lalu kurangi empat, sehingga tersisa 2² = 4. Dengan nilai langsung, 8² ÷ 16 = 64 ÷ 16 = 4.",
+    "points": [
+      [
+        "Basis",
+        "Bilangan yang dikalikan berulang",
+        "Angka 2 pada 2³",
+        "Angka 7 pada 7⁴"
+      ],
+      [
+        "Eksponen",
+        "Penanda banyak faktor yang sama untuk pangkat bulat positif",
+        "Angka 3 pada 2³",
+        "Angka 4 di kanan atas 7⁴"
+      ],
+      [
+        "Pangkat negatif",
+        "Pangkat yang menghasilkan kebalikan pangkat positif untuk basis tidak nol",
+        "2⁻³ = 1/8",
+        "5⁻² = 1/25"
+      ]
+    ],
+    "glossary": [
+      [
+        "Faktor",
+        "Bilangan yang dikalikan"
+      ],
+      [
+        "Kebalikan",
+        "Bilangan yang jika dikalikan dengan nilai asal menghasilkan satu"
+      ]
+    ],
+    "depth": "Uraikan 3² × 3³ menjadi dua faktor 3 diikuti tiga faktor 3. Jumlah faktor 3 menjadi lima sehingga hasilnya 3⁵. Saat membagi 3⁵ oleh 3², dua pasang faktor saling menghilangkan dan tersisa 3³. Dari pola ini 3² ÷ 3² = 3⁰ = 1.",
+    "pitfall": "Pada (3²)³, satu kelompok berisi dua faktor diulang tiga kali. Kalikan eksponen menjadi 6. Penjumlahan eksponen digunakan saat mengalikan dua pangkat berbasis sama."
+  },
+  {
+    "id": "akar",
+    "subject": "Matematika",
+    "title": "Bentuk akar dan pangkat pecahan",
+    "term": "10a",
+    "track": "all",
+    "lead": "Jika luas sebuah persegi 50 cm², sisi positifnya adalah √50 cm. Nilai ini berada di antara 7 dan 8 karena 49 < 50 < 64. Sebelum memakai desimal, kita bisa mempertahankan nilai tepat dengan menyederhanakan bentuk akarnya.",
+    "task": "Tentukan keliling persegi dengan luas 72 cm² tanpa pembulatan.",
+    "solution": "Sisi √72 = √(36 × 2) = 6√2 cm. Kalikan empat untuk memperoleh 24√2 cm. Kuadrat sisi kembali menghasilkan 72.",
+    "points": [
+      [
+        "Radikan",
+        "Bilangan di dalam tanda akar",
+        "Angka 50 dalam √50",
+        "Angka 7 dalam √7"
+      ],
+      [
+        "Kuadrat sempurna",
+        "Bilangan hasil kuadrat bilangan bulat",
+        "49 = 7²",
+        "121 = 11²"
+      ],
+      [
+        "Akar sejenis",
+        "Bentuk akar yang setelah disederhanakan mempunyai jenis dan isi akar sama",
+        "2√3 dan 5√3",
+        "√8 dan √2 setelah penyederhanaan"
+      ]
+    ],
+    "glossary": [
+      [
+        "Pangkat pecahan",
+        "Pangkat yang menyatakan operasi akar dan pangkat"
+      ],
+      [
+        "Akar kuadrat utama",
+        "Nilai tak negatif yang kuadratnya sama dengan bilangan asal"
+      ]
+    ],
+    "depth": "Pecah 50 menjadi 25 × 2. Karena kedua faktor tak negatif, √50 = √25 × √2 = 5√2. Dengan cara sama √8 = 2√2. Gabungkan keduanya seperti menggabungkan lima kelompok dan dua kelompok yang sama besar. Dalam notasi pangkat, √2 ditulis 2^(1/2).",
+    "pitfall": "Uji dugaan √(9 + 16) = √9 + √16. Sisi kiri 5, sisi kanan 7. Pemisahan akar pada perkalian tidak otomatis berlaku pada penjumlahan."
+  },
+  {
+    "id": "eksponensial",
+    "subject": "Matematika",
+    "title": "Pertumbuhan eksponensial",
+    "term": "10a",
+    "track": "all",
+    "lead": "Sebuah pesan disalin sehingga jumlah seluruh salinan menjadi dua kali lipat setiap putaran. Jika semula ada 3, banyak salinan berturut-turut adalah 3, 6, 12 dan 24. Selisih berubah, sedangkan perbandingan dua nilai berurutan tetap.",
+    "task": "Nilai suatu barang tersisa setengah setiap periode. Berapa periode agar 160 menjadi 20?",
+    "solution": "Bandingkan 20 dengan 160. Hasilnya 1/8 = (1/2)³. Periksa urutan 160, 80, 40, 20. Ada tiga perubahan.",
+    "points": [
+      [
+        "Nilai awal",
+        "Nilai ketika waktu atau nomor putaran sama dengan nol",
+        "Angka 3 pada 3 × 2ᵗ",
+        "Angka 80 pada 80 × 0,5ᵗ"
+      ],
+      [
+        "Faktor pertumbuhan",
+        "Pengali tetap yang lebih besar dari satu",
+        "Dikali 2 setiap putaran",
+        "Dikali 1,1 setiap tahun"
+      ],
+      [
+        "Faktor peluruhan",
+        "Pengali tetap positif kurang dari satu",
+        "Dikali 0,5 setiap jam",
+        "Dikali 0,8 setiap putaran"
+      ]
+    ],
+    "glossary": [
+      [
+        "Eksponensial",
+        "Hubungan dengan variabel pada pangkat"
+      ],
+      [
+        "Variabel",
+        "Lambang untuk nilai yang berubah"
+      ],
+      [
+        "Persamaan",
+        "Kalimat matematika dengan tanda sama dengan"
+      ]
+    ],
+    "depth": "Gunakan model y = a × bᵗ. Huruf a menyatakan nilai awal, b menyatakan pengali dan t menyatakan banyak selang waktu. Untuk mencari kapan jumlah salinan 48, bagi 48 dengan 3 sehingga 2ᵗ = 16. Karena 16 = 2⁴, perlu empat putaran.",
+    "pitfall": "Pertambahan 10% dari nilai terakhir memberi pengali 1,1. Memakai 0,1 saja hanya menghasilkan bagian tambahan."
+  },
+  {
+    "id": "spl",
+    "subject": "Matematika",
+    "title": "Sistem persamaan linear tiga variabel",
+    "term": "10a",
+    "track": "all",
+    "lead": "Di koperasi, harga satu pena, satu buku dan satu penghapus dinyatakan dalam ribuan rupiah dengan p, b dan h. Tiga transaksi memberi p + b + h = 12, p + b = 10 dan b + h = 8. Kita mencari satu kelompok nilai yang memenuhi ketiganya sekaligus.",
+    "task": "Jika x + y + z = 15, x + y = 11 dan x + z = 9, tentukan ketiga nilai.",
+    "solution": "Kurangi persamaan pertama dengan kedua untuk memperoleh z = 4. Dari persamaan ketiga x = 5. Maka y = 6. Periksa 5 + 6 + 4 = 15.",
+    "points": [
+      [
+        "Eliminasi",
+        "Menggabungkan persamaan untuk menghilangkan variabel",
+        "Mengurangi persamaan pertama dengan kedua agar p dan b hilang",
+        "Mengurangi dua persamaan yang memiliki suku 3x sama"
+      ],
+      [
+        "Substitusi",
+        "Mengganti suatu variabel dengan nilai atau ekspresi setara",
+        "Mengganti h dengan 2 pada b + h = 8",
+        "Memasukkan y = 5 ke dalam x + y = 9"
+      ],
+      [
+        "Verifikasi",
+        "Menguji hasil pada seluruh syarat awal",
+        "Mengecek 4 + 6 + 2 = 12 setelah menyelesaikan sistem",
+        "Memastikan semua transaksi cocok dengan harga temuan"
+      ]
+    ],
+    "glossary": [
+      [
+        "SPLTV",
+        "Sistem persamaan linear tiga variabel"
+      ],
+      [
+        "Linear",
+        "Hubungan dengan variabel berpangkat satu tanpa perkalian antarvariabel"
+      ],
+      [
+        "Koefisien",
+        "Bilangan pengali variabel"
+      ]
+    ],
+    "depth": "Kurangi transaksi pertama dengan kedua. Dua barang yang sama hilang dan tersisa h = 2. Dari b + h = 8 diperoleh b = 6. Gunakan p + b = 10 untuk mendapat p = 4. Harga pena Rp4.000, buku Rp6.000 dan penghapus Rp2.000.",
+    "pitfall": "Tiga catatan belum tentu cukup jika salah satu hanya pengulangan dua kali transaksi lain. Periksa apakah setiap catatan memberi informasi baru."
+  },
+  {
+    "id": "daerah",
+    "subject": "Matematika",
+    "title": "Daerah penyelesaian pertidaksamaan",
+    "term": "10a",
+    "track": "all",
+    "lead": "Sebuah meja menampung maksimal 12 kotak. Kotak besar memakai dua satuan bahan dan kotak kecil satu satuan. Persediaan bahan 18 satuan. Misalkan x banyak kotak besar dan y banyak kotak kecil. Dua batas yang harus dipenuhi ialah x + y ≤ 12 dan 2x + y ≤ 18.",
+    "task": "Berapa kotak kecil paling banyak bila dibuat 7 kotak besar?",
+    "solution": "Batas meja memberi y ≤ 5. Batas bahan memberi 14 + y ≤ 18 sehingga y ≤ 4. Ambil batas yang lebih ketat, yaitu 4.",
+    "points": [
+      [
+        "Garis batas",
+        "Garis saat pertidaksamaan menjadi persamaan",
+        "x + y = 12 sebagai batas kapasitas",
+        "2x + y = 18 sebagai batas penggunaan bahan"
+      ],
+      [
+        "Titik uji",
+        "Pasangan nilai yang dicoba untuk menentukan sisi yang sesuai",
+        "Memasukkan (0,0) ke 2x + y ≤ 18 untuk memilih sisi arsiran",
+        "Menguji (1,1) saat menentukan arah arsiran"
+      ],
+      [
+        "Daerah layak",
+        "Irisan semua daerah yang memenuhi syarat",
+        "Kumpulan semua pasangan tak negatif yang lolos kedua batas",
+        "Bagian grafik yang berada dalam seluruh arsiran syarat"
+      ]
+    ],
+    "glossary": [
+      [
+        "Pertidaksamaan",
+        "Perbandingan dengan tanda kurang atau lebih"
+      ],
+      [
+        "Irisan",
+        "Bagian yang termasuk dalam semua himpunan terkait"
+      ],
+      [
+        "Tak negatif",
+        "Nol atau positif"
+      ]
+    ],
+    "depth": "Garis x + y = 12 melalui (12,0) dan (0,12). Garis 2x + y = 18 melalui (9,0) dan (0,18). Titik (0,0) memenuhi kedua batas. Ambil sisi kedua garis yang memuat titik itu dan batasi pada x dan y tak negatif. Untuk jumlah kotak pilih titik berkoordinat bulat.",
+    "pitfall": "Pasangan (8,4) memenuhi batas jumlah kotak tetapi membutuhkan 20 satuan bahan. Satu syarat yang gagal sudah cukup untuk menolak rencana."
+  },
+  {
+    "id": "kuadrat",
+    "subject": "Matematika",
+    "title": "Akar persamaan kuadrat",
+    "term": "10a",
+    "track": "all",
+    "lead": "Sebuah taman berbentuk persegi panjang dengan lebar x meter dan panjang x + 3 meter. Luasnya 40 m². Dari x(x + 3) = 40 diperoleh x² + 3x − 40 = 0. Mengubah situasi menjadi persamaan memudahkan kita mencari ukuran yang belum diketahui.",
+    "task": "Cari dua bilangan bulat positif berurutan yang hasil kalinya 56.",
+    "solution": "n(n + 1) = 56 menjadi (n + 8)(n − 7) = 0. Nilai positif n = 7 sehingga pasangannya 7 dan 8.",
+    "points": [
+      [
+        "Faktorisasi",
+        "Menulis ekspresi menjadi perkalian faktor",
+        "x² + 3x − 40 menjadi (x + 8)(x − 5)",
+        "x² − 9 ditulis sebagai (x − 3)(x + 3)"
+      ],
+      [
+        "Akar persamaan",
+        "Nilai variabel yang membuat persamaan benar",
+        "x = 5 memenuhi x² + 3x − 40 = 0",
+        "x = −3 membuat x² − 9 = 0"
+      ],
+      [
+        "Diskriminan",
+        "Nilai b² − 4ac yang menentukan jenis akar persamaan ax² + bx + c = 0",
+        "3² − 4(1)(−40) = 169 untuk memeriksa jenis akar",
+        "Menghitung 4² − 4(1)(4) guna menentukan banyak akar real"
+      ]
+    ],
+    "glossary": [
+      [
+        "Koefisien",
+        "Bilangan pengali variabel"
+      ],
+      [
+        "Akar real",
+        "Penyelesaian pada garis bilangan real"
+      ],
+      [
+        "Akar kembar",
+        "Dua akar yang nilainya sama"
+      ]
+    ],
+    "depth": "Cari dua bilangan dengan hasil kali −40 dan jumlah 3, yaitu 8 dan −5. Karena perkalian keduanya dalam bentuk faktor sama dengan nol, setidaknya satu faktor harus nol. Diperoleh x = −8 atau x = 5. Lebar harus positif sehingga taman berukuran 5 m kali 8 m.",
+    "pitfall": "Untuk a tidak nol, diskriminan positif memberi dua akar real berbeda, nol memberi akar kembar dan negatif memberi dua akar kompleks tak real. Sesudah menghitung, periksa arti akar dalam konteks soal."
+  },
+  {
+    "id": "parabola",
+    "subject": "Matematika",
+    "title": "Grafik dan titik puncak fungsi kuadrat",
+    "term": "10b",
+    "track": "all",
+    "lead": "Model tinggi bola diberikan oleh h(t) = −(t − 2)² + 5, dalam meter untuk waktu t detik dari 0 sampai 4. Ketika t mendekati 2, kuadrat selisih mendekati nol. Karena suku kuadrat dikurangkan, tinggi terbesar dicapai tepat saat t = 2.",
+    "task": "Tentukan puncak y = 2(x + 1)² − 3 dan bandingkan nilai di x = −2 dan x = 0.",
+    "solution": "Bagian kuadrat menjadi nol pada x = −1. Puncak minimum (−1,−3). Kedua titik yang berjarak satu dari sumbu memiliki nilai y = −1.",
+    "points": [
+      [
+        "Parabola",
+        "Bentuk kurva grafik fungsi kuadrat",
+        "Lengkung grafik y = x²",
+        "Kurva yang membuka ke bawah pada grafik y = −x² + 4"
+      ],
+      [
+        "Sumbu simetri",
+        "Garis yang membagi grafik menjadi dua bagian cermin",
+        "Garis t = 2 pada model bola",
+        "Garis x = 3 pada y = (x − 3)²"
+      ],
+      [
+        "Titik puncak",
+        "Titik tempat fungsi kuadrat mencapai nilai terbesar atau terkecil",
+        "Pasangan (2,5) sebagai titik tertinggi lintasan",
+        "Pasangan (3,0) sebagai titik terendah grafik y = (x − 3)²"
+      ]
+    ],
+    "glossary": [
+      [
+        "Fungsi",
+        "Aturan yang memberikan tepat satu hasil untuk setiap masukan yang diizinkan"
+      ],
+      [
+        "Maksimum",
+        "Nilai terbesar"
+      ],
+      [
+        "Minimum",
+        "Nilai terkecil"
+      ]
+    ],
+    "depth": "Buat tabel untuk t = 0, 1, 2, 3 dan 4. Tinggi berturut-turut 1, 4, 5, 4 dan 1 meter. Titik yang sama jauhnya dari t = 2 mempunyai tinggi sama. Dalam bentuk y = a(x − p)² + q, puncaknya (p,q). Jika a positif kurva membuka ke atas, jika negatif ke bawah.",
+    "pitfall": "Jangan tertukar antara waktu tercapainya puncak dan nilai tingginya. Pada model ini waktunya 2 detik dan tingginya 5 meter."
+  },
+  {
+    "id": "trig",
+    "subject": "Matematika",
+    "title": "Perbandingan trigonometri",
+    "term": "10b",
+    "track": "all",
+    "lead": "Bayangkan segitiga siku-siku dengan panjang sisi 3, 4 dan 5. Pilih sudut lancip yang berhadapan dengan sisi 3. Terhadap sudut itu, sisi depan panjangnya 3 dan sisi samping panjangnya 4. Sisi terpanjang 5 selalu berada di depan sudut siku-siku.",
+    "task": "Jarak mendatar dari pengamat ke tiang 12 m. Tangen sudut pandang ke puncak 3/4 dan mata berada 1,5 m dari tanah datar. Berapa tinggi tiang?",
+    "solution": "Selisih tinggi puncak terhadap mata adalah 12 × 3/4 = 9 m. Tambahkan tinggi mata untuk memperoleh 10,5 m.",
+    "points": [
+      [
+        "Sinus",
+        "Perbandingan panjang sisi depan dengan sisi miring",
+        "3/5 pada segitiga dengan sisi depan 3 dan sisi miring 5",
+        "Rasio depan terhadap miring ketika mencari tinggi dari panjang tangga"
+      ],
+      [
+        "Kosinus",
+        "Perbandingan sisi samping dengan sisi miring",
+        "4/5 ketika sisi samping 4 dan sisi miring 5",
+        "Rasio samping terhadap miring untuk mencari jarak mendatar"
+      ],
+      [
+        "Tangen",
+        "Perbandingan sisi depan dengan sisi samping",
+        "3/4 ketika sisi depan 3 dan sisi samping 4",
+        "Rasio tinggi terhadap jarak mendatar saat melihat puncak"
+      ]
+    ],
+    "glossary": [
+      [
+        "Trigonometri",
+        "Kajian hubungan sudut dan panjang sisi"
+      ],
+      [
+        "Sudut lancip",
+        "Sudut lebih dari 0° dan kurang dari 90°"
+      ],
+      [
+        "Hipotenusa",
+        "Sisi miring di depan sudut siku-siku"
+      ],
+      [
+        "Rasio",
+        "Perbandingan melalui pembagian"
+      ]
+    ],
+    "depth": "Perbesar semua sisi dua kali menjadi 6, 8 dan 10. Nilai sinus tetap 6/10 = 3/5. Perbandingan terjaga karena semua sisi dikalikan dengan faktor sama. Untuk sudut yang sama, tinggi benda dapat dicari dari jarak mendatar jika tangennya diketahui.",
+    "pitfall": "Saat berpindah ke sudut lancip lainnya, sisi depan dan samping bertukar. Tandai sudut yang sedang dipakai sebelum memberi nama sisi."
+  },
+  {
+    "id": "kuartil",
+    "subject": "Matematika",
+    "title": "Kuartil dan sebaran data",
+    "term": "10b",
+    "track": "all",
+    "lead": "Dua kelas bisa memiliki nilai tengah sama tetapi sebarannya berbeda. Urutkan data 2, 4, 5, 7, 9, 11, 12, 14. Kita gunakan cara median separuh bawah dan separuh atas. Sebutkan cara ini ketika membandingkan hasil dengan perangkat lunak.",
+    "task": "Cari median dan jangkauan interkuartil untuk 1, 3, 5, 7, 9, 11, 13, 15.",
+    "solution": "Median 8. Q1 adalah (3 + 5) ÷ 2 = 4 dan Q3 adalah (11 + 13) ÷ 2 = 12. Lebar kotak 8.",
+    "points": [
+      [
+        "Median",
+        "Nilai tengah data terurut",
+        "Rata-rata 7 dan 9 di tengah delapan data",
+        "Persentil ke-50 yang membelah data terurut"
+      ],
+      [
+        "Kuartil bawah",
+        "Nilai tengah dari separuh bawah menurut cara di bab ini",
+        "Rata-rata 4 dan 5 pada kelompok bawah",
+        "Q1 yang menandai batas sekitar seperempat data terbawah"
+      ],
+      [
+        "Jangkauan interkuartil",
+        "Jarak antara kuartil atas dan kuartil bawah",
+        "11,5 − 4,5 = 7 untuk lebar bagian tengah",
+        "Selisih Q3 dan Q1 pada diagram kotak"
+      ]
+    ],
+    "glossary": [
+      [
+        "Q3",
+        "Kuartil atas atau median separuh atas pada cara ini"
+      ],
+      [
+        "Persentil",
+        "Ukuran posisi yang membagi data terurut menurut persentase"
+      ],
+      [
+        "Diagram kotak",
+        "Gambar sebaran yang menandai kuartil dan median"
+      ]
+    ],
+    "depth": "Dua angka tengah menghasilkan median 8. Dari empat data pertama diperoleh Q1 = 4,5. Dari empat terakhir diperoleh Q3 = 11,5. Jarak kedua kuartil adalah 7. Bayangkan kotak dari 4,5 sampai 11,5 dengan garis di 8. Kotak itu menunjukkan bentangan bagian tengah data.",
+    "pitfall": "Jangkauan seluruh data adalah 14 − 2 = 12. Jika 14 berubah menjadi 100, jangkauan seluruh data melonjak tetapi lebar kotak tetap sama dengan metode ini."
+  },
+  {
+    "id": "histogram",
+    "subject": "Matematika",
+    "title": "Memilih dan membaca grafik data",
+    "term": "10b",
+    "track": "all",
+    "lead": "Delapan waktu tempuh siswa dalam menit adalah 5, 6, 6, 8, 11, 12, 14 dan 18. Untuk melihat nilai satu per satu gunakan diagram titik. Untuk membandingkan jumlah siswa dalam rentang yang sama lebar, kelompokkan data dan gunakan histogram.",
+    "task": "Tambahkan data 10 dan 15 menit. Bandingkan ketiga frekuensi baru.",
+    "solution": "Angka 10 masuk kelompok kedua dan 15 masuk kelompok ketiga. Frekuensi baru 4, 4 dan 2 dengan jumlah 10.",
+    "points": [
+      [
+        "Histogram",
+        "Grafik batang berdampingan untuk interval data numerik",
+        "Batang waktu 5 sampai kurang dari 10 menit berisi empat siswa",
+        "Grafik dengan rentang tinggi badan berurutan dan batang saling menempel"
+      ],
+      [
+        "Diagram titik",
+        "Grafik yang menempatkan tiap data sebagai titik pada skala bilangan",
+        "Dua titik bertumpuk tepat pada angka 6",
+        "Satu tanda untuk setiap siswa di atas nilai yang ia peroleh"
+      ],
+      [
+        "Diagram batang kategori",
+        "Grafik yang membandingkan kelompok berlabel terpisah",
+        "Batang terpisah untuk bus, sepeda dan berjalan kaki",
+        "Membandingkan jumlah anggota setiap klub sekolah"
+      ]
+    ],
+    "glossary": [
+      [
+        "Frekuensi",
+        "Banyak data yang memenuhi kategori atau interval"
+      ],
+      [
+        "Interval",
+        "Rentang antara dua batas"
+      ],
+      [
+        "Numerik",
+        "Berbentuk bilangan"
+      ],
+      [
+        "Skala",
+        "Hubungan jarak pada grafik dengan nilai yang diwakili"
+      ]
+    ],
+    "depth": "Gunakan rentang 5 hingga kurang dari 10, 10 hingga kurang dari 15 dan 15 hingga kurang dari 20. Tinggi batangnya 4, 3 dan 1. Jumlahkan semuanya untuk memeriksa bahwa delapan siswa terwakili. Jika ada nilai tepat 10, masukkan ke kelompok kedua.",
+    "pitfall": "Tinggi batang mewakili frekuensi secara langsung pada contoh dengan lebar interval sama. Bila lebarnya berbeda, periksa apakah sumbu menunjukkan kepadatan sehingga luas batang yang mewakili frekuensi."
+  },
+  {
+    "id": "aritmetika",
+    "subject": "Matematika",
+    "title": "Barisan dan deret aritmetika",
+    "term": "11a",
+    "track": "all",
+    "lead": "Baris pertama aula berisi 12 kursi. Setiap baris berikutnya memuat 3 kursi lebih banyak. Susunan 12, 15, 18, 21 membentuk pola dengan perubahan tetap. Pertanyaan tentang satu baris dan pertanyaan tentang jumlah semua kursi memerlukan langkah berbeda.",
+    "task": "Rak pertama berisi 8 buku, tiap rak berikutnya bertambah 4. Berapa isi enam rak?",
+    "solution": "Rak keenam berisi 8 + 5 × 4 = 28. Ada tiga pasangan dengan jumlah 8 + 28 = 36. Total 108 buku.",
+    "points": [
+      [
+        "Beda",
+        "Selisih tetap antara suku berikutnya dan sebelumnya",
+        "15 − 12 = 3 sebagai tambahan tiap baris",
+        "Perubahan tetap −2 pada pola 9, 7, 5"
+      ],
+      [
+        "Suku ke-n",
+        "Nilai pada posisi n dalam urutan",
+        "Banyak kursi di baris kedelapan saja",
+        "Nilai tepat pada urutan kelima"
+      ],
+      [
+        "Jumlah n suku",
+        "Hasil penjumlahan semua nilai dari posisi pertama sampai n",
+        "Total kursi baris pertama sampai kedelapan",
+        "Akumulasi lima setoran pertama"
+      ]
+    ],
+    "glossary": [
+      [
+        "Barisan",
+        "Daftar bilangan menurut urutan tertentu"
+      ],
+      [
+        "Deret",
+        "Penjumlahan suku barisan"
+      ],
+      [
+        "Suku pertama",
+        "Nilai awal pada posisi satu"
+      ],
+      [
+        "Akumulasi",
+        "Jumlah yang terkumpul"
+      ]
+    ],
+    "depth": "Dari baris pertama ke baris kedelapan ada tujuh kali penambahan. Maka U₈ = 12 + 7 × 3 = 33. Pasangkan baris pertama dengan terakhir, kedua dengan kedua terakhir dan seterusnya. Tiap pasangan berjumlah 45. Empat pasangan memberi 180 kursi. Secara umum Uₙ = a + (n − 1)b dan Sₙ = n(a + Uₙ)/2.",
+    "pitfall": "Uji rumus pada n = 1. Jika hasilnya a + b, kamu telah menghitung satu perpindahan berlebih."
+  },
+  {
+    "id": "geometri",
+    "subject": "Matematika",
+    "title": "Barisan dan deret geometri",
+    "term": "11a",
+    "track": "all",
+    "lead": "Pada pameran, stan pertama memuat 3 kartu. Setiap stan berikutnya memuat dua kali jumlah kartu stan sebelumnya. Urutannya 3, 6, 12, 24. Selisih berubah dari 3 menjadi 6 lalu 12. Perbandingan dua suku berturutan tetap sama.",
+    "task": "Barisan dimulai dari 64 dan setiap suku menjadi separuh sebelumnya. Hitung suku kelima dan total lima suku.",
+    "solution": "Tulis 64, 32, 16, 8, 4. Suku kelima 4 sedangkan jumlahnya 124. Penurunan tiap suku tidak membuat total berkurang karena semua suku positif.",
+    "points": [
+      [
+        "Rasio",
+        "Pengali tetap dari satu suku ke suku berikutnya",
+        "6 ÷ 3 = 2 sebagai pengali pola",
+        "Pengali 0,5 pada urutan 16, 8, 4"
+      ],
+      [
+        "Suku pertama",
+        "Nilai pada posisi satu sebelum perkalian berulang",
+        "Angka 3 yang mengawali pola kartu",
+        "Angka 16 pada awal urutan 16, 8, 4"
+      ],
+      [
+        "Deret geometri",
+        "Penjumlahan suku dalam pola berasio tetap",
+        "3 + 6 + 12 + 24",
+        "16 + 8 + 4 + 2"
+      ]
+    ],
+    "glossary": [
+      [
+        "Suku",
+        "Nilai pada posisi tertentu"
+      ],
+      [
+        "Pangkat",
+        "Penulisan ringkas perkalian faktor sama"
+      ],
+      [
+        "Rasio tetap",
+        "Hasil bagi yang sama untuk setiap pasangan suku berturutan dengan pembagi tidak nol"
+      ]
+    ],
+    "depth": "Jika suku awal a dan rasio r, suku ke-n adalah a × r^(n−1). Untuk menjumlah empat stan, tulis S = 3 + 6 + 12 + 24. Kalikan dua sehingga 2S = 6 + 12 + 24 + 48. Pengurangan 2S − S menyisakan 48 − 3 = 45. Untuk r selain 1, hasil umum Sₙ = a(rⁿ − 1)/(r − 1).",
+    "pitfall": "Jika r = 1, semua suku sama. Gunakan n × a untuk menghindari pembagian dengan nol."
+  },
+  {
+    "id": "majemuk",
+    "subject": "Matematika",
+    "title": "Pertumbuhan sederhana dan majemuk",
+    "term": "11a",
+    "track": "all",
+    "lead": "Dalam simulasi kelas, 100 poin bertambah 10% setiap putaran. Aturan pertama selalu memakai 100 sebagai dasar. Aturan kedua memakai jumlah terbaru. Keduanya memberi 110 pada putaran pertama. Perbedaan mulai terlihat pada putaran kedua.",
+    "task": "Bandingkan dua model untuk 400 poin dengan laju 5% per putaran selama dua putaran.",
+    "solution": "Model sederhana memberi 400 + 20 + 20 = 440. Model majemuk memberi 420 kemudian 441 karena 5% dari 420 adalah 21.",
+    "points": [
+      [
+        "Nilai pokok",
+        "Jumlah mula-mula sebelum pertumbuhan",
+        "100 poin saat putaran nol",
+        "200 poin yang dimasukkan saat permainan dimulai"
+      ],
+      [
+        "Pertumbuhan sederhana",
+        "Tambahan yang dihitung dari pokok awal setiap periode",
+        "100, 110, 120 dengan tambahan 10 tetap",
+        "200 bertambah 20 poin setiap putaran berdasarkan 10% nilai awal"
+      ],
+      [
+        "Pertumbuhan majemuk",
+        "Tambahan yang dihitung dari nilai terkini",
+        "100, 110, 121 pada laju 10%",
+        "200 menjadi 220 lalu 242 karena tambahan ikut tumbuh"
+      ]
+    ],
+    "glossary": [
+      [
+        "Periode",
+        "Satu selang perhitungan"
+      ],
+      [
+        "Laju",
+        "Besarnya perubahan relatif per periode"
+      ],
+      [
+        "Faktor pengali",
+        "Satu ditambah laju pertumbuhan dalam desimal"
+      ]
+    ],
+    "depth": "Misalkan P nilai awal, i laju desimal dan n banyak putaran. Model sederhana menghasilkan P(1 + ni). Model majemuk mengalikan nilai sebelumnya dengan 1 + i sehingga hasilnya P(1 + i)ⁿ. Setelah tiga putaran dari 100, hasilnya 130 dan 133,1. Selisih berasal dari tambahan yang juga memperoleh pertumbuhan.",
+    "pitfall": "Samakan satuan waktu laju dengan periode perhitungan. Jika 10% berlaku per putaran, pakai n sebagai jumlah putaran dan tulis i = 0,1."
+  },
+  {
+    "id": "komposisi",
+    "subject": "Matematika",
+    "title": "Komposisi fungsi",
+    "term": "11b",
+    "track": "all",
+    "lead": "Sebuah mesin mengalikan masukan dengan dua, kemudian mesin kedua menambahkan tiga. Bila urutannya dibalik, tambahan tiga ikut dikalikan. Komposisi fungsi memadatkan beberapa langkah menjadi satu aturan sambil mempertahankan urutannya.",
+    "task": "Dengan f(x) = x − 1 dan g(x) = x², bandingkan g(f(3)) dengan f(g(3)).",
+    "solution": "Pertama, 3 − 1 = 2 lalu 2² = 4. Kedua, 3² = 9 lalu 9 − 1 = 8. Urutan memengaruhi hasil.",
+    "points": [
+      [
+        "Domain",
+        "Himpunan masukan yang diizinkan",
+        "Bilangan cacah untuk banyak barang",
+        "Semua x selain nol untuk aturan 1/x"
+      ],
+      [
+        "Range",
+        "Himpunan hasil yang benar-benar dicapai",
+        "Hasil 2, 4 dan 6 dari menggandakan 1, 2 dan 3",
+        "Seluruh hasil tak negatif dari x² untuk x real"
+      ],
+      [
+        "Komposisi",
+        "Aturan yang memakai hasil fungsi pertama sebagai masukan fungsi berikutnya",
+        "g(f(4)) ketika f bekerja dahulu",
+        "Memproses suhu dengan dua aturan berurutan"
+      ]
+    ],
+    "glossary": [
+      [
+        "Fungsi",
+        "Pemetaan setiap masukan yang sah ke satu keluaran"
+      ],
+      [
+        "Notasi",
+        "Lambang untuk menuliskan gagasan"
+      ],
+      [
+        "Bilangan cacah",
+        "Bilangan bulat mulai nol"
+      ]
+    ],
+    "depth": "Tuliskan f(x) = 2x dan g(x) = x + 3. Pada (g ∘ f)(x), mulai dari f sehingga g(2x) = 2x + 3. Sebaliknya (f ∘ g)(x) = 2(x + 3) = 2x + 6. Uji dengan x = 4 dan dapatkan 11 serta 14.",
+    "pitfall": "Periksa juga apakah hasil fungsi pertama boleh masuk ke fungsi kedua. Jika langkah kedua menghitung kebalikan suatu bilangan, langkah pertama tidak boleh menghasilkan nol."
+  },
+  {
+    "id": "invers",
+    "subject": "Matematika",
+    "title": "Membalik aturan fungsi",
+    "term": "11b",
+    "track": "all",
+    "lead": "Sebuah mesin menggandakan bilangan lalu menambahkan lima. Jika layar menampilkan 19, bilangan awal dapat ditemukan dengan melepas operasi terakhir lebih dahulu. Kurangi lima menjadi 14, lalu bagi dua menjadi tujuh.",
+    "task": "Cari invers f(x) = 3x − 6 dan periksa untuk masukan awal 5.",
+    "solution": "Dari y = 3x − 6 diperoleh x = (y + 6)/3. Hasil awal 9. Masukkan 9 ke invers untuk memperoleh (9 + 6)/3 = 5.",
+    "points": [
+      [
+        "Fungsi invers",
+        "Fungsi yang mengembalikan hasil ke masukan asal secara unik",
+        "Aturan (y − 5)/2 untuk membalik 2x + 5",
+        "Aturan y + 4 yang membatalkan x − 4"
+      ],
+      [
+        "Satu-ke-satu",
+        "Masukan berbeda selalu memberi hasil berbeda",
+        "Setiap bilangan real yang ditambah tiga menghasilkan nilai unik",
+        "Tidak ada dua masukan berbeda pada 2x yang memberi hasil sama"
+      ],
+      [
+        "Pembatasan domain",
+        "Memilih bagian masukan agar invers dapat ditentukan",
+        "Hanya memakai x ≥ 0 untuk membalik x²",
+        "Mengambil satu sisi parabola untuk mencegah dua jawaban"
+      ]
+    ],
+    "glossary": [
+      [
+        "Domain",
+        "Himpunan masukan"
+      ],
+      [
+        "Range",
+        "Himpunan keluaran yang tercapai"
+      ],
+      [
+        "Parabola",
+        "Grafik lengkung fungsi kuadrat"
+      ],
+      [
+        "Identitas",
+        "Aturan yang mengembalikan masukan tanpa perubahan"
+      ]
+    ],
+    "depth": "Dari y = 2x + 5, pindahkan lima dengan mengurangi kedua sisi. Bagi dua untuk mendapatkan x = (y − 5)/2. Namai ulang masukan sehingga f⁻¹(x) = (x − 5)/2. Uji f⁻¹(f(x)) = (2x + 5 − 5)/2 = x. Invers didefinisikan pada hasil yang dicapai fungsi awal.",
+    "pitfall": "Lambang f⁻¹ menunjukkan pembalikan fungsi. Untuk f(x) = 2x, inversnya x/2 sedangkan 1/f(x) adalah 1/(2x) saat x tidak nol."
+  },
+  {
+    "id": "lingkaran",
+    "subject": "Matematika",
+    "title": "Sudut pusat dan sudut keliling",
+    "term": "11b",
+    "track": "all",
+    "lead": "Bayangkan titik A, B dan C pada tepi roda dengan pusat O. Sudut AOB memiliki titik sudut di pusat, sedangkan ACB memiliki titik sudut pada keliling. Untuk membandingkannya, pastikan kedua sudut menghadap busur AB yang sama dan tidak melewati C.",
+    "task": "Sudut ACB 36°. Berapa sudut pusat dan sudut keliling lain yang menghadap busur sama?",
+    "solution": "Sudut pusat 2 × 36° = 72°. Sudut keliling lain tetap 36° karena menghadap busur yang sama.",
+    "points": [
+      [
+        "Sudut pusat",
+        "Sudut yang titik sudutnya di pusat lingkaran",
+        "Sudut AOB dengan O sebagai pusat",
+        "Sudut antara dua jari-jari pada pusat roda"
+      ],
+      [
+        "Sudut keliling",
+        "Sudut pada keliling yang kedua sisinya melalui dua titik lain pada lingkaran",
+        "Sudut ACB saat A, C dan B berada di keliling",
+        "Sudut di tepi yang dibentuk oleh dua tali busur"
+      ],
+      [
+        "Diameter",
+        "Tali busur yang melewati pusat",
+        "Garis lurus dari A ke B melalui O dengan kedua ujung di tepi",
+        "Ruas terpanjang yang menghubungkan dua titik lingkaran"
+      ]
+    ],
+    "glossary": [
+      [
+        "Busur",
+        "Bagian lengkung keliling di antara dua titik"
+      ],
+      [
+        "Jari-jari",
+        "Ruas dari pusat ke keliling"
+      ],
+      [
+        "Tali busur",
+        "Ruas garis penghubung dua titik di keliling"
+      ]
+    ],
+    "depth": "Sudut keliling besarnya setengah sudut pusat yang menghadap busur sama. Bila sudut pusat 100°, sudut keliling 50°. Pindahkan titik C sepanjang busur lain. Selama busur yang dihadapinya tetap sama, besar sudut keliling tetap. Saat AB diameter, busur setengah lingkaran bernilai 180° sehingga sudut kelilingnya siku-siku.",
+    "pitfall": "Dua titik A dan B membagi keliling menjadi dua busur. Sebelum membagi dua besar sudut, tentukan busur mana yang sedang dihadapi."
+  },
+  {
+    "id": "scatter",
+    "subject": "Matematika",
+    "title": "Diagram pencar dan korelasi",
+    "term": "12a",
+    "track": "all",
+    "lead": "Tiga siswa melaporkan waktu latihan 1, 2 dan 3 jam serta nilai 60, 75 dan 80. Simpan pasangan masing-masing siswa agar hubungan kedua besaran terjaga. Letakkan jam pada sumbu mendatar dan nilai pada sumbu tegak.",
+    "task": "Setelah titik (4,40) ditambahkan, apakah boleh menghapusnya karena merusak pola?",
+    "solution": "Periksa catatan asli dan alasan nilai itu muncul. Jika data benar, pertahankan dan jelaskan bahwa kecenderungan awal menjadi kurang jelas.",
+    "points": [
+      [
+        "Korelasi positif",
+        "Kecenderungan satu besaran meningkat saat yang lain meningkat",
+        "Nilai cenderung naik ketika waktu latihan bertambah",
+        "Jumlah produk cenderung naik saat jam kerja bertambah"
+      ],
+      [
+        "Korelasi negatif",
+        "Kecenderungan satu besaran turun saat yang lain meningkat",
+        "Sisa jarak turun ketika waktu perjalanan bertambah pada rute tetap",
+        "Persediaan berkurang saat jumlah penjualan bertambah tanpa pasokan baru"
+      ],
+      [
+        "Pencilan",
+        "Titik yang jauh dari pola umum pada kumpulan data",
+        "Satu nilai 20 di tengah kelompok nilai 80 hingga 90 pada durasi sama",
+        "Satu titik terpencil jauh di bawah kumpulan titik yang rapat"
+      ]
+    ],
+    "glossary": [
+      [
+        "Diagram pencar",
+        "Grafik yang menandai tiap pasangan data dengan satu titik"
+      ],
+      [
+        "Korelasi",
+        "Ukuran atau gambaran hubungan dua besaran"
+      ],
+      [
+        "Kausalitas",
+        "Hubungan ketika perubahan satu hal menyebabkan perubahan lainnya"
+      ]
+    ],
+    "depth": "Gambar titik (1,60), (2,75) dan (3,80). Arah umum naik, tetapi kenaikannya 15 lalu 5. Artinya garis lurus hanya dapat menjadi pendekatan. Sebelum membuat kesimpulan, periksa apakah ada faktor lain seperti pengalaman sebelumnya dan apakah jumlah siswa cukup.",
+    "pitfall": "Mengurutkan kolom nilai sendiri akan mengubah pasangan asli. Hubungan yang terlihat setelah itu bisa merupakan akibat pengurutan."
+  },
+  {
+    "id": "peluang",
+    "subject": "Matematika",
+    "title": "Peluang gabungan kejadian",
+    "term": "12a",
+    "track": "all",
+    "lead": "Sebuah dadu seimbang dilempar sekali. Misalkan A menyatakan hasil genap dan B menyatakan hasil lebih dari tiga. Tulis A = {2,4,6} dan B = {4,5,6}. Dua hasil muncul di kedua daftar sehingga menghitung jumlah anggota saja dapat menimbulkan hitungan ganda.",
+    "task": "Pada dadu yang sama, berapa peluang muncul angka ganjil atau lebih dari empat?",
+    "solution": "Daftar ganjil 1, 3, 5 dan daftar lebih dari empat 5, 6. Angka 5 dihitung sekali. Peluang 4/6 = 2/3.",
+    "points": [
+      [
+        "Irisan",
+        "Hasil yang termasuk dalam kedua kejadian sekaligus",
+        "Angka 4 dan 6 yang genap sekaligus lebih dari tiga",
+        "Siswa yang mengikuti musik dan olahraga sekaligus"
+      ],
+      [
+        "Gabungan",
+        "Hasil yang termasuk sedikitnya satu dari dua kejadian",
+        "Himpunan 2, 4, 5, 6 yang memenuhi salah satu atau kedua syarat",
+        "Peserta yang memilih musik atau olahraga termasuk pemilih keduanya"
+      ],
+      [
+        "Komplemen",
+        "Seluruh hasil yang tidak memenuhi kejadian tertentu",
+        "Angka ganjil sebagai kebalikan kejadian genap",
+        "Semua anggota kelas yang tidak masuk klub musik"
+      ]
+    ],
+    "glossary": [
+      [
+        "Ruang sampel",
+        "Seluruh hasil yang mungkin"
+      ],
+      [
+        "Kejadian",
+        "Kumpulan hasil yang sedang ditinjau"
+      ],
+      [
+        "Peluang",
+        "Ukuran kemungkinan antara nol dan satu"
+      ],
+      [
+        "Saling lepas",
+        "Tidak memiliki hasil yang sama"
+      ]
+    ],
+    "depth": "Untuk hasil yang sama mungkin, bagi banyak hasil yang memenuhi syarat dengan banyak hasil dalam ruang sampel. Peluang gabungan A dan B adalah (3 + 3 − 2)/6 = 4/6. Dua hasil yang dihitung dua kali dikurangi sekali. Jika dua kejadian saling lepas, bagian pengurang bernilai nol.",
+    "pitfall": "Dalam soal ini kata atau mencakup hasil yang memenuhi kedua syarat. Jika diminta tepat satu syarat, keluarkan seluruh irisan."
+  },
+  {
+    "id": "syarat",
+    "subject": "Matematika",
+    "title": "Peluang bersyarat",
+    "term": "12b",
+    "track": "all",
+    "lead": "Di kelas berisi 30 siswa, 12 mengikuti klub musik. Dari 12 anggota itu, 9 juga mengikuti olahraga. Jika siswa dipilih secara acak dari anggota musik saja, informasi ini mengubah kelompok yang dipakai sebagai pembagi.",
+    "task": "Dari 40 siswa, 16 naik bus. Di antara pengguna bus, 6 datang sebelum pukul tujuh. Hitung peluang datang sebelum pukul tujuh jika dipilih dari pengguna bus.",
+    "solution": "Pilih hanya 16 pengguna bus sebagai kelompok acuan. Enam memenuhi syarat waktu, jadi peluang 6/16 = 3/8.",
+    "points": [
+      [
+        "Peluang bersyarat",
+        "Peluang setelah diketahui satu syarat telah dipenuhi",
+        "9/12 untuk olahraga dengan syarat ikut musik",
+        "Peluang terpilih ketua jika diketahui peserta dari kelas XI"
+      ],
+      [
+        "Peluang irisan",
+        "Peluang memenuhi dua syarat dari seluruh ruang sampel",
+        "9/30 untuk ikut musik sekaligus olahraga dari seluruh kelas",
+        "Proporsi seluruh siswa yang mengikuti dua klub sekaligus"
+      ],
+      [
+        "Kejadian independen",
+        "Dua kejadian yang peluang salah satunya tidak berubah setelah yang lain diketahui",
+        "Hasil dua lemparan koin seimbang yang dilakukan secara bebas",
+        "Hasil dadu pertama tidak memberi informasi tentang dadu kedua yang dilempar terpisah"
+      ]
+    ],
+    "glossary": [
+      [
+        "Ruang sampel",
+        "Semua hasil yang mungkin sebelum pembatasan"
+      ],
+      [
+        "Proporsi",
+        "Bagian dibandingkan dengan keseluruhan"
+      ],
+      [
+        "Penyebut",
+        "Angka pembagi dalam pecahan"
+      ]
+    ],
+    "depth": "Gunakan simbol P(O diberikan M) untuk peluang olahraga setelah keanggotaan musik diketahui. Ambil anggota kedua klub sebagai pembilang dan jumlah anggota musik sebagai penyebut. Hasilnya 9/12 = 3/4. Untuk arah sebaliknya dibutuhkan jumlah semua anggota olahraga.",
+    "pitfall": "Membalik syarat dapat mengubah penyebut. Jika ternyata ada 18 anggota olahraga, peluang musik di antara peserta olahraga adalah 9/18 = 1/2."
+  },
+  {
+    "id": "kombinasi",
+    "subject": "Matematika",
+    "title": "Permutasi dan kombinasi",
+    "term": "12b",
+    "track": "all",
+    "lead": "Empat calon A, B, C dan D akan mengisi dua tempat. Apakah A lalu B berbeda dari B lalu A? Jika perannya ketua dan sekretaris, keduanya berbeda. Bila hanya memilih dua wakil dengan tugas setara, keduanya membentuk kelompok yang sama.",
+    "task": "Dari lima siswa pilih tiga wakil setara. Berapa kelompok berbeda yang mungkin?",
+    "solution": "Jika berurutan ada 5 × 4 × 3 = 60. Setiap kelompok muncul enam kali, sehingga banyak kelompok 60 ÷ 6 = 10.",
+    "points": [
+      [
+        "Aturan perkalian",
+        "Mengalikan banyak pilihan pada tahap yang dilakukan berurutan",
+        "3 baju dikombinasikan dengan 2 celana menghasilkan 6 pakaian",
+        "Menghitung pasangan menu dari 4 makanan dan 3 minuman"
+      ],
+      [
+        "Permutasi",
+        "Pemilihan dengan susunan atau posisi berbeda diperhitungkan",
+        "Memilih ketua serta sekretaris dari empat calon",
+        "Menentukan juara pertama dan kedua tanpa peringkat bersama"
+      ],
+      [
+        "Kombinasi",
+        "Pemilihan kelompok tanpa memperhatikan susunan anggota",
+        "Memilih dua wakil setara dari empat calon",
+        "Memilih tiga buku berbeda untuk dibawa tanpa memperhatikan urutan"
+      ]
+    ],
+    "glossary": [
+      [
+        "Faktorial",
+        "Perkalian bilangan bulat positif dari suatu bilangan sampai satu, dengan 0! bernilai satu"
+      ],
+      [
+        "Urutan",
+        "Susunan yang membedakan posisi"
+      ],
+      [
+        "Tanpa pengulangan",
+        "Anggota yang sudah dipilih tidak dapat dipilih lagi"
+      ]
+    ],
+    "depth": "Untuk dua jabatan ada empat pilihan pertama dan tiga pilihan kedua. Hasil 4 × 3 = 12. Untuk wakil setara, setiap pasangan tadi tercatat dua kali, misalnya AB dan BA. Bagi 12 dengan 2! = 2 sehingga tersisa enam pasangan berbeda.",
+    "pitfall": "Jika memilih tiga wakil setara, setiap kelompok bisa ditulis dalam 3! = 6 susunan. Membagi dengan tiga saja masih menyisakan hitungan ganda."
   }
 ]
