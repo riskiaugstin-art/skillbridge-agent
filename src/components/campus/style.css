@@ -413,6 +413,14 @@ body:has(dialog[open]) {
 .smk .paper{line-height:1.65;width:min(100%,800px);margin-inline:auto}
 .smk .paper p,.smk details{padding:13px 16px;background:#e2f7ef;border-radius:12px}
 .smk summary{cursor:pointer;font-weight:900;color:#075e56}
+.smk .paper.bookFilters{width:100%}
+.bookFilters>div:first-of-type{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,145px),1fr));gap:12px}
+.bookFilters label,.bookFilters select,.workbook label,.workbook textarea{display:grid;gap:5px;min-width:0;width:100%}
+.smk .workbook,.smkList a,.smkList a>div{min-width:0;overflow-wrap:anywhere}
+.app-frame .smk .workbook button{height:auto;min-height:46px;white-space:normal;line-height:1.5;padding:12px;overflow-wrap:anywhere}
+.workbook article{border-top:2px dashed #bbd8d8;padding-top:18px}
+.workbook article h3{margin:0 0 8px;color:#0056ab}
+.workbook article p{margin-top:10px}
 .app-frame .battleLobby .duelModes button{padding:8px 3px;min-width:0;flex-wrap:wrap;font-size:clamp(12px,2vw,16px)}
 .guestStrip{display:flex;align-items:center;justify-content:space-between;gap:12px;background:#fff7d3;color:#122c4d;padding:10px 14px;border:2px solid #122c4d;border-radius:14px;font-size:14px;line-height:1.45}.guestStrip b{color:#08665d;margin-right:8px}.guestStrip a{color:#004dae;font-weight:900;text-decoration:underline}
 /* Public website */
