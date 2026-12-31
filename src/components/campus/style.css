@@ -427,7 +427,34 @@ body:has(dialog[open]) {
 .workbook dl div{background:#edf8f5;color:#142033;border-left:4px solid #11746e;padding:12px;border-radius:10px}
 .workbook dt{font-weight:900;color:#085856}
 .workbook dd{margin:4px 0 0}
-.workbook article p{margin-top:10px}
+#readingStart{scroll-margin-top:88px}
+.bookContents{display:grid;gap:10px}
+.bookContents a{display:flex;align-items:center;gap:14px;color:#163453;padding:14px;border:1px solid #9ebcb8;border-radius:14px;text-decoration:none;background:#fff;overflow-wrap:anywhere;font-weight:850}
+.bookContents a:hover,.bookContents a:focus-visible{background:#fff3ba}
+.bookContents b{background:#0759a8;color:white;padding:5px 14px;border-radius:10px}
+.bookContents small{display:block;color:#475d70;font-weight:600;line-height:1.6;margin-top:4px}
+.smk .paper.readerPage{font:400 1.12rem/1.8 Georgia,"Times New Roman",serif;background:#fffdf7;color:#172c41;padding:clamp(18px,4vw,56px);max-width:100%;width:min(100%,780px)}
+.smk .readerPage.largeText{font-size:1.36rem}
+.readerPage :is(h1,h2,h3,summary,small,.btn){font-family:system-ui,sans-serif;line-height:1.35}
+.readerPage h1{font-size:1.9em;margin:.35em 0}
+.readerPage h2{font-size:1.35em;color:#075c61;margin:1.6em 0 .6em}
+.readerPage h3{font-size:1.09em;margin:1.3em 0 .3em;color:#064a91}
+.smk .paper.readerPage p{font:inherit;background:none;margin:.6em 0 1em;padding:0}
+.smk .paper.readerPage .readerGoal{color:#085751;font-weight:bold}
+.smk .paper.readerPage .bookExample{padding:0 0 0 1em;border-left:4px solid #ebae16}
+.readerPage aside{background:#fff3c9;padding:1em;border-radius:12px;margin:1em 0}
+.readerPage details{font-size:.92em}
+.readerPage .bookRecap{background:#e4f6f1;border-radius:14px;padding:1em;margin:2em 0}
+.readerPage .bookRecap h2{margin-top:0}
+.readerPage ul{padding-left:1.25em}
+.readerPage li{margin:.5em 0}
+.readerPage .readerTable{max-width:100%;overflow:auto;margin-top:1.25em}
+.readerTable table{width:100%;border-collapse:collapse;font:normal .88em/1.55 system-ui,sans-serif;color:#15283a;text-align:left}
+.readerTable caption{text-align:left;font-weight:800;padding-bottom:8px}
+.readerTable :is(th,td){padding:10px;min-width:5em;border:1px solid #bad6d1;vertical-align:top;overflow-wrap:normal}
+.readerTable th{background:#085e5d;color:white}
+.readerTable tbody tr:nth-child(even){background:#e6f6ef}
+.app-frame .smk .readerPage button.termHint{white-space:normal;line-height:inherit;font:inherit;display:inline;padding:0;min-height:0;height:auto}
 .app-frame .battleLobby .duelModes button{padding:8px 3px;min-width:0;flex-wrap:wrap;font-size:clamp(12px,2vw,16px)}
 .guestStrip{display:flex;align-items:center;justify-content:space-between;gap:12px;background:#fff7d3;color:#122c4d;padding:10px 14px;border:2px solid #122c4d;border-radius:14px;font-size:14px;line-height:1.45}.guestStrip b{color:#08665d;margin-right:8px}.guestStrip a{color:#004dae;font-weight:900;text-decoration:underline}
 /* Public website */

@@ -1,0 +1,623 @@
+{
+  "mtk-diskon": {
+    "task": "Bandingkan diskon 30% dan diskon berturut-turut 20% lalu 10% pada harga Rp100.000. Jelaskan selisihnya.",
+    "solution": "Sekali potong menghasilkan Rp70.000. Dua potongan menghasilkan Rp80.000 lalu Rp72.000. Potongan kedua dihitung dari harga yang sudah turun.",
+    "scenarios": [
+      "Nilai yang menjadi dasar penghitungan potongan pertama pada label harga.",
+      "Selisih antara harga pada label dan jumlah yang harus diserahkan di kasir.",
+      "Biaya membeli barang setelah semua voucher pengurang harga diterapkan."
+    ]
+  },
+  "en-help": {
+    "task": "Buat dialog saat tamu membawa dua tas. Tawarkan bantuan spesifik dan beri kesempatan menolak.",
+    "solution": "“May I carry one of your bags?” “No, thanks. I can manage.” “All right.” Tamu merasa mampu sendiri sehingga petugas menghormati jawabannya.",
+    "scenarios": [
+      "May I open the door for you?",
+      "That would be great, thank you!",
+      "Thanks, but I can do it myself."
+    ]
+  },
+  "info-if": {
+    "task": "Stok nol harus menampilkan Habis. Stok 1 sampai 5 harus menampilkan Pesan. Mengapa perlu mengecek nol lebih dahulu?",
+    "solution": "Nol juga memenuhi stok ≤ 5. Jika cabang itu diperiksa dulu, program dapat memilih Pesan untuk stok kosong. Uji dengan 0, 1, 5 dan 6.",
+    "scenarios": [
+      "umur ≥ 17 pada pemeriksaan syarat pendaftaran",
+      "Kirim pengingat saat sisa waktu 2 menit memenuhi syarat kurang dari 3 menit.",
+      "Tampilkan Belum lulus karena nilai 74 tidak memenuhi syarat nilai ≥ 75."
+    ]
+  },
+  "pai-amanah": {
+    "task": "Susun laporan jika ada kerusakan pada alat yang digunakan bergantian. Pisahkan fakta dari hal yang masih belum diketahui.",
+    "solution": "“Pukul 10.00 saya melihat retakan pada gagang. Alat sudah diserahkan kepada pembimbing. Penyebabnya belum diketahui.” Informasi ini bisa ditindaklanjuti tanpa merugikan orang lain.",
+    "scenarios": [
+      "Menolak permintaan teman untuk membaca catatan pribadi yang dipercayakan kepadamu.",
+      "Menyerahkan seluruh sisa uang belanja kegiatan kepada bendahara.",
+      "Memakai aturan antrean yang sama untuk sahabat dan siswa yang baru dikenal."
+    ]
+  },
+  "indo-observasi": {
+    "task": "Ubah “kantin sangat lambat” menjadi catatan yang dapat diperiksa. Tentukan pula data tambahan untuk membandingkan dua hari.",
+    "solution": "“Senin pukul 10.00, tiga pembeli menunggu 4, 6 dan 8 menit.” Amati hari berikutnya pada jam serupa dengan definisi awal dan akhir waktu tunggu yang sama.",
+    "scenarios": [
+      "Petugas mencatat 12 peminjaman buku selama istirahat pertama.",
+      "Suasana perpustakaan terasa membosankan.",
+      "Diduga pengunjung berkurang akibat perubahan jadwal kelas."
+    ]
+  },
+  "pancasila": {
+    "task": "Satu kelompok memerlukan video, dua lainnya hanya membaca teks. Susun aturan pemakaian.",
+    "solution": "Dengarkan semua kelompok, beri waktu pemutaran yang diperlukan, lalu buat jadwal yang disetujui. Catat alasan agar keputusan bisa ditinjau.",
+    "scenarios": [
+      "Setiap kelompok mengirim usulan tertulis sebelum rapat.",
+      "Kelas membahas keberatan hingga sepakat menukar giliran.",
+      "Sekolah menyediakan bahan cetak bagi peserta yang tidak dapat mengakses berkas daring."
+    ]
+  },
+  "sejarah": {
+    "task": "Apa yang kamu lakukan jika tanggal peresmian dan tanggal transaksi pertama berbeda?",
+    "solution": "Catat kedua tanggal. Periksa apakah toko sudah beroperasi sebelum acara resmi. Dua catatan bisa menjelaskan peristiwa berbeda.",
+    "scenarios": [
+      "Mencari foto pembukaan di arsip sekolah.",
+      "Menelusuri apakah surat yang ditemukan merupakan salinan baru.",
+      "Menilai apakah narasumber melihat sendiri kejadian yang ia ceritakan."
+    ]
+  },
+  "pjok": {
+    "task": "Gambar tiga pemain yang berdiri segaris. Geser satu pemain agar pembawa bola punya dua arah umpan.",
+    "solution": "Geser pemain tengah ke samping sehingga terbentuk segitiga. Satu penjaga lebih sulit menutup dua jalur berbeda sekaligus.",
+    "scenarios": [
+      "Dua pemain menempati sisi kiri dan kanan untuk merenggangkan pertahanan.",
+      "Gelandang mundur menjadi pilihan aman saat jalur maju tertutup.",
+      "Pemain menggiring bola menembus celah dua bek."
+    ]
+  },
+  "quran": {
+    "task": "Sebuah pesan mengaku mengutip hadis tanpa sumber. Bagaimana menanggapinya?",
+    "solution": "Tahan penyebaran. Minta rujukan yang dapat dilacak dan periksa dengan guru sebelum menyandarkan perkataan kepada Nabi.",
+    "scenarios": [
+      "Mencari nama kitab dan letak riwayat yang dikutip.",
+      "Mencocokkan bunyi pesan dengan pengumuman asli.",
+      "Mengoreksi kabar salah yang pernah dibagikan kepada teman."
+    ]
+  },
+  "akhlak": {
+    "task": "Seorang anggota menemukan salah hitung pada laporanmu. Tulis respons dan tindakan lanjut.",
+    "solution": "Ucapkan terima kasih, periksa hitungan bersama dan perbaiki laporan. Sebutkan kontribusi teman saat presentasi.",
+    "scenarios": [
+      "Melaporkan jumlah peserta sebenarnya meskipun di bawah target.",
+      "Ketua mau belajar cara baru dari anggota pemula.",
+      "Tetap mencatat pengeluaran dengan teliti setiap pekan meski tidak diawasi."
+    ]
+  },
+  "fikih": {
+    "task": "Bandingkan membawa buku dari toko dengan membawa buku titipan. Siapa pemiliknya setelah penyerahan?",
+    "solution": "Dalam pembelian, kepemilikan berpindah kepada pembeli. Pada titipan, kepemilikan tetap pada penitip dan penerima bertugas menjaganya.",
+    "scenarios": [
+      "Siswa membayar harga buku dan menjadi pemiliknya.",
+      "Kelas membayar sewa aula selama sehari.",
+      "Pemilik menitipkan kunci tanpa memberi izin memakainya."
+    ]
+  },
+  "ski": {
+    "task": "Mengapa banyak salinan belum menjamin pemahaman isi?",
+    "solution": "Salinan memperluas akses. Pembaca juga perlu memahami bahasa, memeriksa argumen dan mendiskusikan gagasan untuk mengembangkannya.",
+    "scenarios": [
+      "Mencari padanan istilah dari bahasa Persia ke bahasa Arab.",
+      "Membuat beberapa eksemplar tangan dari teks berbahasa sama.",
+      "Membandingkan hasil pengamatan dengan dugaan lama dan memperbarui model."
+    ]
+  },
+  "fisika": {
+    "task": "Hitung kelajuan rata-rata dan kecepatan rata-rata perjalanan itu.",
+    "solution": "Jarak 40 m dibagi 20 s menghasilkan 2 m/s. Perpindahan 20 m ke timur dibagi 20 s menghasilkan 1 m/s ke timur.",
+    "scenarios": [
+      "Setelah satu putaran penuh, panjang jalur yang ditempuh 400 m.",
+      "Kembali ke titik awal membuat perubahan posisi nol.",
+      "Sepeda menempuh total 90 m dalam 30 s sehingga hasilnya 3 m/s."
+    ]
+  },
+  "kimia": {
+    "task": "Mengapa O₂ dan H₂O memiliki kategori berbeda padahal keduanya tersusun atas beberapa atom?",
+    "solution": "O₂ hanya memuat atom oksigen. H₂O mengikat hidrogen dan oksigen dengan perbandingan tetap dua banding satu.",
+    "scenarios": [
+      "Sampel tembaga murni terdiri atas atom Cu.",
+      "Gas murni yang semua molekulnya CO₂.",
+      "Wadah berisi O₂ dan N₂ yang tidak bereaksi satu sama lain."
+    ]
+  },
+  "biologi": {
+    "task": "Kebun A berisi 100 pohon mangga. Kebun B berisi 3 pohon mangga dan 2 pohon jambu. Mana lebih kaya jenis pohon?",
+    "solution": "B memiliki dua jenis, A satu. A memiliki lebih banyak individu. Data ini belum cukup untuk menilai variasi genetiknya.",
+    "scenarios": [
+      "Beragam warna bunga yang diwariskan pada kultivar satu spesies mawar.",
+      "Burung gereja dan burung merpati menghuni taman yang sama.",
+      "Danau air tawar dan terumbu karang memiliki kondisi fisik serta komunitas berbeda."
+    ]
+  },
+  "ekonomi": {
+    "task": "Jika musik pilihan pertama, klub kedua dan membaca ketiga, apa biaya peluang memilih musik?",
+    "solution": "Manfaat mengikuti klub, karena itu alternatif terbaik yang dilepas. Manfaat semua pilihan lain tidak dijumlahkan.",
+    "scenarios": [
+      "Dana kelas hanya cukup untuk satu dari dua kebutuhan.",
+      "Mengurutkan tiga kegiatan berdasarkan tenggat dan manfaat.",
+      "Pendapatan dari pesanan terbaik yang harus ditolak karena mesin sudah digunakan."
+    ]
+  },
+  "geografi": {
+    "task": "Dua sekolah terpisah 6 cm di peta berskala 1 banding 25.000. Berapa jarak lurusnya?",
+    "solution": "6 × 25.000 = 150.000 cm = 1.500 m = 1,5 km. Rute melalui jalan berliku bisa lebih panjang.",
+    "scenarios": [
+      "Daftar yang menjelaskan arti ikon rumah sakit.",
+      "Penanda mata angin yang dipakai untuk mencari sisi barat.",
+      "Batang pengukur yang menunjukkan panjang setara 2 km."
+    ]
+  },
+  "sosiologi": {
+    "task": "Dua kelas berlomba menjaga kebersihan, sedangkan siswa satu kelas berbagi tugas. Bagaimana keduanya bisa terjadi bersamaan?",
+    "solution": "Antarkelas terjadi persaingan untuk juara. Di dalam kelas ada kerja sama mencapai tujuan bersama. Unit pengamatannya berbeda.",
+    "scenarios": [
+      "Siswa berbagi peran mengelola bazar.",
+      "Beberapa calon mengikuti seleksi untuk satu posisi.",
+      "Mediator membantu mengakhiri perselisihan jadwal ruang."
+    ]
+  },
+  "antropologi": {
+    "task": "Seseorang membagikan makanan setelah pertemuan. Bisakah kita langsung menyimpulkan alasannya?",
+    "solution": "Catat dulu tindakannya. Tanyakan kepada pelaku dan bandingkan beberapa keterangan sebelum merumuskan penafsiran.",
+    "scenarios": [
+      "Tiga nampan dibagikan setelah pidato.",
+      "Warga menyebut pertemuan itu cara menghormati pendahulu mereka.",
+      "Pengamat membandingkan pola pembagian tugas dengan teori pembagian kerja."
+    ]
+  },
+  "ipas": {
+    "task": "Sebelum program ada 60 bungkus untuk 120 transaksi. Sesudahnya 45 untuk 150. Bandingkan per 100 transaksi.",
+    "solution": "Sebelum program 50 bungkus per 100 transaksi, setelahnya 30. Penurunan ini mendukung dugaan awal, tetapi perubahan menu juga perlu diperiksa.",
+    "scenarios": [
+      "Pilihan jenis kemasan yang sengaja dibedakan antarkelompok.",
+      "Massa sampah yang ditimbang sebagai hasil percobaan.",
+      "Jenis menu sengaja disamakan selama dua tahap pengamatan."
+    ]
+  },
+  "musik": {
+    "task": "Bagaimana membuat lagu lebih lembut tanpa memperlambat ketukannya?",
+    "solution": "Pertahankan kecepatan ketukan. Kurangi kekuatan suara dan bandingkan durasi kedua rekaman.",
+    "scenarios": [
+      "Dirigen meminta seluruh bagian dimainkan lebih lambat.",
+      "Volume berangsur mengecil pada akhir lagu.",
+      "Melodi yang sama dinyanyikan satu oktaf lebih tinggi."
+    ]
+  },
+  "rupa": {
+    "task": "Nama acara dan alamat sama besar sehingga perhatian terpecah. Apa yang perlu diubah?",
+    "solution": "Perbesar nama acara, letakkan waktu dan tempat dalam satu kelompok, lalu periksa apakah teks masih terbaca dari jauh.",
+    "scenarios": [
+      "Mengganti teks abu muda menjadi hitam di atas kertas putih.",
+      "Tanggal utama ditempatkan sebagai informasi kedua setelah judul.",
+      "Alamat dan peta disatukan dalam satu blok."
+    ]
+  },
+  "teater": {
+    "task": "Mainkan “Sudah datang?” saat lega dan saat kesal. Apa yang berubah?",
+    "solution": "Saat lega bahu mengendur dan suara melunak. Saat kesal jeda bisa lebih panjang dan tubuh menjauh. Kata-katanya tetap sama.",
+    "scenarios": [
+      "Dimas ingin meyakinkan teman agar tetap tampil.",
+      "Teman menolak tampil karena gugup.",
+      "Dimas menawarkan latihan bersama sebelum pentas."
+    ]
+  },
+  "tari": {
+    "task": "Buat dua versi lambaian tangan dalam empat hitungan dengan arah yang sama.",
+    "solution": "Versi pertama mengalir ringan, versi kedua tegas dengan aksen. Waktu dan arah tetap, kualitas tenaga berubah.",
+    "scenarios": [
+      "Penari berpindah dari pola garis ke lingkaran.",
+      "Penari menahan posisi selama tiga ketukan.",
+      "Gerak penutup diberi tekanan tegas."
+    ]
+  },
+  "prakarya": {
+    "task": "Model jatuh ketika gunting dimasukkan. Usulkan perubahan dan pengujian ulang.",
+    "solution": "Perlebar alas. Ulangi dengan gunting dan susunan yang sama untuk memeriksa pengaruh perubahan alas.",
+    "scenarios": [
+      "Lebar maksimal ditentukan 12 cm agar muat di meja.",
+      "Contoh pertama dari kertas lipat sebelum memakai bahan akhir.",
+      "Hasil ukur melampaui batas lebar meja."
+    ]
+  },
+  "kka": {
+    "task": "Model benar pada 18 dari 20 foto. Apakah pasti mengenali semua jenis pensil?",
+    "solution": "Akurasi pada set ini 90%. Periksa kesalahan per jenis dan coba variasi latar, pencahayaan dan bentuk baru. Sampel kecil membatasi kesimpulan.",
+    "scenarios": [
+      "Nama kelas “pulpen” yang ditetapkan pemeriksa.",
+      "Koleksi gambar yang dipakai untuk memperbarui parameter.",
+      "Gambar dari meja lain yang disisihkan sampai evaluasi akhir."
+    ]
+  },
+  "mtkl": {
+    "task": "Jika Q(x) = x² + 3x − 1, hitung P + Q lalu uji pada x = 1.",
+    "solution": "Hasilnya 3x² + 3. Pada x = 1 nilainya 6, sama dengan P(1) + Q(1) = 3 + 3.",
+    "scenarios": [
+      "3x + 4x menjadi 7x.",
+      "x dikali (x + 1) menghasilkan x² + x.",
+      "Menghitung nilai x² + 1 saat x = −2 dan memperoleh 5."
+    ]
+  },
+  "indol": {
+    "task": "Apakah kenaikan kunjungan cukup untuk menyimpulkan semua siswa senang membaca?",
+    "solution": "Jumlah kunjungan dapat mencakup orang yang sama. Periksa jumlah pengunjung unik dan tujuan kunjungan sebelum menyimpulkan minat.",
+    "scenarios": [
+      "Penulis mengusulkan jam baca mingguan.",
+      "Survei kelas mencatat 18 dari 25 siswa meminta waktu tambahan.",
+      "Klaim semua setuju dipatahkan oleh adanya tujuh suara menolak."
+    ]
+  },
+  "enl": {
+    "task": "Lengkapi “The room was small. …, everyone found a seat.” Terangkan pilihanmu.",
+    "solution": "However cocok karena ruang sempit menimbulkan dugaan kursi tidak cukup, sedangkan kalimat berikutnya menunjukkan hasil berbeda.",
+    "scenarios": [
+      "The library is quiet. In addition, it has free Wi-Fi.",
+      "Although the task was difficult, we finished it.",
+      "The road flooded. As a result, the bus stopped."
+    ]
+  },
+  "pkwu": {
+    "task": "Sepuluh orang memuji produk tetapi hanya dua memesan. Data mana lebih dekat dengan perilaku pembelian?",
+    "solution": "Dua pesanan memberi bukti tindakan. Cari alasan delapan orang lain belum memesan sebelum mengubah desain atau harga.",
+    "scenarios": [
+      "Pengguna sepeda yang sering membawa laptop.",
+      "Sarung tas menjaga isi tetap kering saat hujan.",
+      "Mengamati apakah siswa benar-benar memakai model selama sepekan."
+    ]
+  },
+  "pkk": {
+    "task": "Biaya tetap Rp40.000, bahan Rp3.000 per buku, harga jual Rp5.000. Berapa laba 40 buku?",
+    "solution": "Penjualan Rp200.000 dikurangi bahan Rp120.000 dan biaya tetap Rp40.000 menghasilkan laba Rp40.000. Pada 20 buku pendapatan baru menutup biaya.",
+    "scenarios": [
+      "Tarif bulanan alat yang sama untuk produksi 10 atau 30 unit.",
+      "Satu kemasan baru untuk setiap barang yang diproduksi.",
+      "Uang penjualan 12 produk sebelum membayar bahan."
+    ]
+  },
+  "pkl": {
+    "task": "Susun jurnal dari kegiatan memeriksa dua puluh berkas contoh.",
+    "solution": "“Saya mencocokkan 20 berkas latihan dengan daftar periksa. Dua belum lengkap. Besok saya akan memeriksa kolom wajib lebih dahulu.” Minta umpan balik pembimbing.",
+    "scenarios": [
+      "Memasukkan data contoh ke tabel.",
+      "Tiga baris ganda ditemukan pada tabel.",
+      "Saya perlu berlatih mengurutkan data agar waktu pengerjaan berkurang."
+    ]
+  },
+  "lokal": {
+    "task": "Apa yang dilakukan bila dua penutur memberi arti berbeda?",
+    "solution": "Catat kedua versi beserta konteks. Minta contoh kalimat dan tinjau bersama guru sebelum menetapkan makna untuk situasi tertentu.",
+    "scenarios": [
+      "Rekaman pelafalan sebuah istilah dengan izin.",
+      "Padanan sebuah kata dalam bahasa Indonesia.",
+      "Ungkapan hanya digunakan dalam upacara tertentu."
+    ]
+  },
+  "konstruksi": {
+    "task": "Gambar mana yang dibutuhkan untuk memeriksa letak tangga dan tinggi antarlantai?",
+    "solution": "Gunakan denah untuk lokasi dan potongan yang melewati tangga untuk tinggi. Cocokkan kode serta garis potong agar membaca bagian yang sama.",
+    "scenarios": [
+      "Jalur dari pintu masuk ke ruang tamu dilihat dari atas.",
+      "Bentuk fasad saat dilihat dari jalan.",
+      "Hubungan ruang dalam dengan struktur atap pada bidang irisan."
+    ]
+  },
+  "manufaktur": {
+    "task": "Kelompokkan hasil 19,79 mm, 20,2 mm dan 20,21 mm untuk poros tadi.",
+    "solution": "Yang pertama di bawah batas, yang kedua tepat di batas atas dan diterima, yang terakhir melebihi batas. Hindari membulatkan sebelum membandingkan.",
+    "scenarios": [
+      "Angka 15 pada spesifikasi 15 ± 0,1 mm.",
+      "14,9 mm untuk 15 ± 0,1 mm.",
+      "15,1 mm untuk 15 ± 0,1 mm."
+    ]
+  },
+  "energi": {
+    "task": "Dalam simulasi panel memasok 100 W selama 2 jam dan 50 W selama 2 jam. Berapa energi total?",
+    "solution": "100 × 2 + 50 × 2 = 300 Wh atau 0,3 kWh. Jumlahkan energi tiap selang karena dayanya berbeda.",
+    "scenarios": [
+      "Beban memakai 0,5 kW saat bekerja.",
+      "Waktu operasi 90 menit setara 1,5 jam.",
+      "Meter mencatat pemakaian 2 kWh."
+    ]
+  },
+  "ti": {
+    "task": "Apa yang perlu diuji bila kode yang tidak terdaftar justru tampil sebagai tersedia?",
+    "solution": "Periksa kode yang diterima dan aturan pencarian. Bedakan hasil pencarian kosong dari buku yang ditemukan dengan stok positif.",
+    "scenarios": [
+      "Nomor anggota yang diketik pada formulir.",
+      "Membandingkan nomor anggota dengan daftar terdaftar.",
+      "Bukti peminjaman yang dicetak."
+    ]
+  },
+  "kesehatan": {
+    "task": "Ubah catatan “pengunjung malas mengisi” menjadi laporan netral.",
+    "solution": "“Dua kolom belum terisi. Pengunjung meminta penjelasan. Petugas menunjukkan petunjuk pengisian.” Tidak ada dugaan mengenai motivasi.",
+    "scenarios": [
+      "Pengunjung menyampaikan bahwa ia belum menerima nomor.",
+      "Petugas menghitung empat orang sedang menunggu.",
+      "Petugas menyerahkan panduan pengisian."
+    ]
+  },
+  "agri": {
+    "task": "Lahan A menghasilkan 300 kg dari 100 m², B menghasilkan 400 kg dari 200 m². Mana lebih produktif?",
+    "solution": "A menghasilkan 3 kg/m² dan B 2 kg/m². Total B lebih besar karena luasnya dua kali lipat.",
+    "scenarios": [
+      "Area tanam 0,5 hektare.",
+      "Gabungan hasil dua petak mencapai 2 ton.",
+      "Kebun menghasilkan 5 ton per hektare."
+    ]
+  },
+  "maritim": {
+    "task": "Berapa jarak simulasi kapal yang melaju 12 knot selama 45 menit?",
+    "solution": "45 menit sama dengan 0,75 jam. Maka 12 × 0,75 = 9 mil laut. Model ini menganggap laju tetap.",
+    "scenarios": [
+      "Lintasan tercatat sepanjang 6 mil laut.",
+      "Catatan laju rata-rata menunjukkan 8 knot.",
+      "Lama pelayaran dihitung 120 menit."
+    ]
+  },
+  "bisnis": {
+    "task": "Pesanan mencantumkan 12 buku tetapi tagihan menyebut 15. Apa tindakan pertama?",
+    "solution": "Cocokkan nomor pesanan dan bukti pengiriman. Minta klarifikasi selisih tiga buku sebelum menyetujui tagihan.",
+    "scenarios": [
+      "Toko mengirim daftar kebutuhan resmi untuk pengiriman berikutnya.",
+      "Dokumen penjual merinci total yang masih harus dibayar.",
+      "Penerima uang menerbitkan bukti pelunasan tunai."
+    ]
+  },
+  "wisata": {
+    "task": "Tamu memesan dua malam mulai tanggal 6 dan datang sesuai jadwal. Tanggal berapa ia keluar?",
+    "solution": "Tamu menginap malam tanggal 6 dan 7, lalu keluar tanggal 8. Konfirmasikan kembali tanggal keberangkatan saat kedatangan.",
+    "scenarios": [
+      "Mengirim konfirmasi pesanan kamar untuk pekan berikutnya.",
+      "Menyerahkan akses kamar pada awal masa inap.",
+      "Menerima kembali akses kamar saat tamu meninggalkan hotel."
+    ]
+  },
+  "kreatif": {
+    "task": "Rancang video ajakan membawa botol minum dengan tiga adegan.",
+    "solution": "Gunakan 6 detik untuk masalah sampah, 16 detik untuk contoh isi ulang dan 8 detik untuk ajakan. Durasi total 30 detik.",
+    "scenarios": [
+      "Menyusun naskah sebelum pengambilan gambar.",
+      "Menganimasikan gerakan tokoh utama.",
+      "Menambahkan takarir pada video yang selesai direkam."
+    ]
+  },
+  "arab": {
+    "task": "Susun percakapan dengan tiga ungkapan. Kapan masing-masing diucapkan?",
+    "solution": "Buka dengan مَرْحَبًا (marḥaban). Setelah bantuan diberikan, ucapkan شُكْرًا (syukran). Untuk berpisah gunakan إِلَى اللِّقَاءِ (ilā al-liqā’). Kamu mengucapkan sampai jumpa pada akhir percakapan.",
+    "scenarios": [
+      "Kamu membuka percakapan saat bertemu di kantin.",
+      "Kamu berterima kasih setelah ditunjukkan arah kelas.",
+      "Kamu menutup pertemuan dengan salam perpisahan."
+    ]
+  },
+  "jp": {
+    "task": "Susun percakapan dengan tiga ungkapan. Kapan masing-masing diucapkan?",
+    "solution": "Buka dengan こんにちは (konnichiwa). Setelah bantuan diberikan, ucapkan ありがとうございます (arigatō gozaimasu). Untuk berpisah gunakan また明日 (mata ashita). Kamu berpisah dengan teman yang akan ditemui lagi besok.",
+    "scenarios": [
+      "Kamu membuka percakapan saat bertemu di kantin.",
+      "Kamu berterima kasih setelah ditunjukkan arah kelas.",
+      "Kamu berkata sampai besok kepada teman sekelas."
+    ]
+  },
+  "zh": {
+    "task": "Susun percakapan dengan tiga ungkapan. Kapan masing-masing diucapkan?",
+    "solution": "Buka dengan 你好 (nǐ hǎo). Setelah bantuan diberikan, ucapkan 谢谢 (xièxie). Untuk berpisah gunakan 再见 (zàijiàn). Kamu mengucapkan sampai jumpa pada akhir percakapan.",
+    "scenarios": [
+      "Kamu membuka percakapan saat bertemu di kantin.",
+      "Kamu berterima kasih setelah ditunjukkan arah kelas.",
+      "Kamu menutup pertemuan dengan salam perpisahan."
+    ]
+  },
+  "ko": {
+    "task": "Susun percakapan dengan tiga ungkapan. Kapan masing-masing diucapkan?",
+    "solution": "Buka dengan 안녕하세요 (annyeonghaseyo). Setelah bantuan diberikan, ucapkan 감사합니다 (gamsahamnida). Untuk berpisah gunakan 안녕히 가세요 (annyeonghi gaseyo). Kamu tetap di tempat dan orang lain pergi.",
+    "scenarios": [
+      "Kamu membuka percakapan saat bertemu di kantin.",
+      "Kamu berterima kasih setelah ditunjukkan arah kelas.",
+      "Kamu melepas tamu yang pulang sementara kamu tetap di kelas."
+    ]
+  },
+  "de": {
+    "task": "Susun percakapan dengan tiga ungkapan. Kapan masing-masing diucapkan?",
+    "solution": "Buka dengan Guten Tag. Setelah bantuan diberikan, ucapkan Danke schön. Untuk berpisah gunakan Auf Wiedersehen. Kamu mengucapkan sampai jumpa pada akhir percakapan.",
+    "scenarios": [
+      "Kamu membuka percakapan saat bertemu di kantin.",
+      "Kamu berterima kasih setelah ditunjukkan arah kelas.",
+      "Kamu menutup pertemuan dengan salam perpisahan."
+    ]
+  },
+  "fr": {
+    "task": "Susun percakapan dengan tiga ungkapan. Kapan masing-masing diucapkan?",
+    "solution": "Buka dengan Bonjour. Setelah bantuan diberikan, ucapkan Merci beaucoup. Untuk berpisah gunakan Au revoir. Kamu mengucapkan sampai jumpa pada akhir percakapan.",
+    "scenarios": [
+      "Kamu membuka percakapan saat bertemu di kantin.",
+      "Kamu berterima kasih setelah ditunjukkan arah kelas.",
+      "Kamu menutup pertemuan dengan salam perpisahan."
+    ]
+  },
+  "pangkat": {
+    "task": "Hitung (2³)² ÷ 2⁴ melalui dua cara.",
+    "solution": "Kalikan eksponen dalam kurung lalu kurangi empat, sehingga tersisa 2² = 4. Dengan nilai langsung, 8² ÷ 16 = 64 ÷ 16 = 4.",
+    "scenarios": [
+      "Angka 7 pada 7⁴",
+      "Angka 4 di kanan atas 7⁴",
+      "5⁻² = 1/25"
+    ]
+  },
+  "akar": {
+    "task": "Tentukan keliling persegi dengan luas 72 cm² tanpa pembulatan.",
+    "solution": "Sisi √72 = √(36 × 2) = 6√2 cm. Kalikan empat untuk memperoleh 24√2 cm. Kuadrat sisi kembali menghasilkan 72.",
+    "scenarios": [
+      "Angka 7 dalam √7",
+      "121 = 11²",
+      "√8 dan √2 setelah penyederhanaan"
+    ]
+  },
+  "eksponensial": {
+    "task": "Nilai suatu barang tersisa setengah setiap periode. Berapa periode agar 160 menjadi 20?",
+    "solution": "Bandingkan 20 dengan 160. Hasilnya 1/8 = (1/2)³. Periksa urutan 160, 80, 40, 20. Ada tiga perubahan.",
+    "scenarios": [
+      "Angka 80 pada 80 × 0,5ᵗ",
+      "Dikali 1,1 setiap tahun",
+      "Dikali 0,8 setiap putaran"
+    ]
+  },
+  "spl": {
+    "task": "Jika x + y + z = 15, x + y = 11 dan x + z = 9, tentukan ketiga nilai.",
+    "solution": "Kurangi persamaan pertama dengan kedua untuk memperoleh z = 4. Dari persamaan ketiga x = 5. Maka y = 6. Periksa 5 + 6 + 4 = 15.",
+    "scenarios": [
+      "Mengurangi dua persamaan yang memiliki suku 3x sama",
+      "Memasukkan y = 5 ke dalam x + y = 9",
+      "Memastikan semua transaksi cocok dengan harga temuan"
+    ]
+  },
+  "daerah": {
+    "task": "Berapa kotak kecil paling banyak bila dibuat 7 kotak besar?",
+    "solution": "Batas meja memberi y ≤ 5. Batas bahan memberi 14 + y ≤ 18 sehingga y ≤ 4. Ambil batas yang lebih ketat, yaitu 4.",
+    "scenarios": [
+      "2x + y = 18 sebagai batas penggunaan bahan",
+      "Menguji (1,1) saat menentukan arah arsiran",
+      "Bagian grafik yang berada dalam seluruh arsiran syarat"
+    ]
+  },
+  "kuadrat": {
+    "task": "Cari dua bilangan bulat positif berurutan yang hasil kalinya 56.",
+    "solution": "n(n + 1) = 56 menjadi (n + 8)(n − 7) = 0. Nilai positif n = 7 sehingga pasangannya 7 dan 8.",
+    "scenarios": [
+      "x² − 9 ditulis sebagai (x − 3)(x + 3)",
+      "x = −3 membuat x² − 9 = 0",
+      "Menghitung 4² − 4(1)(4) guna menentukan banyak akar real"
+    ]
+  },
+  "parabola": {
+    "task": "Tentukan puncak y = 2(x + 1)² − 3 dan bandingkan nilai di x = −2 dan x = 0.",
+    "solution": "Bagian kuadrat menjadi nol pada x = −1. Puncak minimum (−1,−3). Kedua titik yang berjarak satu dari sumbu memiliki nilai y = −1.",
+    "scenarios": [
+      "Kurva yang membuka ke bawah pada grafik y = −x² + 4",
+      "Garis x = 3 pada y = (x − 3)²",
+      "Pasangan (3,0) sebagai titik terendah grafik y = (x − 3)²"
+    ]
+  },
+  "trig": {
+    "task": "Jarak mendatar dari pengamat ke tiang 12 m. Tangen sudut pandang ke puncak 3/4 dan mata berada 1,5 m dari tanah datar. Berapa tinggi tiang?",
+    "solution": "Selisih tinggi puncak terhadap mata adalah 12 × 3/4 = 9 m. Tambahkan tinggi mata untuk memperoleh 10,5 m.",
+    "scenarios": [
+      "Rasio depan terhadap miring ketika mencari tinggi dari panjang tangga",
+      "Rasio samping terhadap miring untuk mencari jarak mendatar",
+      "Rasio tinggi terhadap jarak mendatar saat melihat puncak"
+    ]
+  },
+  "kuartil": {
+    "task": "Cari median dan jangkauan interkuartil untuk 1, 3, 5, 7, 9, 11, 13, 15.",
+    "solution": "Median 8. Q1 adalah (3 + 5) ÷ 2 = 4 dan Q3 adalah (11 + 13) ÷ 2 = 12. Lebar kotak 8.",
+    "scenarios": [
+      "Persentil ke-50 yang membelah data terurut",
+      "Q1 yang menandai batas sekitar seperempat data terbawah",
+      "Selisih Q3 dan Q1 pada diagram kotak"
+    ]
+  },
+  "histogram": {
+    "task": "Tambahkan data 10 dan 15 menit. Bandingkan ketiga frekuensi baru.",
+    "solution": "Angka 10 masuk kelompok kedua dan 15 masuk kelompok ketiga. Frekuensi baru 4, 4 dan 2 dengan jumlah 10.",
+    "scenarios": [
+      "Grafik dengan rentang tinggi badan berurutan dan batang saling menempel",
+      "Satu tanda untuk setiap siswa di atas nilai yang ia peroleh",
+      "Membandingkan jumlah anggota setiap klub sekolah"
+    ]
+  },
+  "aritmetika": {
+    "task": "Rak pertama berisi 8 buku, tiap rak berikutnya bertambah 4. Berapa isi enam rak?",
+    "solution": "Rak keenam berisi 8 + 5 × 4 = 28. Ada tiga pasangan dengan jumlah 8 + 28 = 36. Total 108 buku.",
+    "scenarios": [
+      "Perubahan tetap −2 pada pola 9, 7, 5",
+      "Nilai tepat pada urutan kelima",
+      "Akumulasi lima setoran pertama"
+    ]
+  },
+  "geometri": {
+    "task": "Barisan dimulai dari 64 dan setiap suku menjadi separuh sebelumnya. Hitung suku kelima dan total lima suku.",
+    "solution": "Tulis 64, 32, 16, 8, 4. Suku kelima 4 sedangkan jumlahnya 124. Penurunan tiap suku tidak membuat total berkurang karena semua suku positif.",
+    "scenarios": [
+      "Pengali 0,5 pada urutan 16, 8, 4",
+      "Angka 16 pada awal urutan 16, 8, 4",
+      "16 + 8 + 4 + 2"
+    ]
+  },
+  "majemuk": {
+    "task": "Bandingkan dua model untuk 400 poin dengan laju 5% per putaran selama dua putaran.",
+    "solution": "Model sederhana memberi 400 + 20 + 20 = 440. Model majemuk memberi 420 kemudian 441 karena 5% dari 420 adalah 21.",
+    "scenarios": [
+      "200 poin yang dimasukkan saat permainan dimulai",
+      "200 bertambah 20 poin setiap putaran berdasarkan 10% nilai awal",
+      "200 menjadi 220 lalu 242 karena tambahan ikut tumbuh"
+    ]
+  },
+  "komposisi": {
+    "task": "Dengan f(x) = x − 1 dan g(x) = x², bandingkan g(f(3)) dengan f(g(3)).",
+    "solution": "Pertama, 3 − 1 = 2 lalu 2² = 4. Kedua, 3² = 9 lalu 9 − 1 = 8. Urutan memengaruhi hasil.",
+    "scenarios": [
+      "Semua x selain nol untuk aturan 1/x",
+      "Seluruh hasil tak negatif dari x² untuk x real",
+      "Memproses suhu dengan dua aturan berurutan"
+    ]
+  },
+  "invers": {
+    "task": "Cari invers f(x) = 3x − 6 dan periksa untuk masukan awal 5.",
+    "solution": "Dari y = 3x − 6 diperoleh x = (y + 6)/3. Hasil awal 9. Masukkan 9 ke invers untuk memperoleh (9 + 6)/3 = 5.",
+    "scenarios": [
+      "Aturan y + 4 yang membatalkan x − 4",
+      "Tidak ada dua masukan berbeda pada 2x yang memberi hasil sama",
+      "Mengambil satu sisi parabola untuk mencegah dua jawaban"
+    ]
+  },
+  "lingkaran": {
+    "task": "Sudut ACB 36°. Berapa sudut pusat dan sudut keliling lain yang menghadap busur sama?",
+    "solution": "Sudut pusat 2 × 36° = 72°. Sudut keliling lain tetap 36° karena menghadap busur yang sama.",
+    "scenarios": [
+      "Sudut antara dua jari-jari pada pusat roda",
+      "Sudut di tepi yang dibentuk oleh dua tali busur",
+      "Ruas terpanjang yang menghubungkan dua titik lingkaran"
+    ]
+  },
+  "scatter": {
+    "task": "Setelah titik (4,40) ditambahkan, apakah boleh menghapusnya karena merusak pola?",
+    "solution": "Periksa catatan asli dan alasan nilai itu muncul. Jika data benar, pertahankan dan jelaskan bahwa kecenderungan awal menjadi kurang jelas.",
+    "scenarios": [
+      "Jumlah produk cenderung naik saat jam kerja bertambah",
+      "Persediaan berkurang saat jumlah penjualan bertambah tanpa pasokan baru",
+      "Satu titik terpencil jauh di bawah kumpulan titik yang rapat"
+    ]
+  },
+  "peluang": {
+    "task": "Pada dadu yang sama, berapa peluang muncul angka ganjil atau lebih dari empat?",
+    "solution": "Daftar ganjil 1, 3, 5 dan daftar lebih dari empat 5, 6. Angka 5 dihitung sekali. Peluang 4/6 = 2/3.",
+    "scenarios": [
+      "Siswa yang mengikuti musik dan olahraga sekaligus",
+      "Peserta yang memilih musik atau olahraga termasuk pemilih keduanya",
+      "Semua anggota kelas yang tidak masuk klub musik"
+    ]
+  },
+  "syarat": {
+    "task": "Dari 40 siswa, 16 naik bus. Di antara pengguna bus, 6 datang sebelum pukul tujuh. Hitung peluang datang sebelum pukul tujuh jika dipilih dari pengguna bus.",
+    "solution": "Pilih hanya 16 pengguna bus sebagai kelompok acuan. Enam memenuhi syarat waktu, jadi peluang 6/16 = 3/8.",
+    "scenarios": [
+      "Peluang terpilih ketua jika diketahui peserta dari kelas XI",
+      "Proporsi seluruh siswa yang mengikuti dua klub sekaligus",
+      "Hasil dadu pertama tidak memberi informasi tentang dadu kedua yang dilempar terpisah"
+    ]
+  },
+  "kombinasi": {
+    "task": "Dari lima siswa pilih tiga wakil setara. Berapa kelompok berbeda yang mungkin?",
+    "solution": "Jika berurutan ada 5 × 4 × 3 = 60. Setiap kelompok muncul enam kali, sehingga banyak kelompok 60 ÷ 6 = 10.",
+    "scenarios": [
+      "Menghitung pasangan menu dari 4 makanan dan 3 minuman",
+      "Menentukan juara pertama dan kedua tanpa peringkat bersama",
+      "Memilih tiga buku berbeda untuk dibawa tanpa memperhatikan urutan"
+    ]
+  }
+}

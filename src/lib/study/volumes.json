@@ -1,0 +1,2137 @@
+[
+  {
+    "id": "mat-x",
+    "subject": "Matematika X",
+    "title": "Dari pola bilangan ke pembacaan data",
+    "label": "Kelas X · Fase E",
+    "intro": "Sebuah sekolah hendak mengadakan pameran. Panitia memperkirakan jumlah pengunjung, membagi ruang, memasang lengkung gerbang, mengukur tinggi tiang dan membaca data kehadiran. Kelima keputusan ini membutuhkan cara berpikir yang berbeda.",
+    "chapters": [
+      {
+        "keys": [
+          "pangkat",
+          "akar",
+          "eksponensial"
+        ],
+        "title": "Bilangan yang berubah berlipat",
+        "goal": "Membedakan tambahan tetap dan faktor tetap serta menjelaskan pangkat pecahan.",
+        "lead": "Satu undangan digital diteruskan kepada dua orang baru pada setiap putaran. Bila setiap penerima hanya meneruskan sekali dan tidak ada penerima ganda, jumlah penerima baru mengikuti pola 1, 2, 4, 8, 16. Menambahkan dua terus-menerus akan menghasilkan pola lain, yaitu 1, 3, 5, 7, 9.",
+        "h1": "Mengapa aturan pangkat bekerja",
+        "body": "Tuliskan 2³ × 2² sebagai (2 × 2 × 2) × (2 × 2). Ada lima faktor yang sama. Inilah alasan pangkat dijumlahkan saat basis sama. Pada pembagian, faktor berpasangan habis dibagi sehingga pangkat dikurangkan. Jika pembilang dan penyebut sama, hasilnya satu. Dari sini kita memahami a⁰ = 1 untuk a ≠ 0.",
+        "h2": "Membaca pola dari arah sebaliknya",
+        "detail": "Anggap jumlah penerima naik dari 25 ke 100 dalam dua putaran dengan faktor tetap. Perbandingan akhir terhadap awal adalah 100 ÷ 25 = 4. Karena ada dua putaran, faktor tiap putaran memenuhi r² = 4. Ambil akar positif, r = 2. Hasil antara 50 orang membuktikan urutannya masuk akal. Jika ada penerima ganda, asumsi awal gugur dan perkiraan perlu diubah.",
+        "summary": "Pangkat menghitung perkalian berulang. Akar menemukan kembali faktor yang belum diketahui. Model eksponensial cocok selama perbandingan antartahap tetap.",
+        "caption": "Pola penerima per putaran",
+        "interpretation": "Pada mulanya pertambahan tetap menghasilkan lebih banyak penerima. Pada putaran ketiga keadaan berbalik. Setiap penerima baru pada pola kedua ikut menjadi sumber pertumbuhan. Pembacaan ini juga menjelaskan mengapa melihat satu titik waktu saja berisiko menghasilkan perkiraan yang keliru.",
+        "table": [
+          [
+            "Putaran",
+            "Tambah dua",
+            "Kali dua"
+          ],
+          [
+            "0",
+            "1",
+            "1"
+          ],
+          [
+            "1",
+            "3",
+            "2"
+          ],
+          [
+            "2",
+            "5",
+            "4"
+          ],
+          [
+            "3",
+            "7",
+            "8"
+          ]
+        ]
+      },
+      {
+        "keys": [
+          "spl",
+          "daerah"
+        ],
+        "title": "Persamaan dan batas keputusan",
+        "goal": "Menentukan kapan sebuah syarat harus dipenuhi tepat dan kapan masih ada kelonggaran.",
+        "lead": "Panitia membeli meja dan kursi. Tagihan yang sudah dibayar menyatakan nilai tepat. Anggaran sebelum berbelanja hanya menyatakan batas atas. Dua informasi ini sama-sama berisi angka rupiah, tetapi tanda matematika yang mewakilinya berbeda.",
+        "h1": "Dari informasi ke model",
+        "body": "Satu meja memerlukan 2 m² dan satu kursi 1 m². Untuk ruang 18 m² tulis 2x + y ≤ 18 dengan x banyak meja dan y banyak kursi. Tambahkan x ≥ 0 dan y ≥ 0 karena jumlah benda tidak negatif. Model ini mengandaikan seluruh ruang dapat dipakai. Bila 4 m² harus kosong untuk jalan, ubah ruas kanan menjadi 14.",
+        "h2": "Menentukan pilihan yang mungkin",
+        "detail": "Pada batas baru, empat meja menyisakan 14 − 2 × 4 = 6 m². Jadi enam kursi masih muat. Lima kursi pun sah karena ruang boleh tersisa. Jika ada ketentuan tepat sepuluh benda, tuliskan x + y = 10. Gabungkan kedua syarat agar setiap calon susunan lolos pemeriksaan ruang dan jumlah sekaligus. Titik pecahan pada grafik tidak selalu dapat diwujudkan sebagai benda utuh.",
+        "summary": "Persamaan merekam nilai tepat. Pertidaksamaan merekam batas. Solusi harus memenuhi semua syarat dan memiliki arti dalam keadaan asal.",
+        "caption": "Menguji susunan sepuluh benda",
+        "interpretation": "Mengganti sebuah kursi dengan sebuah meja mempertahankan jumlah benda, tetapi menambah luas satu meter persegi. Dengan batas 14 m², dua baris pertama memenuhi syarat. Baris kedua cocok jika panitia ingin sebanyak mungkin meja sambil mempertahankan sepuluh benda.",
+        "table": [
+          [
+            "Meja",
+            "Kursi",
+            "Luas"
+          ],
+          [
+            "3",
+            "7",
+            "13 m²"
+          ],
+          [
+            "4",
+            "6",
+            "14 m²"
+          ],
+          [
+            "5",
+            "5",
+            "15 m²"
+          ]
+        ]
+      },
+      {
+        "keys": [
+          "kuadrat",
+          "parabola",
+          "mtkl"
+        ],
+        "title": "Persamaan dan grafik kuadrat",
+        "goal": "Menghubungkan akar, titik puncak dan bentuk grafik dengan ukuran nyata.",
+        "lead": "Tepi sebuah gerbang mengikuti model h(x) = −x² + 6x. Nilai x menyatakan jarak mendatar dalam meter dari kaki kiri, sedangkan h menyatakan tinggi. Kita perlu memahami lokasi kedua kaki dan tinggi terbesar sebelum memasang spanduk.",
+        "h1": "Dua cara membaca rumus yang sama",
+        "body": "Bentuk x(6 − x) menunjukkan tinggi nol ketika x = 0 atau x = 6. Kedua kaki berjarak enam meter. Sumbu simetri berada tepat di tengah pada x = 3. Substitusi memberi h(3) = −9 + 18 = 9. Tanda negatif pada suku kuadrat membuat kedua sisi turun menjauhi titik tengah.",
+        "h2": "Mengapa bentuk puncak berguna",
+        "detail": "Karena (x − 3)² = x² − 6x + 9, tinggi dapat ditulis 9 − (x − 3)². Jarak satu meter dari tengah mengurangi tinggi satu meter. Jarak dua meter mengurangi tinggi empat meter. Spanduk selebar empat meter yang dipasang simetris memiliki ujung di x = 1 dan x = 5. Tinggi kedua ujung hanya lima meter. Materi polinomial di bawah adalah pengayaan untuk memahami perubahan bentuk ini.",
+        "summary": "Akar menandai perpotongan dengan sumbu mendatar. Bentuk puncak memperlihatkan simetri dan nilai ekstrem. Gunakan hanya bagian grafik yang sesuai dengan objek.",
+        "caption": "Penampang gerbang",
+        "interpretation": "Pasangan titik setinggi sama memiliki jarak mendatar yang sama dari x = 3. Kenaikan tinggi setiap satu meter berturut-turut adalah 5, 3 dan 1. Selisih kenaikan selalu −2. Perubahan kedua yang tetap menjadi petunjuk bahwa modelnya kuadrat.",
+        "table": [
+          [
+            "Jarak x",
+            "Tinggi h(x)"
+          ],
+          [
+            "0 dan 6 m",
+            "0 m"
+          ],
+          [
+            "1 dan 5 m",
+            "5 m"
+          ],
+          [
+            "2 dan 4 m",
+            "8 m"
+          ],
+          [
+            "3 m",
+            "9 m"
+          ]
+        ]
+      },
+      {
+        "keys": [
+          "trig"
+        ],
+        "title": "Mengukur tinggi dari kejauhan",
+        "goal": "Membangun segitiga siku-siku dari situasi sehari-hari dan memilih perbandingan sisi.",
+        "lead": "Seorang siswa berdiri di tanah datar 12 meter dari tiang. Ia menatap puncak dari ketinggian mata 1,5 meter. Garis mendatar setinggi mata dan garis pandang membentuk sudut elevasi, yaitu sudut pandang ke atas terhadap arah mendatar.",
+        "h1": "Mengapa rasio tidak berubah",
+        "body": "Bayangkan dua segitiga siku-siku dengan satu sudut lancip sama. Sudut ketiganya juga sama sehingga segitiga sebangun. Jika satu sisi membesar dua kali, semua sisi pasangannya ikut dua kali lebih panjang. Ketika dua sisi dibagi, faktor dua saling menghapus. Itulah sebabnya nilai tangen bergantung pada sudut walau ukuran gambar berubah.",
+        "h2": "Membaca hasil pengukuran",
+        "detail": "Untuk sudut 30°, tan 30° = 1/√3 ≈ 0,577. Selisih tinggi dari mata ke puncak sekitar 12 × 0,577 = 6,924 meter. Tambahkan 1,5 meter sehingga tinggi tiang sekitar 8,42 meter. Pada sudut 45° selisih tinggi seharusnya sama dengan jarak datar. Pemeriksaan sederhana ini membantu menemukan kalkulator yang keliru memakai satuan radian.",
+        "summary": "Tentukan sudut acuan sebelum memberi nama sisi. Gunakan jarak mendatar dan perhitungkan ketinggian alat atau mata.",
+        "caption": "Memilih perbandingan",
+        "interpretation": "Gunakan sudut lancip yang sama di sepanjang satu perhitungan. Sisi samping di sini adalah kaki segitiga yang menyentuh sudut itu. Bila yang diketahui panjang tali dari puncak menuju tanah, tali tersebut mewakili sisi miring sehingga rumus dengan jarak datar tidak langsung berlaku.",
+        "table": [
+          [
+            "Diketahui",
+            "Dicari",
+            "Hubungan"
+          ],
+          [
+            "Sudut dan sisi miring",
+            "Sisi depan",
+            "Miring × sinus"
+          ],
+          [
+            "Sudut dan sisi miring",
+            "Sisi samping",
+            "Miring × kosinus"
+          ],
+          [
+            "Sudut dan sisi samping",
+            "Sisi depan",
+            "Samping × tangen"
+          ]
+        ]
+      },
+      {
+        "keys": [
+          "kuartil",
+          "histogram"
+        ],
+        "title": "Membaca sebaran data",
+        "goal": "Menjelaskan pusat, keragaman dan bentuk sebaran tanpa kehilangan konteks.",
+        "lead": "Dua loket memiliki median waktu antre lima menit. Namun pada satu loket seluruh pengunjung menunggu sekitar lima menit, sedangkan pada loket lain beberapa orang menunggu sangat lama. Angka tengah saja tidak menjelaskan pengalaman pengunjung.",
+        "h1": "Dari data mentah ke lima angka",
+        "body": "Urutkan waktu 2, 3, 3, 4, 6, 7, 9, 18 menit. Dengan metode median separuh data, median keseluruhan adalah (4 + 6)/2 = 5. Separuh bawah memberi Q₁ = 3 dan separuh atas memberi Q₃ = 8. Nilai minimum 2 dan maksimum 18 melengkapi ringkasan lima angka. Lebar bagian tengah adalah 8 − 3 = 5 menit.",
+        "h2": "Menafsirkan diagram kotak",
+        "detail": "Pada diagram kotak, kotak membentang dari Q₁ sampai Q₃ dengan garis di median. Dalam konvensi pagar 1,5 kali jangkauan interkuartil, batas atasnya 8 + 1,5 × 5 = 15,5. Angka 18 digambar sebagai titik tersendiri dan ujung garis atas berhenti di 9. Catatan loket perlu diperiksa sebelum menyimpulkan bahwa pengamatan ini salah. Mungkin ada gangguan perangkat saat itu.",
+        "summary": "Median menunjukkan pusat dan kuartil menunjukkan penyebaran. Pilihan grafik menentukan bagian pola yang paling mudah diamati.",
+        "caption": "Memilih cara menampilkan data",
+        "interpretation": "Untuk membandingkan dua loket dengan puluhan pengamatan, diagram kotak sejajar pada skala yang sama memudahkan perbandingan. Bila ingin mengetahui berapa orang menunggu tepat enam menit, gunakan kembali catatan asli atau diagram titik yang menampilkan setiap pengamatan.",
+        "table": [
+          [
+            "Grafik",
+            "Informasi yang terbaca",
+            "Yang tersembunyi"
+          ],
+          [
+            "Diagram titik",
+            "Nilai tiap pengamatan",
+            "Titik dapat bertumpuk"
+          ],
+          [
+            "Histogram",
+            "Banyak data per interval",
+            "Nilai asli di dalam interval"
+          ],
+          [
+            "Diagram kotak",
+            "Pusat dan penyebaran",
+            "Pola rinci di antara kuartil"
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "id": "mat-f",
+    "subject": "Matematika XI–XII",
+    "title": "Pola, fungsi, geometri dan peluang",
+    "label": "Kelas XI–XII · Fase F",
+    "intro": "Catatan usaha percetakan sekolah menjadi titik berangkat untuk mempelajari perubahan berkala, urutan proses, bentuk lingkaran, hubungan data dan keputusan ketika hasil belum pasti.",
+    "chapters": [
+      {
+        "keys": [
+          "aritmetika",
+          "geometri",
+          "majemuk",
+          "mtk-diskon"
+        ],
+        "title": "Barisan, deret dan nilai uang",
+        "goal": "Menentukan pola perubahan dan membedakan nilai terakhir dengan jumlah seluruh periode.",
+        "lead": "Percetakan menyimpan 100 lembar pada hari pertama. Menambah 20 lembar setiap hari menghasilkan 100, 120, 140. Menambah 20 persen dari stok terakhir menghasilkan 100, 120, 144. Dua catatan awal yang sama ternyata dapat berasal dari aturan berbeda.",
+        "h1": "Menentukan awal hitungan",
+        "body": "Suku pertama memiliki nomor satu. Untuk berpindah ke suku kelima diperlukan empat perubahan. Sebaliknya, modal yang dicatat sebelum periode pertama sering diberi indeks nol. Setelah lima periode, modal itu telah berubah lima kali. Menggambar garis waktu mencegah salah satu langkah perhitungan.",
+        "h2": "Dari pola ke pembayaran rutin",
+        "detail": "Dalam simulasi utang 1.000 satuan dengan bunga 10% per periode dan pembayaran 400 di akhir periode, bunga pertama 100 sehingga saldo menjadi 700 setelah pembayaran. Bunga berikutnya 70 sehingga saldo turun menjadi 370. Pembayaran tetap seperti ini disebut anuitas ketika berlangsung berkala. Porsi pelunasan pokok berubah karena bunga dihitung dari saldo tersisa. Pada periode terakhir jumlah pembayaran dapat disesuaikan.",
+        "summary": "Periksa beda atau rasio, tentukan titik awal, lalu bedakan nilai satu periode dari jumlah banyak periode.",
+        "caption": "Simulasi pembayaran",
+        "interpretation": "Baris terakhir memakai pelunasan penuh. Jika pembayaran ketiga tetap 400, masih ada saldo tujuh satuan. Total uang yang dibayar pada tabel 1.207 satuan. Selisih dari pokok 1.000 sama dengan jumlah bunga 100 + 70 + 37, sehingga catatan dapat diperiksa dari dua arah.",
+        "table": [
+          [
+            "Periode",
+            "Bunga",
+            "Bayar",
+            "Sisa"
+          ],
+          [
+            "1",
+            "100",
+            "400",
+            "700"
+          ],
+          [
+            "2",
+            "70",
+            "400",
+            "370"
+          ],
+          [
+            "3",
+            "37",
+            "407",
+            "0"
+          ]
+        ]
+      },
+      {
+        "keys": [
+          "komposisi",
+          "invers"
+        ],
+        "title": "Fungsi sebagai urutan proses",
+        "goal": "Menelusuri perubahan masukan dan memulihkan nilai asal bila hasilnya unik.",
+        "lead": "Biaya cetak sebesar x ribu dikenai biaya kemasan tiga ribu dan potongan 20%. Bila potongan juga berlaku untuk kemasan, urutan tindakan memengaruhi jumlah akhir.",
+        "h1": "Menelusuri dua jalur",
+        "body": "Tetapkan f(x) = x + 3 dan g(x) = 0,8x. Dari harga 20, proses g(f(20)) menghasilkan 18,4. Sebaliknya f(g(20)) menghasilkan 19. Selisih 0,6 adalah potongan atas kemasan. Tanda kurung menunjukkan hasil yang harus tersedia terlebih dahulu.",
+        "h2": "Membalik proses dengan benar",
+        "detail": "Dari nilai 18,4, batalkan potongan dahulu dengan membagi 0,8. Hasil 23 masih memuat kemasan. Kurangi 3 untuk memperoleh harga asal 20. Jika kasir membulatkan semua harga ke ribuan, beberapa masukan berbeda dapat menghasilkan angka akhir sama. Dalam situasi itu harga asal hanya dapat diperkirakan dalam suatu rentang.",
+        "summary": "Komposisi menyambungkan keluaran ke masukan berikut. Invers memerlukan informasi yang cukup agar setiap hasil mengarah ke satu nilai asal.",
+        "caption": "Menelusuri operasi",
+        "interpretation": "Baca kolom maju dari atas ke bawah dan cocokkan dengan kolom mundur dari bawah ke atas. Nilai tengah harus bertemu pada 23. Cara ini membantu memisahkan kesalahan memilih operasi kebalikan dan kesalahan mengurutkan operasi.",
+        "table": [
+          [
+            "Tahap",
+            "Maju",
+            "Mundur"
+          ],
+          [
+            "Awal",
+            "20",
+            "18,4"
+          ],
+          [
+            "Pertama",
+            "20 + 3 = 23",
+            "18,4 ÷ 0,8 = 23"
+          ],
+          [
+            "Kedua",
+            "23 × 0,8 = 18,4",
+            "23 − 3 = 20"
+          ]
+        ]
+      },
+      {
+        "keys": [
+          "lingkaran"
+        ],
+        "title": "Geometri label bundar",
+        "goal": "Menghubungkan bagian lingkaran melalui sudut, panjang busur dan luas juring.",
+        "lead": "Label bundar berjari-jari 14 cm dibagi menjadi bagian warna. Satu warna mengambil sudut pusat 90°. Besar sudut menyatakan bagian dari satu putaran penuh sehingga bisa dipakai untuk menghitung panjang tepi dan luas yang tertutup tinta.",
+        "h1": "Menghubungkan sudut dan ukuran",
+        "body": "Satu putaran adalah 360°. Sudut 90° mengambil seperempat putaran. Dengan π ≈ 22/7, keliling seluruh label sekitar 88 cm sehingga panjang busur bagian warna sekitar 22 cm. Luas seluruh label sekitar 616 cm² sehingga juring berwarna luasnya sekitar 154 cm².",
+        "h2": "Tepi yang perlu dipotong",
+        "detail": "Juring adalah bagian yang dibatasi dua jari-jari dan sebuah busur. Jika juring dipotong terpisah, panjang garis potongnya mencakup dua sisi lurus. Tambahkan 14 + 14 ke panjang busur 22 sehingga keliling potongan sekitar 50 cm. Bila jari-jari dilipatgandakan, panjang tepi menjadi dua kali dan luas menjadi empat kali.",
+        "summary": "Bagian putaran berlaku untuk busur dan luas juring. Bedakan satuan panjang dan satuan luas serta periksa sisi yang ikut dihitung.",
+        "caption": "Label dengan jari-jari 14 cm",
+        "interpretation": "Semua baris menggunakan pendekatan π yang sama. Ketika sudut menjadi dua kali, panjang busur dan luas juring sama-sama menjadi dua kali karena jari-jari tetap. Keliling juring tidak mengikuti pola itu secara langsung karena sisi lurus tetap ada pada potongan sebagian lingkaran.",
+        "table": [
+          [
+            "Sudut",
+            "Busur",
+            "Luas juring"
+          ],
+          [
+            "90°",
+            "22 cm",
+            "154 cm²"
+          ],
+          [
+            "180°",
+            "44 cm",
+            "308 cm²"
+          ],
+          [
+            "360°",
+            "88 cm",
+            "616 cm²"
+          ]
+        ]
+      },
+      {
+        "keys": [
+          "scatter"
+        ],
+        "title": "Membaca hubungan dua variabel",
+        "goal": "Menafsirkan kecenderungan, selisih prediksi dan batas kesimpulan sebab akibat.",
+        "lead": "Catatan tiga pesanan memperlihatkan pasangan banyak lembar dan menit pengerjaan (10, 4), (20, 6), (30, 8). Setiap titik mewakili satu pesanan utuh. Mengurutkan dua kolom secara terpisah akan merusak hubungan aslinya.",
+        "h1": "Membaca model garis",
+        "body": "Kenaikan dua menit untuk sepuluh lembar memberikan laju 0,2 menit per lembar. Model y = 2 + 0,2x cocok dengan ketiga titik. Angka dua dapat ditafsirkan sebagai perkiraan waktu persiapan. Untuk 25 lembar, model memberi tujuh menit. Prediksi di antara ukuran yang sudah diamati disebut interpolasi.",
+        "h2": "Ketika data menyimpang",
+        "detail": "Jika pesanan 25 lembar ternyata selesai dalam sembilan menit, residual atau nilai aktual dikurangi prediksi adalah dua menit. Jenis kertas mungkin memengaruhi waktu. Tiga pesanan saja belum cukup untuk memastikan penyebabnya. Perkiraan untuk seribu lembar juga berisiko karena mesin mungkin perlu jeda dan isi ulang.",
+        "summary": "Model membantu memperkirakan hasil dalam kisaran teramati. Periksa penyimpangan dan faktor lain sebelum menyatakan penyebab.",
+        "caption": "Waktu cetak dalam menit",
+        "interpretation": "Pada 25 lembar titik pengamatan berada di atas garis. Nilai aktual lebih besar daripada perkiraan. Bila banyak titik di bagian kanan grafik menunjukkan pola serupa, model mungkin meremehkan waktu pesanan besar. Jika hanya satu titik yang berbeda, catatan kejadian khusus lebih berguna.",
+        "table": [
+          [
+            "Lembar",
+            "Prediksi",
+            "Teramati"
+          ],
+          [
+            "10",
+            "4",
+            "4"
+          ],
+          [
+            "20",
+            "6",
+            "6"
+          ],
+          [
+            "25",
+            "7",
+            "9"
+          ],
+          [
+            "30",
+            "8",
+            "8"
+          ]
+        ]
+      },
+      {
+        "keys": [
+          "kombinasi",
+          "peluang",
+          "syarat"
+        ],
+        "title": "Menghitung kemungkinan dan peluang",
+        "goal": "Menyusun ruang sampel dan memperbarui peluang setelah menerima informasi.",
+        "lead": "Dalam kotak ada tiga label biru dan dua kuning. Dua label diambil bergantian tanpa dikembalikan. Setiap label fisik punya kesempatan sama untuk terpilih, meskipun warna biru lebih banyak.",
+        "h1": "Dua cara menghitung kejadian",
+        "body": "Peluang dua biru adalah 3/5 × 2/4 = 3/10. Dengan menghitung pasangan tanpa urutan, tersedia sepuluh pasangan dari lima label. Tiga pasangan dapat dibentuk dari tiga label biru. Kedua metode memberi hasil yang sama karena ruang sampel dan kejadian dihitung secara konsisten.",
+        "h2": "Memperbarui informasi",
+        "detail": "Jika label pertama kuning, tiga dari empat label tersisa berwarna biru. Peluang biru pada pengambilan kedua menjadi 3/4. Jika label pertama dikembalikan dan kotak diacak, komposisi kembali seperti awal. Dalam 100 percobaan dua pengambilan tanpa pengembalian yang selalu diawali kotak lengkap, frekuensi harapan dua biru adalah 30. Hasil pengamatan bisa berbeda.",
+        "summary": "Urutan menentukan cara menghitung. Informasi baru dapat mengubah penyebut peluang. Frekuensi harapan menggambarkan rata-rata dalam pengulangan.",
+        "caption": "Pohon peluang tanpa pengembalian",
+        "interpretation": "Jumlah semua cabang adalah 20/20. Kejadian dua warna berbeda dapat terjadi melalui dua urutan yang tidak mungkin terjadi bersamaan. Peluangnya 6/20 + 6/20 = 12/20. Hasil yang sama diperoleh dengan mengurangi peluang warna sama dari satu.",
+        "table": [
+          [
+            "Urutan",
+            "Perhitungan",
+            "Peluang"
+          ],
+          [
+            "Biru lalu biru",
+            "3/5 × 2/4",
+            "6/20"
+          ],
+          [
+            "Biru lalu kuning",
+            "3/5 × 2/4",
+            "6/20"
+          ],
+          [
+            "Kuning lalu biru",
+            "2/5 × 3/4",
+            "6/20"
+          ],
+          [
+            "Kuning lalu kuning",
+            "2/5 × 1/4",
+            "2/20"
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "id": "etika",
+    "subject": "Agama dan budi pekerti",
+    "title": "Amanah, hubungan sosial dan tradisi ilmu",
+    "label": "Tematik · PAI dan madrasah",
+    "intro": "Sebuah kelompok mengelola perpustakaan kelas. Dari menjaga titipan sampai menyebarkan informasi, setiap tindakan memiliki akibat bagi orang lain.",
+    "chapters": [
+      {
+        "keys": [
+          "pai-amanah"
+        ],
+        "title": "Menjaga kepercayaan",
+        "goal": "Mengenali tanggung jawab yang melekat pada hak memakai suatu barang.",
+        "lead": "",
+        "h1": "Membaca situasi",
+        "body": "Kunci perpustakaan memungkinkan seorang siswa membuka pintu. Izin membuka ruangan untuk piket belum mencakup izin meminjamkan isinya kepada siapa saja.",
+        "h2": "Pembahasan",
+        "detail": "Saat pengelola berhalangan, penyerahan kunci perlu disepakati bersama. Catatan waktu, penerima dan keadaan ruangan membuat tanggung jawab tetap jelas. Jika sebuah buku rusak, laporan jujur memungkinkan pemilik menentukan langkah perbaikan tanpa menebak siapa yang bertugas.",
+        "summary": "Amanah menyangkut tujuan, batas izin dan pertanggungjawaban.",
+        "caption": "Batas tanggung jawab",
+        "interpretation": "Kepercayaan sering diuji ketika dua kepentingan sama-sama terlihat baik. Menolong teman belajar dapat dilakukan dengan menghubungi pengelola agar ruangan dipakai sesuai jadwal. Dengan demikian kebutuhan teman tetap diperhatikan tanpa mengambil keputusan yang menjadi hak pemilik.",
+        "table": [
+          [
+            "Keadaan",
+            "Sikap yang menjaga amanah"
+          ],
+          [
+            "Menerima kunci",
+            "Mencatat kondisi dan izin"
+          ],
+          [
+            "Teman meminta akses",
+            "Memeriksa kewenangan pemberi izin"
+          ],
+          [
+            "Masa tugas selesai",
+            "Mengembalikan dan meminta tanda terima"
+          ]
+        ]
+      },
+      {
+        "keys": [
+          "akhlak"
+        ],
+        "title": "Kebiasaan baik dalam kelompok",
+        "goal": "Memahami hubungan kejujuran, kerendahan hati dan ketekunan.",
+        "lead": "",
+        "h1": "Membaca situasi",
+        "body": "Seorang pencatat sadar jumlah buku yang dilaporkannya keliru. Ia bisa menjelaskan kesalahan sekaligus menerima koreksi dari siswa yang lebih muda.",
+        "h2": "Pembahasan",
+        "detail": "Mengakui kesalahan merupakan awal. Memperbarui catatan, memberi tahu peminjam dan menjalankan pengecekan secara teratur membuat perbaikan bertahan. Sikap rendah hati terlihat saat gagasan dinilai berdasarkan manfaatnya tanpa memandang siapa yang berbicara.",
+        "summary": "Akhlak tampak melalui tindakan yang konsisten ketika bekerja bersama.",
+        "caption": "Memperbaiki catatan bersama",
+        "interpretation": "Ketiga sikap ini saling melengkapi. Jika pencatat mengakui kesalahan tetapi mengabaikan cara memeriksa yang lebih baik, masalah yang sama mudah berulang. Sebaliknya, pemeriksaan rutin tanpa keterbukaan bisa menyembunyikan kekeliruan. Perbaikan yang bertahan menggabungkan sikap pribadi dengan kebiasaan kelompok.",
+        "table": [
+          [
+            "Nilai",
+            "Perilaku yang terlihat"
+          ],
+          [
+            "Sidik",
+            "Menyatakan jumlah asli"
+          ],
+          [
+            "Tawaduk",
+            "Mendengarkan pemeriksa kedua"
+          ],
+          [
+            "Istikamah",
+            "Melakukan pengecekan setiap pekan"
+          ]
+        ]
+      },
+      {
+        "keys": [
+          "quran"
+        ],
+        "title": "Memeriksa kabar",
+        "goal": "Menjelaskan cara menimbang kabar sebelum menyebarkannya.",
+        "lead": "",
+        "h1": "Membaca situasi",
+        "body": "Foto rak kosong disertai klaim bahwa buku kelas hilang. Foto itu memang asli, tetapi diambil ketika rak sedang dibersihkan.",
+        "h2": "Pembahasan",
+        "detail": "Tabayun berarti mencari kejelasan. Pengelola membandingkan tanggal foto dengan jadwal kerja dan daftar peminjaman. Kesimpulan awal berubah setelah diketahui buku disimpan sementara di ruang sebelah. Bila kabar telanjur tersebar, klarifikasi perlu menjangkau kelompok yang menerima kabar pertama.",
+        "summary": "Kebenaran sebuah gambar dan kebenaran penjelasan yang menyertainya perlu diperiksa sendiri-sendiri.",
+        "caption": "Memilah lapisan berita",
+        "interpretation": "Pernyataan yang layak disampaikan berubah mengikuti bukti yang tersedia. Sebelum lokasi buku diketahui, kalimat yang cermat hanya menyebut rak tampak kosong pada waktu tertentu. Menambahkan nama orang yang diduga mengambil buku dapat merugikan seseorang tanpa dasar yang cukup.",
+        "table": [
+          [
+            "Lapisan",
+            "Contoh",
+            "Status"
+          ],
+          [
+            "Pengamatan",
+            "Rak terlihat kosong",
+            "Terlihat di foto"
+          ],
+          [
+            "Penafsiran",
+            "Buku hilang",
+            "Belum didukung"
+          ],
+          [
+            "Keterangan tambahan",
+            "Buku dipindah saat bersih-bersih",
+            "Cocok dengan jadwal dan catatan"
+          ]
+        ]
+      },
+      {
+        "keys": [
+          "fikih"
+        ],
+        "title": "Kesepakatan dalam muamalah",
+        "goal": "Membedakan perpindahan kepemilikan, penggunaan jasa dan penitipan.",
+        "lead": "",
+        "h1": "Membaca situasi",
+        "body": "Di toko buku, pengelola membeli sampul, membayar jasa penjilidan dan menitipkan tas. Setiap tindakan membentuk hubungan yang berbeda.",
+        "h2": "Pembahasan",
+        "detail": "Sampul yang dibeli menjadi milik pembeli. Pada penjilidan, yang dibayar adalah manfaat pekerjaan dengan hasil dan biaya yang disepakati. Tas yang dititipkan tetap milik penitip. Cara mudah menelaah hubungan ini ialah mengenali objek kesepakatan dan apa yang harus dikembalikan.",
+        "summary": "Pahami objek, pihak dan batas hak dalam setiap kesepakatan.",
+        "caption": "Objek dalam kesepakatan",
+        "interpretation": "Sebuah buku yang sama dapat menjadi objek hubungan berbeda. Ketika dibeli, kepemilikannya berpindah. Ketika disewa untuk waktu tertentu, hak membaca diberikan sesuai kesepakatan. Ketika dititipkan, penerima bertugas menjaga. Nama benda saja belum cukup untuk memahami hubungan para pihak.",
+        "table": [
+          [
+            "Hubungan",
+            "Yang diterima",
+            "Sesudahnya"
+          ],
+          [
+            "Jual beli",
+            "Barang yang dibeli",
+            "Pembeli menjadi pemilik"
+          ],
+          [
+            "Ijarah",
+            "Jasa atau hak manfaat",
+            "Sesuai batas kesepakatan"
+          ],
+          [
+            "Wadiah",
+            "Penjagaan titipan",
+            "Barang dikembalikan"
+          ]
+        ]
+      },
+      {
+        "keys": [
+          "ski"
+        ],
+        "title": "Bagaimana ilmu diwariskan",
+        "goal": "Menelusuri peran penerjemah, penyalin dan pengkaji.",
+        "lead": "",
+        "h1": "Membaca situasi",
+        "body": "Sebuah pengetahuan dapat berpindah lintas generasi karena orang lain bersedia membaca, merawat dan menjelaskannya kembali.",
+        "h2": "Pembahasan",
+        "detail": "Ketika dua bahasa tidak memiliki padanan tepat, penerjemah perlu memahami gagasan asal dan memberi penjelasan. Penyalin memperbanyak naskah, sementara pengkaji membandingkan isi dengan pengetahuan lain. Catatan yang membedakan kutipan dan komentar membantu pembaca mengenali kontribusi masing-masing.",
+        "summary": "Kelangsungan ilmu bergantung pada pelestarian dan pemeriksaan gagasan.",
+        "caption": "Perjalanan sebuah gagasan",
+        "interpretation": "Dalam mempelajari masa Abbasiyah, naskah dapat dibaca sebagai jejak kerja banyak orang. Perbedaan satu kata antara dua salinan mungkin mengubah arti kalimat. Membandingkan beberapa versi dan memperhatikan catatan pinggir membantu menjelaskan bagaimana gagasan diterima dan dikembangkan.",
+        "table": [
+          [
+            "Tahap",
+            "Hasil",
+            "Tantangan"
+          ],
+          [
+            "Penerjemahan",
+            "Teks dalam bahasa lain",
+            "Padanan istilah"
+          ],
+          [
+            "Penyalinan",
+            "Salinan baru",
+            "Bagian terlewat"
+          ],
+          [
+            "Pengkajian",
+            "Uraian dan kritik",
+            "Membedakan pendapat dan kutipan"
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "id": "warga",
+    "subject": "Masyarakat dan budaya",
+    "title": "Menelusuri kehidupan kampung",
+    "label": "Tematik · Ilmu sosial",
+    "intro": "Perubahan sebuah pasar dapat dipahami dari arsip, percakapan, kebiasaan, bahasa dan keputusan warga.",
+    "chapters": [
+      {
+        "keys": [
+          "sejarah"
+        ],
+        "title": "Jejak pasar lama",
+        "goal": "Menilai kegunaan dan keterbatasan sumber.",
+        "lead": "",
+        "h1": "Membaca situasi",
+        "body": "Foto lama menunjukkan los kayu, sedangkan catatan desa menyebut renovasi pasar. Tanggal pengambilan foto dan tanggal pencetakan ulang dapat berbeda.",
+        "h2": "Pembahasan",
+        "detail": "Foto yang diberi keterangan puluhan tahun kemudian mungkin memakai nama jalan masa kini. Dengan mencocokkan papan toko, bentuk atap dan catatan pembangunan, peneliti menyusun kisaran waktu yang lebih masuk akal. Bagian yang belum pasti tetap ditulis sebagai perkiraan.",
+        "summary": "Sumber perlu diuji asalnya dan dibandingkan isinya.",
+        "caption": "Mencocokkan sumber pasar",
+        "interpretation": "Jika renovasi disetujui pada Mei sementara foto Juni masih menunjukkan bangunan lama, kedua sumber itu mungkin sama-sama benar. Tanggal keputusan dan tanggal pengerjaan adalah dua peristiwa berbeda. Kronologi yang baik menyebutkan peristiwa mana yang didukung oleh masing-masing tanggal.",
+        "table": [
+          [
+            "Sumber",
+            "Dapat menunjukkan",
+            "Batasnya"
+          ],
+          [
+            "Foto",
+            "Bentuk bangunan",
+            "Sudut pandang terbatas"
+          ],
+          [
+            "Berita acara",
+            "Tanggal keputusan",
+            "Pelaksanaan bisa berbeda"
+          ],
+          [
+            "Wawancara",
+            "Pengalaman pedagang",
+            "Ingatan dapat berubah"
+          ]
+        ]
+      },
+      {
+        "keys": [
+          "sosiologi"
+        ],
+        "title": "Hubungan antarpedagang",
+        "goal": "Menjelaskan perubahan hubungan sosial berdasarkan tujuan.",
+        "lead": "",
+        "h1": "Membaca situasi",
+        "body": "Dua pedagang buah bersaing menarik pembeli pada siang hari, tetapi berbagi kendaraan pengangkut saat subuh.",
+        "h2": "Pembahasan",
+        "detail": "Biaya angkut mendorong kerja sama karena keduanya menginginkan biaya lebih rendah. Di lapak, jumlah pelanggan yang terbatas mendorong persaingan. Ketika terjadi sengketa ruang, jadwal bongkar muat bergilir memberi jalan keluar walau kepentingan tetap berbeda.",
+        "summary": "Satu pasangan pelaku dapat mengalami beberapa bentuk interaksi.",
+        "caption": "Satu pasar dalam tiga keadaan",
+        "interpretation": "Akomodasi memungkinkan kegiatan tetap berjalan meskipun dua kelompok belum sepenuhnya sepakat. Jadwal bergiliran menyelesaikan masalah penggunaan tempat pada jam yang sama. Persoalan pembagian biaya kebersihan mungkin masih tersisa dan memerlukan kesepakatan terpisah.",
+        "table": [
+          [
+            "Keadaan",
+            "Kepentingan",
+            "Proses"
+          ],
+          [
+            "Mengangkut buah",
+            "Menghemat ongkos",
+            "Kerja sama"
+          ],
+          [
+            "Menjual buah",
+            "Mendapat pelanggan",
+            "Persaingan"
+          ],
+          [
+            "Berbagi ruang",
+            "Meredakan sengketa",
+            "Akomodasi"
+          ]
+        ]
+      },
+      {
+        "keys": [
+          "antropologi"
+        ],
+        "title": "Makna sebuah kebiasaan",
+        "goal": "Membedakan tafsiran pengamat dari penjelasan pelaku.",
+        "lead": "",
+        "h1": "Membaca situasi",
+        "body": "Pembeli pertama menerima sepotong buah tambahan. Pengamat menduga ini strategi promosi. Pedagang menyebutnya cara menjaga hubungan dengan tetangga.",
+        "h2": "Pembahasan",
+        "detail": "Kedua tafsiran bisa dipelajari bersama. Peneliti mencatat kepada siapa buah diberikan, pada jam berapa dan bagaimana penjelasan berubah antarpedagang. Satu pengalaman belum cukup untuk menyimpulkan kebiasaan seluruh kampung.",
+        "summary": "Pisahkan tindakan yang terlihat dari alasan yang diberikan pelakunya.",
+        "caption": "Catatan lapangan",
+        "interpretation": "Dalam antropologi, istilah etik di sini berarti sudut analisis pengamat. Sebuah dugaan dapat diperiksa dengan membandingkan pemberian kepada tetangga, pelanggan lama dan orang yang baru pertama datang. Hasil yang berbeda dari dugaan awal penting dicatat agar tafsiran tidak dipaksakan.",
+        "table": [
+          [
+            "Jenis catatan",
+            "Contoh isi"
+          ],
+          [
+            "Deskripsi",
+            "Pedagang menambahkan satu jeruk"
+          ],
+          [
+            "Emik",
+            "Menurut pedagang, pemberian menjaga keakraban"
+          ],
+          [
+            "Etik",
+            "Peneliti menduga ada pola mempertahankan pelanggan"
+          ]
+        ]
+      },
+      {
+        "keys": [
+          "lokal"
+        ],
+        "title": "Bahasa di lingkungan pasar",
+        "goal": "Mendokumentasikan variasi pemakaian kata.",
+        "lead": "",
+        "h1": "Membaca situasi",
+        "body": "Istilah satu ikat sayur bisa menunjuk jumlah batang berbeda menurut jenis tanaman dan kebiasaan penjual.",
+        "h2": "Pembahasan",
+        "detail": "Catatan kosakata yang berguna menyimpan ucapan lengkap, benda yang ditunjuk dan keadaan percakapan. Jika dua penutur memberi arti berbeda, keduanya bisa dicatat beserta konteks masing-masing. Persetujuan penutur penting sebelum suara atau namanya dipublikasikan.",
+        "summary": "Arti lokal hidup bersama tempat, penutur dan situasi.",
+        "caption": "Contoh entri kamus lokal",
+        "interpretation": "Satuan lokal memudahkan perdagangan ketika kedua pihak sudah mengenal kebiasaan pasar. Pembaca dari tempat lain mungkin mengira satu ikat selalu sama berat. Foto dengan izin atau catatan berat beberapa contoh dapat memperjelas variasi tanpa mengubah istilah lokal menjadi ukuran baku.",
+        "table": [
+          [
+            "Bagian",
+            "Isi catatan ilustratif"
+          ],
+          [
+            "Bentuk",
+            "Seikat"
+          ],
+          [
+            "Makna",
+            "Satu kelompok sayuran yang dijual bersama"
+          ],
+          [
+            "Konteks",
+            "Pembelian bayam di pasar pagi"
+          ]
+        ]
+      },
+      {
+        "keys": [
+          "pancasila"
+        ],
+        "title": "Menimbang keputusan bersama",
+        "goal": "Menilai dampak aturan terhadap kelompok yang berbeda.",
+        "lead": "",
+        "h1": "Membaca situasi",
+        "body": "Usulan menutup pasar lebih awal memudahkan petugas kebersihan tetapi menyulitkan pedagang yang baru tiba sore hari.",
+        "h2": "Pembahasan",
+        "detail": "Pembahasan yang adil membuka kesempatan bicara bagi pekerja, pedagang dan pengunjung. Uji coba jadwal selama dua minggu dapat dinilai dari kebersihan dan kesempatan berjualan. Kesepakatan lebih mudah diperbaiki bila alasan dan waktu peninjauan sudah dicatat.",
+        "summary": "Partisipasi dan evaluasi dampak memperkuat keputusan bersama.",
+        "caption": "Menguji dampak keputusan",
+        "interpretation": "Jumlah suara yang mendukung sebuah aturan belum menjelaskan siapa yang memikul beban paling berat. Jadwal yang memberi waktu tambahan untuk lapak tertentu dapat dipertimbangkan jika kriterianya jelas, berlaku terbuka dan bisa dievaluasi bersama. Kesetaraan kesempatan menyampaikan alasan membantu menemukan pilihan tersebut.",
+        "table": [
+          [
+            "Kelompok",
+            "Kebutuhan",
+            "Tanda perubahan"
+          ],
+          [
+            "Pedagang",
+            "Waktu berjualan",
+            "Jumlah transaksi sore"
+          ],
+          [
+            "Petugas",
+            "Waktu membersihkan",
+            "Jam selesai kerja"
+          ],
+          [
+            "Pembeli",
+            "Akses kebutuhan",
+            "Keluhan jam tutup"
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "id": "alam",
+    "subject": "Sains lingkungan",
+    "title": "Sekolah sebagai tempat pengamatan",
+    "label": "Tematik · IPA dan IPAS",
+    "intro": "Lingkungan sekolah menyediakan ruang untuk memetakan lokasi, mengukur gerak, membedakan bahan dan menyusun penyelidikan.",
+    "chapters": [
+      {
+        "keys": [
+          "geografi"
+        ],
+        "title": "Letak dan ukuran ruang",
+        "goal": "Menghubungkan tampilan peta dengan jarak lapangan.",
+        "lead": "",
+        "h1": "Membaca situasi",
+        "body": "Pada denah sekolah, dua gedung berdekatan tetapi dipisahkan pagar. Jalur berjalan memutari pagar sehingga lebih panjang daripada garis penghubungnya.",
+        "h2": "Pembahasan",
+        "detail": "Pada skala 1 banding 2.000, satu sentimeter mewakili 20 meter. Jalur sepanjang tiga sentimeter lalu dua sentimeter berarti 100 meter. Jika denah dicetak dua kali lebih lebar, skala angka semula tak lagi tepat. Batang skala yang ikut diperbesar tetap dapat digunakan.",
+        "summary": "Kenali skala, arah dan jalur yang benar-benar bisa dilalui.",
+        "caption": "Menerjemahkan jarak pada peta",
+        "interpretation": "Peta ini berskala 1 banding 2.000. Panjang rute didapat dengan menjumlahkan ruas yang dilalui. Bila kedua ruas saling tegak lurus, garis langsung antara gerbang dan kelas lebih pendek. Keberadaan bangunan dan pagar menentukan apakah garis langsung itu benar-benar dapat dilalui.",
+        "table": [
+          [
+            "Jalur",
+            "Jarak peta",
+            "Jarak lapangan"
+          ],
+          [
+            "Gerbang ke taman",
+            "3 cm",
+            "60 m"
+          ],
+          [
+            "Taman ke kelas",
+            "2 cm",
+            "40 m"
+          ],
+          [
+            "Melalui taman",
+            "5 cm",
+            "100 m"
+          ]
+        ]
+      },
+      {
+        "keys": [
+          "fisika",
+          "pjok"
+        ],
+        "title": "Gerak dan pemanfaatan ruang",
+        "goal": "Membedakan panjang lintasan dari perubahan posisi.",
+        "lead": "",
+        "h1": "Membaca situasi",
+        "body": "Pemain berlari dari tengah lapangan ke sisi kanan sejauh delapan meter lalu kembali tiga meter. Ia menempuh sebelas meter dan berakhir lima meter ke kanan.",
+        "h2": "Pembahasan",
+        "detail": "Bila gerakan itu berlangsung dua detik, kelajuan rata-ratanya 5,5 m/s. Perubahan posisi per waktu hanya 2,5 m/s ke kanan. Dalam permainan, ruang yang akhirnya terbuka dipengaruhi posisi akhir pemain dan arah lawan. Jarak lari yang besar saja belum memberi gambaran itu.",
+        "summary": "Lintasan menjelaskan usaha berpindah tempat secara geometris, sedangkan posisi akhir membantu membaca ruang permainan.",
+        "caption": "Mencatat perjalanan pemain",
+        "interpretation": "Kolom jarak tidak pernah berkurang selama pemain terus bergerak. Posisi terhadap titik awal dapat berkurang bahkan kembali ke nol. Jika pemain akhirnya kembali ke titik semula, perpindahan total nol tetapi lintasan yang ditempuh tetap memerlukan waktu.",
+        "table": [
+          [
+            "Tahap",
+            "Posisi dari awal",
+            "Jarak terkumpul"
+          ],
+          [
+            "Mulai",
+            "0 m",
+            "0 m"
+          ],
+          [
+            "Bergerak ke kanan",
+            "8 m ke kanan",
+            "8 m"
+          ],
+          [
+            "Kembali sebagian",
+            "5 m ke kanan",
+            "11 m"
+          ]
+        ]
+      },
+      {
+        "keys": [
+          "kimia"
+        ],
+        "title": "Bahan di sekitar kantin",
+        "goal": "Menjelaskan komposisi bahan dari model partikel.",
+        "lead": "",
+        "h1": "Membaca situasi",
+        "body": "Air gula tampak seragam setelah diaduk. Butiran yang sebelumnya terlihat sudah tersebar sebagai partikel kecil di seluruh larutan.",
+        "h2": "Pembahasan",
+        "detail": "Ketika sebagian air menguap, perbandingan gula terhadap air bertambah. Gula yang tertinggal memperlihatkan bahwa hilangnya butiran dari pandangan tidak berarti zatnya lenyap. Pada gambar partikel, jenis partikel berbeda dapat tersebar merata walau masing-masing mempertahankan identitasnya.",
+        "summary": "Penampilan seragam tidak menjamin bahan tersusun dari satu zat.",
+        "caption": "Membaca model sederhana",
+        "interpretation": "Dua lingkaran yang digambar berpasangan belum tentu menandai sebuah senyawa. Lihat legenda untuk mengetahui apakah keduanya mewakili unsur yang sama. Warna pada gambar adalah kesepakatan pembuat model agar jenis atom mudah dibedakan.",
+        "table": [
+          [
+            "Bahan",
+            "Komposisi",
+            "Ciri model"
+          ],
+          [
+            "Oksigen murni",
+            "Satu jenis atom",
+            "Pasangan atom sejenis"
+          ],
+          [
+            "Air murni",
+            "Hidrogen dan oksigen",
+            "Dua H dan satu O per molekul"
+          ],
+          [
+            "Air gula",
+            "Molekul air dan gula",
+            "Perbandingan dapat berubah"
+          ]
+        ]
+      },
+      {
+        "keys": [
+          "biologi"
+        ],
+        "title": "Keragaman kebun sekolah",
+        "goal": "Mengenali skala keanekaragaman yang sedang diamati.",
+        "lead": "",
+        "h1": "Membaca situasi",
+        "body": "Dua varietas mangga di kebun memberi buah yang berbeda. Di sebelahnya tumbuh pisang, sementara kolam di ujung kebun memiliki komunitas tersendiri.",
+        "h2": "Pembahasan",
+        "detail": "Perbandingan varietas mengarahkan perhatian ke variasi dalam satu jenis. Perbandingan mangga dengan pisang mengarah ke perbedaan jenis. Ketika cahaya, air, tanah dan interaksi makhluk hidup ikut dibandingkan, pengamatan bergerak ke tingkat ekosistem. Perbedaan ukuran daun juga dapat dipengaruhi kondisi tumbuh.",
+        "summary": "Tentukan objek pembanding sebelum menamai tingkat keragaman.",
+        "caption": "Tiga skala pengamatan",
+        "interpretation": "Tanaman dari varietas yang sama dapat tumbuh berbeda jika satu mendapat lebih banyak cahaya. Karena itu, membandingkan tinggi dua tanaman tanpa catatan lingkungan belum cukup untuk menyimpulkan perbedaan genetik. Informasi asal bibit dan kondisi tumbuh memberi dasar yang lebih baik.",
+        "table": [
+          [
+            "Pembanding",
+            "Tingkat",
+            "Bukti relevan"
+          ],
+          [
+            "Dua varietas mangga",
+            "Genetik",
+            "Sifat yang diwariskan"
+          ],
+          [
+            "Pisang dan mangga",
+            "Jenis",
+            "Ciri pembeda spesies"
+          ],
+          [
+            "Kolam dan kebun",
+            "Ekosistem",
+            "Komunitas dan lingkungannya"
+          ]
+        ]
+      },
+      {
+        "keys": [
+          "ipas"
+        ],
+        "title": "Menguji perubahan di kantin",
+        "goal": "Menyusun perbandingan yang adil dalam penyelidikan.",
+        "lead": "",
+        "h1": "Membaca situasi",
+        "body": "Sampah turun dari 10 kg menjadi 8 kg setelah kampanye, tetapi jumlah pembeli juga turun dari 200 menjadi 100.",
+        "h2": "Pembahasan",
+        "detail": "Hari pertama menghasilkan 50 gram sampah per pembeli dan hari kedua 80 gram. Kesimpulan berubah ketika ukuran pembanding diperhitungkan. Untuk menilai kampanye, bandingkan beberapa hari dengan menu sejenis dan catat metode penimbangan yang sama.",
+        "summary": "Data total dan data per orang menjawab pertanyaan berbeda.",
+        "caption": "Dua cara membaca sampah",
+        "interpretation": "Jumlah sampah turun dua kilogram, tetapi rata-rata per pembeli bertambah 30 gram. Pengelola pengangkutan membutuhkan total berat untuk menentukan kapasitas. Tim kampanye membutuhkan ukuran per pembeli agar perubahan jumlah pengunjung tidak menutupi perubahan perilaku.",
+        "table": [
+          [
+            "Hari",
+            "Total",
+            "Pembeli",
+            "Gram per orang"
+          ],
+          [
+            "Senin",
+            "10 kg",
+            "200",
+            "50"
+          ],
+          [
+            "Selasa",
+            "8 kg",
+            "100",
+            "80"
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "id": "pentas",
+    "subject": "Seni budaya",
+    "title": "Dari gagasan ke panggung",
+    "label": "Tematik · Seni dan media",
+    "intro": "Satu pentas tentang kereta terakhir mempertemukan cerita, bunyi, gerak, desain informasi dan video.",
+    "chapters": [
+      {
+        "keys": [
+          "teater"
+        ],
+        "title": "Konflik dan tindakan",
+        "goal": "Membaca perubahan adegan melalui tujuan tokoh.",
+        "lead": "",
+        "h1": "Membaca situasi",
+        "body": "Tokoh hendak mengejar kereta terakhir, tetapi tiketnya terselip. Pencarian tiket membuat tujuan yang semula abstrak menjadi tindakan yang terlihat.",
+        "h2": "Pembahasan",
+        "detail": "Tokoh membuka tas perlahan ketika jadwal masih longgar. Setelah pengumuman terakhir, ia membalik isi tas dan meminta bantuan. Naskah dapat mempertahankan dialog yang sama sambil mengubah waktu jeda, tatapan dan jarak antartokoh untuk menambah ketegangan.",
+        "summary": "Tujuan dan hambatan memberi alasan bagi setiap tindakan.",
+        "caption": "Menyusun ketegangan",
+        "interpretation": "Peralihan dari memeriksa sendiri menjadi meminta bantuan menunjukkan perubahan strategi. Jika tokoh lain menolak, hambatan baru muncul dan adegan berkembang. Penonton memahami perubahan itu melalui pilihan tindakan, bahkan ketika kedua pemain tidak menjelaskan perasaan mereka.",
+        "table": [
+          [
+            "Momen",
+            "Yang diketahui tokoh",
+            "Tindakan"
+          ],
+          [
+            "Awal",
+            "Masih ada waktu",
+            "Memeriksa saku"
+          ],
+          [
+            "Pengumuman",
+            "Kereta segera berangkat",
+            "Membuka tas"
+          ],
+          [
+            "Menjelang akhir",
+            "Tiket belum ditemukan",
+            "Meminta bantuan"
+          ]
+        ]
+      },
+      {
+        "keys": [
+          "musik"
+        ],
+        "title": "Bunyi pembentuk suasana",
+        "goal": "Membedakan perubahan kecepatan dan kekuatan bunyi.",
+        "lead": "",
+        "h1": "Membaca situasi",
+        "body": "Ketukan menyerupai roda kereta terdengar makin keras meskipun jarak antarketukan tetap.",
+        "h2": "Pembahasan",
+        "detail": "Peningkatan volume memberi kesan kereta mendekat. Jika jarak antarserangan bunyi memendek, pendengar justru merasakan percepatan. Memisahkan kedua perubahan memungkinkan penata musik menggambarkan kereta yang menjauh sambil melaju lebih cepat.",
+        "summary": "Tempo dan dinamika dapat berubah secara mandiri.",
+        "caption": "Mendengar perubahan musik",
+        "interpretation": "Pada bagian awal ke tengah, jarak waktu antarketukan tetap 60 dibagi 80 atau 0,75 detik. Pada bagian akhir jaraknya menjadi setengah detik. Bunyi bisa semakin rapat sekaligus semakin pelan. Perbedaan ini penting ketika penari menggunakan ketukan sebagai acuan waktu.",
+        "table": [
+          [
+            "Bagian",
+            "Ketukan per menit",
+            "Kekuatan bunyi"
+          ],
+          [
+            "Awal",
+            "80",
+            "Lembut"
+          ],
+          [
+            "Tengah",
+            "80",
+            "Kuat"
+          ],
+          [
+            "Akhir",
+            "120",
+            "Melemah"
+          ]
+        ]
+      },
+      {
+        "keys": [
+          "tari"
+        ],
+        "title": "Gerak dalam ruang",
+        "goal": "Mengenali perubahan kualitas motif.",
+        "lead": "",
+        "h1": "Membaca situasi",
+        "body": "Gerak mengangkat tas dapat dikembangkan menjadi motif berulang yang menunjukkan kesibukan penumpang.",
+        "h2": "Pembahasan",
+        "detail": "Pada awal adegan, penari bergerak menyebar dengan langkah mengalir. Menjelang keberangkatan, lintasan menyempit dan gerak terputus dengan tekanan kuat. Penonton tetap mengenali gerak dasar meskipun suasananya berubah.",
+        "summary": "Ruang, waktu dan tenaga membentuk makna gerak.",
+        "caption": "Mengubah satu motif",
+        "interpretation": "Jika penata tari mengubah satu unsur dahulu, pengaruhnya terhadap suasana lebih mudah dikenali. Lintasan yang sama dalam setengah waktu membuat penari tiba lebih cepat. Tekanan kuat pada akhir gerak kemudian memberi kesan berhenti mendadak di depan pintu kereta.",
+        "table": [
+          [
+            "Unsur",
+            "Gerak awal",
+            "Variasi"
+          ],
+          [
+            "Ruang",
+            "Melangkah lurus",
+            "Berbelok membentuk busur"
+          ],
+          [
+            "Waktu",
+            "Empat hitungan",
+            "Dua hitungan"
+          ],
+          [
+            "Tenaga",
+            "Mengalir ringan",
+            "Tegas dan cepat berhenti"
+          ]
+        ]
+      },
+      {
+        "keys": [
+          "rupa"
+        ],
+        "title": "Poster pementasan",
+        "goal": "Menata informasi sesuai kebutuhan pembaca.",
+        "lead": "",
+        "h1": "Membaca situasi",
+        "body": "Poster yang dipasang di koridor hanya mendapat perhatian beberapa detik. Judul dan waktu perlu dikenali sebelum orang mendekat.",
+        "h2": "Pembahasan",
+        "detail": "Judul besar berlatar kontras menjadi titik masuk. Tanggal ditempatkan dekat jam agar terbaca sebagai satu kelompok. Keterangan rinci dapat dibuat lebih kecil, tetapi tetap terbaca dari jarak yang direncanakan. Mengecilkan poster menjadi ukuran layar ponsel membantu menilai hierarkinya.",
+        "summary": "Ukuran, jarak dan kontras mengarahkan urutan membaca.",
+        "caption": "Tingkat informasi poster",
+        "interpretation": "Bila semua teks sama besar dan berwarna terang, pembaca sulit memilih titik awal. Ruang kosong di sekeliling judul memisahkannya dari rincian. Kontras terang dan gelap juga menjaga keterbacaan ketika poster dilihat dalam cetakan hitam putih.",
+        "table": [
+          [
+            "Urutan",
+            "Informasi",
+            "Pilihan visual"
+          ],
+          [
+            "Pertama",
+            "Nama pertunjukan",
+            "Huruf paling besar"
+          ],
+          [
+            "Kedua",
+            "Tanggal dan tempat",
+            "Dikelompokkan berdekatan"
+          ],
+          [
+            "Ketiga",
+            "Cara memperoleh tiket",
+            "Dibaca dari dekat"
+          ]
+        ]
+      },
+      {
+        "keys": [
+          "kreatif"
+        ],
+        "title": "Mengadaptasi panggung ke video",
+        "goal": "Memahami bagaimana pilihan gambar mengubah cerita.",
+        "lead": "",
+        "h1": "Membaca situasi",
+        "body": "Penonton teater bebas memilih arah pandang. Penonton video melihat bagian yang dipilih pembuat film.",
+        "h2": "Pembahasan",
+        "detail": "Gambar lebar menunjukkan jarak tokoh dari kereta. Gambar dekat memperlihatkan tiket di bawah kursi tanpa diketahui tokoh. Ketika kedua gambar disambungkan, penonton mengetahui sesuatu lebih awal sehingga ketegangan muncul tanpa tambahan dialog.",
+        "summary": "Urutan gambar menentukan informasi yang diterima penonton.",
+        "caption": "Urutan gambar dalam cerita",
+        "interpretation": "Jika tiket baru ditampilkan setelah kereta berangkat, penonton mengalami kejutan bersama tokoh. Jika tiket ditampilkan sebelumnya, penonton menunggu apakah tokoh menemukannya tepat waktu. Keputusan penyuntingan mengubah pengalaman penonton walaupun rekaman yang tersedia sama.",
+        "table": [
+          [
+            "Gambar",
+            "Yang terlihat",
+            "Fungsi"
+          ],
+          [
+            "Lebar",
+            "Peron dan kereta",
+            "Mengenalkan lokasi"
+          ],
+          [
+            "Sedang",
+            "Tokoh memeriksa tas",
+            "Menunjukkan tindakan"
+          ],
+          [
+            "Dekat",
+            "Tiket di bawah kursi",
+            "Memberi informasi baru"
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "id": "usaha",
+    "subject": "Kewirausahaan",
+    "title": "Membangun usaha kecil",
+    "label": "Tematik · Ekonomi dan vokasi",
+    "intro": "Dari pilihan penggunaan modal sampai bukti pembayaran, satu usaha alat tulis memperlihatkan hubungan keputusan ekonomi, desain dan pencatatan.",
+    "chapters": [
+      {
+        "keys": [
+          "ekonomi"
+        ],
+        "title": "Memilih penggunaan modal",
+        "goal": "Mengidentifikasi alternatif yang dikorbankan.",
+        "lead": "",
+        "h1": "Membaca situasi",
+        "body": "Modal kelas hanya cukup untuk membeli alat potong atau menambah bahan. Keduanya berguna, tetapi manfaatnya muncul pada waktu berbeda.",
+        "h2": "Pembahasan",
+        "detail": "Alat potong menghemat waktu selama beberapa bulan. Bahan tambahan memungkinkan pesanan minggu ini terpenuhi. Jika waktu produksi masih longgar dan bahan hampir habis, manfaat bahan mungkin lebih besar. Biaya peluang dinilai dari pilihan terbaik yang dilepas, termasuk manfaat yang tidak tercatat di kuitansi.",
+        "summary": "Keterbatasan menuntut perbandingan manfaat dan waktu.",
+        "caption": "Manfaat dua pilihan",
+        "interpretation": "Pada bulan pertama, keterbatasan bahan membuat alat baru sering menganggur. Setelah pemasok rutin tersedia, hambatan dapat beralih ke waktu produksi. Penilaian yang wajar dapat berubah walaupun harga alat tetap sama karena keadaan yang membatasi produksi ikut berubah.",
+        "table": [
+          [
+            "Pilihan",
+            "Manfaat langsung",
+            "Batas manfaat"
+          ],
+          [
+            "Alat potong",
+            "Waktu per produk turun",
+            "Bahan belum bertambah"
+          ],
+          [
+            "Bahan tambahan",
+            "Pesanan bisa dipenuhi",
+            "Kecepatan kerja tetap"
+          ]
+        ]
+      },
+      {
+        "keys": [
+          "pkwu"
+        ],
+        "title": "Mengenali kebutuhan pembeli",
+        "goal": "Memisahkan asumsi dari bukti minat.",
+        "lead": "",
+        "h1": "Membaca situasi",
+        "body": "Banyak siswa menyukai gambar kotak pensil di media sosial. Sebagian ternyata membutuhkan tempat penggaris yang lebih panjang.",
+        "h2": "Pembahasan",
+        "detail": "Wawancara tentang barang yang biasa dibawa memberi petunjuk ukuran. Pemesanan percobaan pada harga yang jelas memberi bukti berbeda dari tanda suka. Jika pesanan hanya datang dari satu kelas, proyeksi untuk seluruh sekolah masih perlu diuji.",
+        "summary": "Kebutuhan dan kesediaan membeli harus diperiksa bersama.",
+        "caption": "Membedakan bukti pasar",
+        "interpretation": "Misalkan 80 orang menyukai desain, 20 meminta daftar harga dan lima melakukan pemesanan. Angka tersebut menggambarkan tahap minat yang berbeda. Menggunakan 80 sebagai dasar jumlah produksi berisiko meninggalkan persediaan. Pesanan kecil memberi kesempatan menguji kapasitas dan melihat keluhan pertama.",
+        "table": [
+          [
+            "Sumber",
+            "Yang bisa diketahui"
+          ],
+          [
+            "Komentar desain",
+            "Selera tampilan"
+          ],
+          [
+            "Pengamatan isi tas",
+            "Ukuran yang diperlukan"
+          ],
+          [
+            "Pesanan berbayar",
+            "Kesediaan membeli pada harga tertentu"
+          ]
+        ]
+      },
+      {
+        "keys": [
+          "prakarya"
+        ],
+        "title": "Dari ukuran ke rancangan",
+        "goal": "Mengubah kebutuhan menjadi kriteria terukur.",
+        "lead": "",
+        "h1": "Membaca situasi",
+        "body": "Sebuah penggaris sepanjang 20 cm belum tentu muat di kotak yang panjang luarnya tepat 20 cm.",
+        "h2": "Pembahasan",
+        "detail": "Dinding setebal 3 mm di masing-masing ujung mengurangi ruang dalam sebesar 6 mm. Tambahan ruang untuk jari dan tutup perlu dihitung. Model karton murah membantu menemukan masalah sebelum bahan akhir dipotong.",
+        "summary": "Kriteria produk mengacu pada penggunaan sebenarnya.",
+        "caption": "Mengukur ruang kotak",
+        "interpretation": "Untuk memuat penggaris 200 mm dengan ruang tambahan 4 mm, bagian dalam harus mencapai 204 mm. Tambahkan kembali kedua dinding sehingga ukuran luar minimal 210 mm pada rancangan ini. Perhitungan perlu disesuaikan bila engsel atau lapisan kain ikut memakai ruang.",
+        "table": [
+          [
+            "Komponen",
+            "Panjang"
+          ],
+          [
+            "Ukuran luar",
+            "200 mm"
+          ],
+          [
+            "Dua dinding",
+            "6 mm"
+          ],
+          [
+            "Ruang dalam",
+            "194 mm"
+          ]
+        ]
+      },
+      {
+        "keys": [
+          "pkk"
+        ],
+        "title": "Biaya dan titik impas",
+        "goal": "Menjelaskan kapan hasil penjualan menutup biaya.",
+        "lead": "",
+        "h1": "Membaca situasi",
+        "body": "Biaya awal 60 ribu rupiah, biaya bahan 6 ribu per unit dan harga jual 10 ribu. Setiap penjualan menyisakan 4 ribu untuk menutup biaya awal.",
+        "h2": "Pembahasan",
+        "detail": "Setelah 15 unit terjual, sisa gabungan 60 ribu tepat menutup biaya awal. Inilah titik impas. Pada 20 unit, omzet 200 ribu dikurangi bahan 120 ribu dan biaya awal 60 ribu memberi laba 20 ribu. Perhitungan ini mengandaikan semua produk terjual dan biaya per unit tetap.",
+        "summary": "Pisahkan nilai penjualan, biaya dan laba.",
+        "caption": "Hasil usaha dalam ribuan rupiah",
+        "interpretation": "Setiap tambahan lima unit menaikkan omzet 50 ribu dan biaya bahan 30 ribu. Selisih 20 ribu mengurangi kerugian atau meningkatkan laba. Jika harga bahan berubah, posisi impas ikut bergeser sehingga patokan 15 unit perlu dihitung kembali.",
+        "table": [
+          [
+            "Unit",
+            "Omzet",
+            "Biaya",
+            "Laba"
+          ],
+          [
+            "10",
+            "100",
+            "120",
+            "−20"
+          ],
+          [
+            "15",
+            "150",
+            "150",
+            "0"
+          ],
+          [
+            "20",
+            "200",
+            "180",
+            "20"
+          ]
+        ]
+      },
+      {
+        "keys": [
+          "bisnis"
+        ],
+        "title": "Menelusuri transaksi",
+        "goal": "Mengaitkan setiap dokumen dengan kejadian yang dibuktikannya.",
+        "lead": "",
+        "h1": "Membaca situasi",
+        "body": "Sebuah kelas memesan 20 kotak. Baru 18 dikirim, tetapi tagihan mencantumkan 20.",
+        "h2": "Pembahasan",
+        "detail": "Cocokkan pesanan dengan catatan penerimaan aktual. Dua unit yang belum diterima perlu dicatat sebagai kekurangan kiriman. Setelah tagihan diperbaiki atau kiriman dilengkapi, bukti pembayaran disimpan dengan nomor transaksi yang sama agar mudah dilacak.",
+        "summary": "Pesanan, penagihan dan pelunasan merupakan tahap berbeda.",
+        "caption": "Pemeriksaan jumlah barang",
+        "interpretation": "Jika pengiriman dilakukan bertahap, dua unit tersisa bisa tercatat sebagai pesanan terbuka. Bila disepakati hanya 18 unit yang dipenuhi, nilai tagihan perlu mengikuti kesepakatan baru. Jejak perubahan memudahkan pemeriksaan saat stok dan jumlah pembayaran dicocokkan pada akhir bulan.",
+        "table": [
+          [
+            "Tahap",
+            "Jumlah",
+            "Yang diperiksa"
+          ],
+          [
+            "Pesanan",
+            "20",
+            "Persetujuan pembeli"
+          ],
+          [
+            "Penerimaan",
+            "18",
+            "Hitungan barang aktual"
+          ],
+          [
+            "Tagihan awal",
+            "20",
+            "Selisih dua unit"
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "id": "teknik",
+    "subject": "Matematika terapan",
+    "title": "Ukuran dalam dunia kerja",
+    "label": "Tematik · Bidang keahlian SMK",
+    "intro": "Satu angka baru berguna ketika kita mengetahui apa yang diukur, satuannya dan seberapa teliti hasilnya.",
+    "chapters": [
+      {
+        "keys": [
+          "konstruksi"
+        ],
+        "title": "Dari gambar ke ruang",
+        "goal": "Menghubungkan beberapa pandangan objek.",
+        "lead": "",
+        "h1": "Membaca situasi",
+        "body": "Pintu tampak sebagai celah pada denah. Tinggi pintu tidak bisa disimpulkan hanya dari lebar celah tersebut.",
+        "h2": "Pembahasan",
+        "detail": "Pada skala 1 banding 50, lebar gambar 1,8 cm mewakili 90 cm. Tinggi dibaca dari tampak atau potongan dengan memperhatikan tanda ukuran. Bila gambar diperkecil saat dicetak, angka dimensi yang tertulis menjadi rujukan penting untuk memeriksa hasil ukur.",
+        "summary": "Setiap pandangan menyajikan informasi ruang yang berbeda.",
+        "caption": "Pandangan pada gambar bangunan",
+        "interpretation": "Membaca ketiganya bersama membantu mengenali satu objek dari arah berbeda. Posisi pintu pada denah dapat dicocokkan dengan letaknya di tampak. Ketinggian lantai pada potongan memberi informasi tambahan ketika dua ruang yang bersebelahan ternyata berbeda tingkat.",
+        "table": [
+          [
+            "Gambar",
+            "Informasi utama",
+            "Contoh"
+          ],
+          [
+            "Denah",
+            "Susunan mendatar",
+            "Lebar ruang"
+          ],
+          [
+            "Tampak",
+            "Wajah bangunan",
+            "Posisi jendela dari luar"
+          ],
+          [
+            "Potongan",
+            "Bagian dalam secara tegak",
+            "Tinggi plafon"
+          ]
+        ]
+      },
+      {
+        "keys": [
+          "manufaktur"
+        ],
+        "title": "Batas penerimaan komponen",
+        "goal": "Membaca toleransi dua arah.",
+        "lead": "",
+        "h1": "Membaca situasi",
+        "body": "Ukuran 30 ± 0,2 mm mengizinkan penyimpangan sampai dua persepuluh milimeter ke kedua arah.",
+        "h2": "Pembahasan",
+        "detail": "Batas bawah 29,8 dan batas atas 30,2 mm menghasilkan lebar rentang 0,4 mm. Membulatkan hasil 30,24 menjadi 30,2 sebelum membandingkannya dapat menyembunyikan penyimpangan. Ketelitian alat perlu sesuai dengan rentang toleransi.",
+        "summary": "Bandingkan hasil ukur dengan kedua batas sebelum membulatkan.",
+        "caption": "Ukuran nominal 30 mm",
+        "interpretation": "Tanda selisih menunjukkan arah penyimpangan. Untuk toleransi simetris, besar penyimpangan dibandingkan dengan 0,20 mm. Dalam pekerjaan nyata, keputusan pada hasil sangat dekat batas juga mempertimbangkan ketidakpastian alat dan prosedur pemeriksaan yang dipakai bengkel.",
+        "table": [
+          [
+            "Hasil ukur",
+            "Selisih",
+            "Status terhadap batas"
+          ],
+          [
+            "29,79 mm",
+            "−0,21 mm",
+            "Di bawah"
+          ],
+          [
+            "29,80 mm",
+            "−0,20 mm",
+            "Pada batas"
+          ],
+          [
+            "30,15 mm",
+            "+0,15 mm",
+            "Di dalam"
+          ],
+          [
+            "30,24 mm",
+            "+0,24 mm",
+            "Di atas"
+          ]
+        ]
+      },
+      {
+        "keys": [
+          "energi"
+        ],
+        "title": "Mencatat energi surya",
+        "goal": "Menggabungkan hasil dari beberapa rentang waktu.",
+        "lead": "",
+        "h1": "Membaca situasi",
+        "body": "Panel menghasilkan 100 W selama dua jam lalu 60 W selama tiga jam. Cuaca membuat daya berubah.",
+        "h2": "Pembahasan",
+        "detail": "Energi periode pertama 200 Wh dan periode kedua 180 Wh. Total 380 Wh atau 0,38 kWh. Daya rata-rata selama lima jam adalah 76 W. Mengambil rata-rata biasa dari dua angka daya akan mengabaikan perbedaan durasi.",
+        "summary": "Kalikan daya dengan waktu setiap periode sebelum menjumlahkan energi.",
+        "caption": "Menggabungkan periode",
+        "interpretation": "Bayangkan grafik waktu pada sumbu mendatar dan daya pada sumbu tegak. Luas setiap persegi panjang menyatakan energi karena lebarnya jam dan tingginya watt. Daya rata-rata adalah tinggi satu persegi panjang yang menghasilkan luas total sama sepanjang lima jam.",
+        "table": [
+          [
+            "Daya",
+            "Waktu",
+            "Energi"
+          ],
+          [
+            "100 W",
+            "2 jam",
+            "200 Wh"
+          ],
+          [
+            "60 W",
+            "3 jam",
+            "180 Wh"
+          ],
+          [
+            "Rata-rata 76 W",
+            "5 jam",
+            "380 Wh"
+          ]
+        ]
+      },
+      {
+        "keys": [
+          "agri"
+        ],
+        "title": "Hasil dan produktivitas",
+        "goal": "Membandingkan lahan dengan luas berbeda.",
+        "lead": "",
+        "h1": "Membaca situasi",
+        "body": "Lahan A menghasilkan 600 kg dari 300 m². Lahan B menghasilkan 500 kg dari 200 m².",
+        "h2": "Pembahasan",
+        "detail": "A memiliki hasil total lebih tinggi, tetapi produktivitasnya 2 kg/m² sedangkan B mencapai 2,5 kg/m². Perbandingan perlu memakai jenis tanaman dan periode yang sepadan. Perbedaan hasil belum menjelaskan pengaruh pupuk tanpa informasi air, tanah dan umur tanaman.",
+        "summary": "Gunakan penyebut yang sesuai dengan tujuan perbandingan.",
+        "caption": "Menyamakan dasar perbandingan",
+        "interpretation": "Pada luas pembanding 100 m², produktivitas rata-rata setara 200 kg di A dan 250 kg di B. Ini cara menormalkan data, yaitu menyatakan hasil pada dasar yang sama. Besaran tersebut belum menjamin lahan baru akan menghasilkan panen serupa karena keadaan tumbuh dapat berubah.",
+        "table": [
+          [
+            "Lahan",
+            "Luas",
+            "Panen",
+            "Per m²"
+          ],
+          [
+            "A",
+            "300 m²",
+            "600 kg",
+            "2 kg"
+          ],
+          [
+            "B",
+            "200 m²",
+            "500 kg",
+            "2,5 kg"
+          ]
+        ]
+      },
+      {
+        "keys": [
+          "maritim"
+        ],
+        "title": "Catatan waktu perjalanan",
+        "goal": "Menghubungkan laju, jarak dan durasi.",
+        "lead": "",
+        "h1": "Membaca situasi",
+        "body": "Catatan perjalanan simulasi memuat dua bagian dengan laju berbeda. Waktu ditulis sebagai jam dan menit.",
+        "h2": "Pembahasan",
+        "detail": "Pada 8 knot selama 1 jam 30 menit, jarak adalah 8 × 1,5 = 12 mil laut. Pada 6 knot selama 30 menit berikutnya, jaraknya 3 mil laut. Kelajuan rata-rata seluruh perjalanan adalah 15 dibagi 2 atau 7,5 knot. Angka 1 jam 30 menit setara 1,5 jam karena satu jam memuat 60 menit.",
+        "summary": "Samakan satuan waktu dan gunakan total jarak dibagi total waktu.",
+        "caption": "Mengonversi waktu",
+        "interpretation": "Menulis 45 menit sebagai 0,45 jam akan memberi hasil 3,6 mil laut. Kekeliruan terjadi karena satu jam dibagi menjadi 60 menit, sementara pecahan desimal menyatakan bagian persepuluhan atau perseratusan. Membagi jumlah menit dengan 60 menjaga satuan tetap konsisten.",
+        "table": [
+          [
+            "Menit",
+            "Bagian jam",
+            "Jarak pada 8 knot"
+          ],
+          [
+            "15",
+            "0,25",
+            "2 mil laut"
+          ],
+          [
+            "30",
+            "0,50",
+            "4 mil laut"
+          ],
+          [
+            "45",
+            "0,75",
+            "6 mil laut"
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "id": "digital",
+    "subject": "Literasi digital",
+    "title": "Dari pengamatan ke keputusan berbasis data",
+    "label": "Tematik · Bahasa dan Informatika",
+    "intro": "Sebuah tim membuat aplikasi pengenal sampah. Kualitas hasil bergantung pada cara tim mencatat fakta, menyusun aturan dan menjelaskan keterbatasan.",
+    "chapters": [
+      {
+        "keys": [
+          "indo-observasi"
+        ],
+        "title": "Menulis pengamatan",
+        "goal": "Membedakan bukti dan penafsiran.",
+        "lead": "",
+        "h1": "Membaca situasi",
+        "body": "Pernyataan bahwa sepuluh dari tiga puluh kemasan masih berisi cairan bisa diperiksa. Dugaan bahwa pemilik terburu-buru memerlukan bukti lain.",
+        "h2": "Pembahasan",
+        "detail": "Laporan dimulai dengan batas pengamatan, misalnya satu tempat sampah setelah istirahat pertama. Kategori dan cara menghitung dijelaskan sebelum hasil. Kesimpulan dibatasi pada waktu dan lokasi tersebut agar pembaca tidak mengira seluruh sekolah telah diamati.",
+        "summary": "Pisahkan objek, cara pengamatan, hasil dan penafsiran.",
+        "caption": "Menentukan kekuatan pernyataan",
+        "interpretation": "Dua pengamat perlu menyepakati arti kemasan berisi cairan. Apakah satu tetes ikut dihitung atau hanya cairan yang dapat dituang? Definisi yang dapat dipakai dengan cara sama disebut definisi operasional. Dengan aturan bersama, perbedaan hasil pengamatan lebih mudah ditelusuri.",
+        "table": [
+          [
+            "Pernyataan",
+            "Jenis",
+            "Bukti tambahan"
+          ],
+          [
+            "10 kemasan berisi cairan",
+            "Pengamatan",
+            "Catatan hitung"
+          ],
+          [
+            "Kantin kurang rapi",
+            "Penilaian",
+            "Kriteria kerapian"
+          ],
+          [
+            "Pembeli terburu-buru",
+            "Dugaan",
+            "Keterangan pembeli"
+          ]
+        ]
+      },
+      {
+        "keys": [
+          "ti"
+        ],
+        "title": "Aliran informasi",
+        "goal": "Menjelaskan apa yang berubah ketika data diproses.",
+        "lead": "",
+        "h1": "Membaca situasi",
+        "body": "Foto sebuah botol masuk ke aplikasi. Hasil yang tampil berupa nama kategori dan saran pemilahan.",
+        "h2": "Pembahasan",
+        "detail": "Foto, hasil pengenalan dan aturan pemilahan memiliki peran berbeda. Jika label botol benar tetapi petunjuk keliru, pemeriksaan dapat dimulai dari daftar aturan. Merekam hasil antara membuat lokasi kesalahan lebih mudah diketahui tanpa menyimpan identitas pemotret.",
+        "summary": "Telusuri setiap perubahan dari masukan sampai keluaran.",
+        "caption": "Lokasi masalah pada aplikasi",
+        "interpretation": "Satu keluaran yang salah dapat berasal dari beberapa tahap. Memakai foto contoh yang sama berulang kali membantu memisahkan pengaruh pencahayaan dari perubahan aturan. Ketika aplikasi diperbaiki, contoh lama dapat dipakai lagi untuk memastikan hasil yang sebelumnya benar tetap benar.",
+        "table": [
+          [
+            "Gejala",
+            "Tahap yang diperiksa"
+          ],
+          [
+            "Foto gelap",
+            "Pengambilan gambar"
+          ],
+          [
+            "Foto jelas tetapi kategori keliru",
+            "Pengenalan objek"
+          ],
+          [
+            "Kategori benar tetapi instruksi keliru",
+            "Pemetaan kategori ke petunjuk"
+          ]
+        ]
+      },
+      {
+        "keys": [
+          "info-if"
+        ],
+        "title": "Menyusun keputusan",
+        "goal": "Memahami urutan pemeriksaan kondisi.",
+        "lead": "",
+        "h1": "Membaca situasi",
+        "body": "Aplikasi meminta foto ulang jika gambar kabur. Hanya foto yang jelas diteruskan ke tahap pengenalan.",
+        "h2": "Pembahasan",
+        "detail": "Anggap skor kejernihan berkisar 0 sampai 100. Aturan kurang dari 60 meminta foto ulang, sedangkan 60 tepat sudah diterima. Pengujian pada 59, 60 dan 61 memeriksa batas itu. Cabang untuk data yang hilang dibutuhkan agar ketiadaan nilai tidak salah dianggap sebagai foto yang baik.",
+        "summary": "Tentukan urutan, batas dan penanganan data yang belum tersedia.",
+        "caption": "Batas skor kejernihan",
+        "interpretation": "Mengganti tanda kurang dari dengan kurang dari atau sama dengan hanya mengubah satu baris di antara nilai angka tersebut. Kesalahan ini sulit terlihat jika pengujian hanya memakai 10 dan 90. Kasus batas membantu memastikan aturan tertulis dan pelaksanaan program menyatakan hal yang sama.",
+        "table": [
+          [
+            "Masukan",
+            "Hasil",
+            "Alasan"
+          ],
+          [
+            "Kosong",
+            "Minta data",
+            "Belum ada skor"
+          ],
+          [
+            "59",
+            "Foto ulang",
+            "Di bawah 60"
+          ],
+          [
+            "60",
+            "Lanjut",
+            "Tepat di batas"
+          ],
+          [
+            "61",
+            "Lanjut",
+            "Di atas batas"
+          ]
+        ]
+      },
+      {
+        "keys": [
+          "kka"
+        ],
+        "title": "Menilai pengenal gambar",
+        "goal": "Membaca ketepatan model per kelompok.",
+        "lead": "",
+        "h1": "Membaca situasi",
+        "body": "Dari 100 foto terdapat 90 botol dan 10 kaleng. Sistem yang selalu menjawab botol mendapat 90 jawaban benar tanpa mengenali satu kaleng pun.",
+        "h2": "Pembahasan",
+        "detail": "Pisahkan foto pengujian dari bahan pelatihan. Catat jumlah benar untuk setiap kategori, lalu bandingkan hasil pada pencahayaan dan latar berbeda. Jika foto botol selalu berlatar biru, model mungkin belajar warna latar. Foto botol berlatar lain membantu memeriksa dugaan tersebut.",
+        "summary": "Angka ketepatan keseluruhan dapat menyembunyikan kegagalan pada kelas kecil.",
+        "caption": "Membaca kesalahan model",
+        "interpretation": "Tabel seperti ini disebut matriks kebingungan. Baris menyatakan benda sebenarnya dan kolom menunjukkan jawaban model. Angka pada pertemuan kategori sejenis adalah jawaban benar. Membaca baris kedua memperlihatkan tingkat pengenalan kaleng nol dari sepuluh. Menambah foto botol saja tidak langsung mengatasi kekurangan tersebut.",
+        "table": [
+          [
+            "Objek asli",
+            "Dijawab botol",
+            "Dijawab kaleng"
+          ],
+          [
+            "90 botol",
+            "90",
+            "0"
+          ],
+          [
+            "10 kaleng",
+            "10",
+            "0"
+          ]
+        ]
+      },
+      {
+        "keys": [
+          "indol"
+        ],
+        "title": "Menulis rekomendasi",
+        "goal": "Membangun argumen yang mengakui batas bukti.",
+        "lead": "",
+        "h1": "Membaca situasi",
+        "body": "Tim mengusulkan penggunaan terbatas di kantin. Pembaca perlu mengetahui manfaat yang terlihat serta jenis benda yang belum dikenali.",
+        "h2": "Pembahasan",
+        "detail": "Tesis yang sempit lebih mudah didukung. Contohnya, penggunaan pada botol bening di meja terang dapat dipertimbangkan jika pengujian memang dilakukan dalam keadaan itu. Sanggahan mengenai kaleng dibahas bersama rencana perbaikan. Klaim tentang semua jenis sampah ditunda.",
+        "summary": "Kekuatan rekomendasi ditentukan oleh kesesuaian klaim dengan bukti.",
+        "caption": "Menyusun rekomendasi",
+        "interpretation": "Kalimat “model layak digunakan” belum menjelaskan untuk siapa dan dalam keadaan apa. Usulan yang lebih teliti dapat membatasi penggunaan pada pengamatan dengan pendamping sambil menyatakan bahwa kaleng masih sering salah dikenali. Penjelasan ini membantu pembaca memahami risiko keputusan.",
+        "table": [
+          [
+            "Bagian",
+            "Isi yang diperlukan"
+          ],
+          [
+            "Tesis",
+            "Batas penggunaan yang diusulkan"
+          ],
+          [
+            "Bukti",
+            "Hasil per jenis dan kondisi"
+          ],
+          [
+            "Sanggahan",
+            "Kasus gagal yang diketahui"
+          ],
+          [
+            "Tindak lanjut",
+            "Pengujian setelah perbaikan"
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "id": "layanan",
+    "subject": "Komunikasi kerja",
+    "title": "Mendampingi pengunjung",
+    "label": "Tematik · Bahasa Inggris dan PKL",
+    "intro": "Dari menyapa tamu hingga menyusun laporan, informasi perlu berpindah secara akurat tanpa menghilangkan pilihan dan privasi pengunjung.",
+    "chapters": [
+      {
+        "keys": [
+          "wisata"
+        ],
+        "title": "Perjalanan tamu",
+        "goal": "Mengenali kebutuhan informasi di setiap tahap.",
+        "lead": "",
+        "h1": "Membaca situasi",
+        "body": "Seorang tamu sudah memesan kamar, tetapi datang lebih awal. Konfirmasi pemesanan menunjukkan hak sesuai ketentuan pemesanan, sementara kesiapan kamar perlu diperiksa terpisah.",
+        "h2": "Pembahasan",
+        "detail": "Petugas menelusuri tanggal dan jenis kamar, menjelaskan pilihan menunggu, lalu mencatat keputusan tamu. Saat keluar, daftar layanan dicocokkan dengan pemakaian. Catatan antartahap mencegah tamu harus mengulang informasi yang sama.",
+        "summary": "Hubungkan janji layanan dengan keadaan aktual.",
+        "caption": "Serah terima layanan",
+        "interpretation": "Jika penanganan berganti petugas, keterangan “sudah dibantu” bisa berarti permintaan baru dicatat atau sudah diselesaikan. Status yang jelas menyebut langkah terakhir dan siapa yang akan menindaklanjuti. Catatan seperlunya membantu kesinambungan tanpa membagikan data pribadi yang tidak dibutuhkan.",
+        "table": [
+          [
+            "Tahap",
+            "Catatan yang diteruskan"
+          ],
+          [
+            "Reservasi",
+            "Tanggal dan tipe kamar"
+          ],
+          [
+            "Kedatangan",
+            "Status kesiapan kamar"
+          ],
+          [
+            "Selama menginap",
+            "Permintaan yang belum selesai"
+          ],
+          [
+            "Keberangkatan",
+            "Layanan yang telah dipakai"
+          ]
+        ]
+      },
+      {
+        "keys": [
+          "en-help"
+        ],
+        "title": "Menawarkan bantuan",
+        "goal": "Menyesuaikan ungkapan dengan respons lawan bicara.",
+        "lead": "",
+        "h1": "Membaca situasi",
+        "body": "Seorang tamu tampak mencari arah. Kalimat “May I help you?” berarti “Bolehkah saya membantu?” dan memberi ruang bagi tamu untuk memilih.",
+        "h2": "Pembahasan",
+        "detail": "Jika tamu menjawab “Yes, please”, petugas dapat menanyakan tujuan. Jika jawabannya “No, thank you”, cukup tanggapi dengan ramah. Menyebut tindakan spesifik seperti “Shall I show you the way?” memperjelas bentuk bantuan yang ditawarkan, yaitu menunjukkan jalan.",
+        "summary": "Tawaran yang baik memberi pilihan dan menunggu persetujuan.",
+        "caption": "Dialog penunjuk arah",
+        "interpretation": "Kata your menunjukkan bahwa kiri dilihat dari sudut pandang pendengar. Ketika petugas dan tamu saling berhadapan, sisi kiri keduanya berbeda. Petunjuk tambahan seperti “next to the lift”, yang berarti di sebelah lift, membantu tamu mencocokkan arah dengan penanda yang terlihat.",
+        "table": [
+          [
+            "Ungkapan",
+            "Arti",
+            "Tujuan"
+          ],
+          [
+            "May I help you?",
+            "Bolehkah saya membantu?",
+            "Menawarkan"
+          ],
+          [
+            "Where is the lobby?",
+            "Di mana lobi?",
+            "Meminta arah"
+          ],
+          [
+            "It is on your left.",
+            "Ada di sebelah kiri Anda.",
+            "Menjelaskan"
+          ]
+        ]
+      },
+      {
+        "keys": [
+          "kesehatan"
+        ],
+        "title": "Catatan yang menghormati privasi",
+        "goal": "Memisahkan ucapan pengunjung dari pengamatan petugas.",
+        "lead": "",
+        "h1": "Membaca situasi",
+        "body": "Pengunjung menyebut telah menunggu lama. Pencatat mengetahui jam kedatangan dari tiket antrean.",
+        "h2": "Pembahasan",
+        "detail": "Catatan dapat menyandingkan ucapan tersebut dengan waktu pada tiket dan waktu pelayanan. Menebak bahwa pengunjung sengaja mengeluh menambahkan penilaian yang tidak dibutuhkan. Contoh untuk pelatihan dapat memakai nama rekaan tanpa nomor identitas atau kontak.",
+        "summary": "Tulis informasi yang relevan dan sebutkan sumbernya.",
+        "caption": "Catatan antrean rekaan",
+        "interpretation": "Selisih kedua waktu adalah 20 menit. Data ini memberi ukuran durasi, sedangkan ucapan pengunjung memberi informasi tentang pengalaman yang dirasakannya. Keduanya dapat dicatat bersama. Menyimpulkan bahwa waktu itu melanggar ketentuan memerlukan standar layanan yang berlaku.",
+        "table": [
+          [
+            "Sumber",
+            "Keterangan"
+          ],
+          [
+            "Tiket",
+            "Masuk pukul 09.05"
+          ],
+          [
+            "Catatan meja",
+            "Dilayani pukul 09.25"
+          ],
+          [
+            "Pengunjung",
+            "Merasa menunggu lama"
+          ]
+        ]
+      },
+      {
+        "keys": [
+          "enl"
+        ],
+        "title": "Menjelaskan perubahan layanan",
+        "goal": "Memilih penghubung bahasa Inggris sesuai hubungan gagasan.",
+        "lead": "",
+        "h1": "Membaca situasi",
+        "body": "“The room was ready. However, the key was missing.” Kamar sudah siap, tetapi kuncinya belum ditemukan. Kata however menunjukkan keadaan yang berlawanan dengan harapan.",
+        "h2": "Pembahasan",
+        "detail": "“The key was missing. Therefore, we issued a replacement.” Kata therefore menandai akibat. Jika kalimat berikut hanya menambahkan informasi, gunakan also yang berarti juga. Hubungan makna perlu ditentukan dahulu agar pembaca tidak mengira dua peristiwa selalu saling menyebabkan.",
+        "summary": "Penghubung membantu pembaca membedakan tambahan, pertentangan dan akibat.",
+        "caption": "Memilih kata penghubung",
+        "interpretation": "“The guest arrived early. The room was ready.” Jika kesiapan kamar dianggap tidak terduga karena tamu tiba lebih cepat, however menjelaskan pertentangan dengan perkiraan. Menggunakan therefore justru menyiratkan bahwa kedatangan awal menyebabkan kamar siap, padahal hubungan itu belum terbukti.",
+        "table": [
+          [
+            "Hubungan",
+            "Penghubung",
+            "Makna"
+          ],
+          [
+            "Tambahan",
+            "also",
+            "juga"
+          ],
+          [
+            "Pertentangan",
+            "however",
+            "namun"
+          ],
+          [
+            "Akibat",
+            "therefore",
+            "oleh karena itu"
+          ]
+        ]
+      },
+      {
+        "keys": [
+          "pkl"
+        ],
+        "title": "Dari kegiatan ke refleksi",
+        "goal": "Menjelaskan hasil kerja dan perubahan cara bekerja.",
+        "lead": "",
+        "h1": "Membaca situasi",
+        "body": "Kalimat “membantu meja depan” hanya menyebut kegiatan. Pembimbing juga perlu memahami hasil yang dicapai dan pelajaran yang diperoleh.",
+        "h2": "Pembahasan",
+        "detail": "Contoh catatan yang lebih jelas menyebut pemeriksaan 12 formulir simulasi, dua tanggal yang belum lengkap dan langkah meminta konfirmasi. Refleksinya menjelaskan mengapa kolom tanggal sebaiknya diperiksa sebelum dokumen dipindahkan ke daftar selesai.",
+        "summary": "Hubungkan tindakan, bukti hasil dan perbaikan berikutnya.",
+        "caption": "Contoh jurnal singkat",
+        "interpretation": "Jurnal yang ditulis segera setelah pekerjaan selesai membantu membedakan hal yang sudah dilakukan dan rencana yang masih menunggu. Jika konfirmasi belum diterima, statusnya dicatat menunggu. Hari berikutnya, catatan baru dapat menunjukkan apakah perubahan urutan pemeriksaan mengurangi kekeliruan.",
+        "table": [
+          [
+            "Komponen",
+            "Catatan"
+          ],
+          [
+            "Kegiatan",
+            "Memeriksa 12 formulir simulasi"
+          ],
+          [
+            "Temuan",
+            "Dua tanggal kosong"
+          ],
+          [
+            "Tindakan",
+            "Meminta konfirmasi pembimbing"
+          ],
+          [
+            "Perbaikan",
+            "Memeriksa tanggal sebelum pengarsipan"
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "id": "bahasa",
+    "subject": "Bahasa asing",
+    "title": "Sapaan lintas bahasa",
+    "label": "Tematik · Pengantar bahasa",
+    "intro": "Dalam pertukaran pelajar, satu percakapan singkat biasanya memuat pembuka, penghargaan dan penutup. Setiap bahasa memberi petunjuk berbeda tentang waktu, kedekatan dan peran penutur.",
+    "chapters": [
+      {
+        "keys": [
+          "arab"
+        ],
+        "title": "Menyambut tamu dalam bahasa Arab",
+        "goal": "Mengenali bunyi dan fungsi tiga ungkapan.",
+        "lead": "",
+        "h1": "Membaca situasi",
+        "body": "Seorang tuan rumah menyambut tamu dengan marḥaban. Bentuk Arab dibaca dari kanan ke kiri, sedangkan alih aksara Latin di bawah membantumu mengenali bunyinya.",
+        "h2": "Pembahasan",
+        "detail": "Tamu menerima petunjuk arah dan mengucapkan syukran. Saat hendak berpisah, ilā al-liqā’ menyampaikan harapan untuk berjumpa kembali. Membaca ungkapan sebagai satu kesatuan memudahkan kita mengaitkannya dengan saat penggunaannya.",
+        "summary": "Bedakan sapaan pembuka, ucapan terima kasih dan penutup.",
+        "caption": "Urutan percakapan",
+        "interpretation": "Alih aksara memindahkan tulisan ke huruf lain. Terjemahan memindahkan makna ke bahasa lain. Kolom kedua membantu mengenali bunyi, sementara kolom ketiga menjelaskan pemakaian. Tanda garis di atas huruf ā pada ilā menandai bunyi vokal panjang.",
+        "table": [
+          [
+            "Tulisan",
+            "Alih aksara",
+            "Fungsi"
+          ],
+          [
+            "مَرْحَبًا",
+            "marḥaban",
+            "Halo"
+          ],
+          [
+            "شُكْرًا",
+            "syukran",
+            "Terima kasih"
+          ],
+          [
+            "إِلَى اللِّقَاءِ",
+            "ilā al-liqā’",
+            "Sampai jumpa"
+          ]
+        ]
+      },
+      {
+        "keys": [
+          "jp"
+        ],
+        "title": "Waktu dan perpisahan dalam bahasa Jepang",
+        "goal": "Memilih penutup menurut rencana bertemu.",
+        "lead": "",
+        "h1": "Membaca situasi",
+        "body": "Pada siang hari seorang pelajar menyapa dengan konnichiwa. Bunyi terakhir wa pada ungkapan ini ditulis dengan huruf は.",
+        "h2": "Pembahasan",
+        "detail": "Setelah menerima bantuan, arigatō gozaimasu menyampaikan penghargaan dengan sopan. Mata ashita sesuai kepada teman yang akan dijumpai besok. Kata ashita berarti besok, sehingga ungkapan itu mengandung informasi waktu yang lebih khusus daripada sekadar sampai jumpa.",
+        "summary": "Penutup dapat menyatakan kapan pertemuan berikutnya terjadi.",
+        "caption": "Bertemu pada siang hari",
+        "interpretation": "Ungkapan terakhir dapat dipahami sebagai gabungan mata yang bermakna lagi dan ashita yang berarti besok. Dalam percakapan Indonesia, terjemahan alami menambahkan gagasan berjumpa walaupun kata itu tidak diucapkan tersendiri dalam ungkapan Jepang. Ini contoh perbedaan terjemahan kata demi kata dan terjemahan berdasarkan situasi.",
+        "table": [
+          [
+            "Ungkapan",
+            "Bunyi",
+            "Arti"
+          ],
+          [
+            "こんにちは",
+            "konnichiwa",
+            "Halo"
+          ],
+          [
+            "ありがとうございます",
+            "arigatō gozaimasu",
+            "Terima kasih"
+          ],
+          [
+            "また明日",
+            "mata ashita",
+            "Sampai besok"
+          ]
+        ]
+      },
+      {
+        "keys": [
+          "zh"
+        ],
+        "title": "Nada dalam bahasa Mandarin",
+        "goal": "Menghubungkan bentuk tulisan dengan pelafalan.",
+        "lead": "",
+        "h1": "Membaca situasi",
+        "body": "Nǐ hǎo sering menjadi sapaan awal. Tanda di atas huruf vokal dalam pinyin membantu menunjukkan nada suku kata.",
+        "h2": "Pembahasan",
+        "detail": "Dalam pengucapan berurutan, dua nada ketiga pada nǐ hǎo membuat suku pertama lazim terdengar bernada naik. Ejaan dasarnya tetap dipertahankan. Pada zàijiàn, kedua tanda aksen menurun menunjukkan nada keempat. Mendengar contoh suara membantu melengkapi petunjuk tulisan.",
+        "summary": "Pinyin memberi petunjuk bunyi dan nada, sedangkan aksara menyatakan bentuk tulis bahasa Mandarin.",
+        "caption": "Aksara dan bunyi",
+        "interpretation": "Pada xièxie, suku kedua lazim dibaca dengan nada netral sehingga tidak memiliki tanda nada. Dua aksara yang sama dapat diucapkan dengan penekanan berbeda saat menjadi satu ungkapan. Pembaca pemula dapat mengenali bentuk aksara dahulu, kemudian mencocokkannya dengan contoh suara penutur.",
+        "table": [
+          [
+            "Aksara",
+            "Pinyin",
+            "Arti"
+          ],
+          [
+            "你好",
+            "nǐ hǎo",
+            "Halo"
+          ],
+          [
+            "谢谢",
+            "xièxie",
+            "Terima kasih"
+          ],
+          [
+            "再见",
+            "zàijiàn",
+            "Sampai jumpa"
+          ]
+        ]
+      },
+      {
+        "keys": [
+          "ko"
+        ],
+        "title": "Siapa yang pergi dalam bahasa Korea",
+        "goal": "Memilih salam penutup menurut posisi lawan bicara.",
+        "lead": "",
+        "h1": "Membaca situasi",
+        "body": "Seorang tuan rumah tinggal di ruangan saat tamunya berjalan keluar. Salam perpisahan ditentukan oleh apa yang dilakukan orang yang disapa.",
+        "h2": "Pembahasan",
+        "detail": "Kepada tamu yang pergi, tuan rumah mengucapkan 안녕히 가세요. Sebaliknya, tamu kepada tuan rumah yang tinggal dapat mengatakan 안녕히 계세요 (annyeonghi gyeseyo). Perubahan satu bagian ungkapan membedakan kedua situasi.",
+        "summary": "Perhatikan orang yang disapa ketika memilih ungkapan perpisahan.",
+        "caption": "Memilih menurut lawan bicara",
+        "interpretation": "Saat dua teman selesai bertemu di stasiun dan berangkat ke arah berbeda, keduanya dapat memakai bentuk untuk orang yang pergi. Saat seorang tamu keluar dari rumah, tuan rumah tetap berada di sana. Perubahan lokasi orang yang disapa membuat ungkapan yang sesuai ikut berubah.",
+        "table": [
+          [
+            "Situasi",
+            "Ungkapan",
+            "Arti praktis"
+          ],
+          [
+            "Bertemu",
+            "안녕하세요",
+            "Halo"
+          ],
+          [
+            "Lawan bicara pergi",
+            "안녕히 가세요",
+            "Selamat jalan"
+          ],
+          [
+            "Lawan bicara tinggal",
+            "안녕히 계세요",
+            "Selamat tinggal"
+          ]
+        ]
+      },
+      {
+        "keys": [
+          "de",
+          "fr"
+        ],
+        "title": "Kesopanan dalam bahasa Jerman dan Prancis",
+        "goal": "Membandingkan fungsi ungkapan di dua lingkungan.",
+        "lead": "",
+        "h1": "Membaca situasi",
+        "body": "Di meja informasi, Guten Tag dan Bonjour membuka interaksi sopan. Keduanya membantu menarik perhatian petugas sebelum permintaan disampaikan.",
+        "h2": "Pembahasan",
+        "detail": "Saat menerima peta, Danke schön dan Merci beaucoup menyampaikan penghargaan. Pada malam hari, Bonsoir dapat menggantikan Bonjour sebagai pembuka dalam bahasa Prancis. Ungkapan penutup Auf Wiedersehen dan Au revoir digunakan ketika percakapan berakhir. Kesamaan fungsi memudahkan perbandingan walaupun susunan katanya berbeda.",
+        "summary": "Ingat urutan percakapan dan perhatikan waktu ketika memilih sapaan.",
+        "caption": "Percakapan di meja informasi",
+        "interpretation": "Ungkapan sopan membantu pembicara memulai dan mengakhiri percakapan singkat di ruang umum. Jika bertemu lagi pada malam hari, bentuk sapaan dapat berubah menjadi Guten Abend dalam bahasa Jerman dan Bonsoir dalam bahasa Prancis. Keduanya berarti selamat malam dalam konteks menyapa.",
+        "table": [
+          [
+            "Fungsi",
+            "Jerman",
+            "Prancis"
+          ],
+          [
+            "Pembuka siang",
+            "Guten Tag",
+            "Bonjour"
+          ],
+          [
+            "Terima kasih",
+            "Danke schön",
+            "Merci beaucoup"
+          ],
+          [
+            "Penutup",
+            "Auf Wiedersehen",
+            "Au revoir"
+          ]
+        ]
+      }
+    ]
+  }
+]

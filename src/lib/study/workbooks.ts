@@ -1,8 +1,12 @@
 import books from "./workbooks.json";
 import {smk, type LessonSMK} from "./smk";
 
-export type Book = typeof books[number];
-export const library=books;
+import exercises from "./exercises.json";
+export const library=books.map(b=>{
+ const {task,solution,scenarios}=exercises[b.id as keyof typeof exercises];
+ return {...b,task,solution,points:b.points.map((p,i)=>[...p,scenarios[i]])};
+});
+export type Book = typeof library[number];
 type Check = LessonSMK["checks"][number];
 export const termName=(b:Book)=> "Kelas "+b.term.slice(0,2)+" · "+(b.term.endsWith("a")?"Ganjil":"Genap");
 export function visible(b:Book,school:string){

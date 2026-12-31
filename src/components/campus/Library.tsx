@@ -428,7 +428,7 @@ export function Library({
   );
   return (
     <>
-      <a className={"btn "+(chosen==="smk"?"yellow":"")} href="#materi/smk" aria-current={chosen==="smk"?"page":undefined}>Buku latihan · SMA, MA, SMK & MAK</a>
+      <a className={"btn "+(chosen==="smk"?"yellow":"")} href="#materi/smk" aria-current={chosen==="smk"?"page":undefined}>Buku pelajaran · SMA, MA, SMK & MAK</a>
       <Tabs
         page={chosen === "upload" ? "upload" : "materi/" + chosen}
         items={[
