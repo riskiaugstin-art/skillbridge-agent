@@ -26,6 +26,7 @@ import {
   Zap,
 } from "lucide-react";
 import { FinishBanner, AnswerReview, type ReviewItem } from "./Rewards";
+import {Arcade,PickArena} from "./Arcade";
 import { go, useApp } from "./model";
 import { Header, Progress, Ring } from "./ui";
 import { ChoiceGrid } from "./practice";
@@ -196,6 +197,7 @@ export function Setup({ peer,player }: { peer?: string;player?:{id:string;xp:num
   const selectedLesson = lessons[b.module];
   return (
     <section className="battleLobby stack">
+      <PickArena/>
       {player&&<nav className="duelModes" aria-label="Mode duel">{["Teman","Publik","Bot"].map(m=><button key={m} className={mode===m?"yellow":""} aria-pressed={mode===m} onClick={()=>change(m)}>{m}</button>)}</nav>}
       {player&&mode!=="Bot"?<Challenges peer={peer==="public"?undefined:peer} player={player} mode={mode}/>:<>
       <label className="paper stack">Tier bot
@@ -319,14 +321,14 @@ export function Setup({ peer,player }: { peer?: string;player?:{id:string;xp:num
               Bot Raka <Bot />
             </strong>
           </div>
-          <Ring />
+          <Arcade mine={0} rival={0} max={10}/>
           <div className="matchRules">
             <p>
               <span className="mint">
                 <Check />
               </span>
               <span>
-                <b>Benar</b> mengurangi 10 HP lawan.
+                <b>Benar</b> {b.arena===1?"memajukan roket satu petak.":b.arena===2?"menarik bendera ke sisimu.":"mengurangi 10 HP lawan."}
               </span>
             </p>
             <p>
@@ -342,7 +344,7 @@ export function Setup({ peer,player }: { peer?: string;player?:{id:string;xp:num
                 <Trophy />
               </span>
               <span>
-                <b>HP terbanyak menang</b> saat waktu habis atau satu pemain
+                <b>{b.arena?"Jawaban benar terbanyak menang":"HP terbanyak menang"}</b> saat waktu habis atau satu pemain
                 menuntaskan 10 soal.
               </span>
             </p>
@@ -391,7 +393,7 @@ export function Waiting() {
             </span>
           </div>
           <div className="match-stage">
-            <Ring search={searching} />
+            {b.arena?<Arcade mine={0} rival={0} max={10}/>:<Ring search={searching} />}
             {count !== null && (
               <span className="counter-pop" key={count}>
                 {count}
@@ -623,8 +625,8 @@ export function Duel({ storageKey }: { storageKey: string }) {
     ? ""
     : current?.correct
       ? blue
-        ? "Benar! −10 HP lawan"
-        : "Kamu −10 HP"
+        ? b.arena?"Kamu +1":"Benar! −10 HP lawan"
+        : b.arena?"Bot +1":"Kamu −10 HP"
       : blue
         ? "Belum tepat"
         : "Bot Raka salah";
@@ -640,7 +642,7 @@ export function Duel({ storageKey }: { storageKey: string }) {
         <div className="paper stage">
           {player(profile.name, hp, mine)}
           <div className="ring-area">
-            <Ring action={action} />
+            <Arcade action={action} mine={countHits(mine)} rival={countHits(rival)} max={10}/>
             <div role="status" className="announcer">
               {feedback && (
                 <b

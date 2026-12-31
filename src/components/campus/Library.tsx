@@ -19,6 +19,7 @@ import type { Lesson } from "@/lib/study/practice";
 import type { Home } from "@/lib/study/campus";
 import { catalog,friends,go } from "./model";
 import { api, type Task } from "./Study";
+import {Smk} from "./Smk";
 import { Tabs } from "./ui";
 const status = [
   ["UPLOADED", "Menunggu"],
@@ -368,7 +369,7 @@ export function Library({
       l.status === "READY" &&
       l.fileName.toLowerCase().includes(query.toLowerCase()),
   );
-  const chosen = page === "upload" ? "upload" : id || "UPLOADED";
+  const chosen = page === "upload" ? "upload" : id || "smk";
   const options = status.filter(
     ([value]) =>
       value !== "FAILED" || data.lessons.some((l) => l.status === value),
@@ -427,6 +428,7 @@ export function Library({
   );
   return (
     <>
+      <a className={"btn "+(chosen==="smk"?"yellow":"")} href="#materi/smk" aria-current={chosen==="smk"?"page":undefined}>Mapel SMK · Belajar tanpa unggah</a>
       <Tabs
         page={chosen === "upload" ? "upload" : "materi/" + chosen}
         items={[
@@ -435,7 +437,7 @@ export function Library({
           ["upload", "Upload"],
         ]}
       />
-      {chosen==="gratis"?guest?<section className="sea stack"><h2>Rak Gratis · Bot</h2>{catalog.map((lesson,i)=>{
+      {chosen==="smk"?<Smk key={index} id={index} user={data.user.id}/>:chosen==="gratis"?guest?<section className="sea stack"><h2>Rak Gratis · Bot</h2>{catalog.map((lesson,i)=>{
         const text=lesson.points.map(p=>p.name+"\n"+p.detail+" "+p.example).join("\n\n");
         return <article className="paper stack" key={lesson.title}><h3>{lesson.title}</h3><span>{friends[i%friends.length].name} · Bot</span><div className="row wrap"><button className="yellow" disabled={busy} onClick={()=>send(new File([text],lesson.title+".txt",{type:"text/plain"}))}>Simpan ke materi</button><a className="btn" download={lesson.title+".txt"} href={"data:text/plain;charset=utf-8,"+encodeURIComponent(text)}>Unduh</a></div></article>
       })}</section>:<Shelf/>:page === "upload" ? (

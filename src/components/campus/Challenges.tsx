@@ -1,4 +1,6 @@
-import { useEffect, useState } from "react";
+import {Arcade} from "./Arcade";
+import type {Action} from "./boxing";
+import { useEffect, useState,useRef } from "react";
 import { Copy, Swords } from "lucide-react";
 import { request, useLive, type Person } from "./Activity";
 import { Modal } from "./ui";
@@ -6,13 +8,24 @@ import { computeRankFromXp } from "@/lib/study/rank-system";
 
 type Duel = {
  id:string;peer:string;incoming:boolean;name:string;tier:string;publicMatch:boolean;
+ mine:{answered:number;hits:number};other:{answered:number;hits:number};
  score:number|null;rival:number|null;
  questions:{prompt:string;choices:number[]}[];
 };
 export function Challenges({peer,player,mode}:{peer?:string;player:{id:string;xp:number;isPublicProfile:boolean};mode:string}) {
  const {data,error,load}=useLive<{waiting:number;matches:Duel[]}>("duels",12000);
  const [search,type]=useState(""),[query,find]=useState(""),[note,say]=useState(""),[busy,lock]=useState(false);
- const [match,open]=useState<Duel>(),[answers,save]=useState<number[]>([]);
+ const [selected,open]=useState<Duel>();
+ const [punch,animate]=useState<Action>();
+ const match=data?.matches.find(d=>d.id===selected?.id);
+ const previous=useRef<{id:string;hits:number;answered:number}|undefined>(undefined);
+ useEffect(()=>{
+   if(!match){previous.current=undefined;return}
+   const prev=previous.current;
+   if(prev?.id===match.id&&match.other.answered>prev.answered)
+     animate({side:"red",correct:match.other.hits>prev.hits,hand:prev.answered%2,start:performance.now()});
+   previous.current={id:match.id,...match.other};
+ },[match]);
  const [target,focus]=useState(peer===player.id?"":peer||"");
  const pub=mode==="Publik";
  const rank=computeRankFromXp(player.xp);
@@ -21,15 +34,24 @@ export function Challenges({peer,player,mode}:{peer?:string;player:{id:string;xp
  const people=useLive<Person[]>(pub?"":"opponents&id="+encodeURIComponent(target)+"&q="+encodeURIComponent(query));
  const rows=(data?.matches||[]).filter(d=>!!d.publicMatch===pub)
    .sort((a,b)=>Number(a.score!==null)-Number(b.score!==null)||Number(b.peer===target)-Number(a.peer===target));
- const q=match?.questions[answers.length];
+ const index=match?.mine.answered??0;
+ const q=match?.questions[index];
+ async function answer(choice:number){
+  if(busy||!match)return;
+  lock(true);say("");
+  try{
+   const result=await request<{correct:boolean}>("",{action:"playRound",id:match.id,index,choice});
+   animate({side:"blue",hand:index%2,start:performance.now(),correct:result.correct});
+   say(result.correct?"Tepat! Satu poin untukmu.":"Belum tepat. Jawaban sudah tercatat.");
+  }catch(e){say((e as Error).message)}finally{await load();lock(false)}
+ }
  const waiting=(data?.waiting||0)>0;
  async function submit(payload:object){
   if(busy)return;
   lock(true);say("");
   try{
    const r=await request<{existing?:boolean}>("",payload);
-   if(match){open(undefined);save([]);say("Skor tersimpan.")}
-   else if(!pub)say(r.existing?"Duel kalian masih aktif.":"Tantangan terkirim ke notifikasi teman.");
+   if(!pub)say(r.existing?"Duel kalian masih aktif.":"Tantangan terkirim ke notifikasi teman.");
    await load();
   }catch(e){say((e as Error).message)}finally{lock(false)}
  }
@@ -49,17 +71,18 @@ export function Challenges({peer,player,mode}:{peer?:string;player:{id:string;xp
  {people.data?.map(p=>{
  const active=rows.find(d=>d.peer===p.id&&(d.score===null||d.rival===null));
  return <div key={p.id} className="row between"><div><b>{p.displayName}</b><small>{computeRankFromXp(p.totalXp).fullRankLabel}</small></div>
- <button className="yellow" disabled={busy||!data||active?.score!=null} onClick={()=>active?(open(active),save([]),say("")):submit({action:"invite",id:p.id})}>{active?active.score===null?"Main":"Menunggu":"Tantang"}</button></div>})}
+ <button className="yellow" disabled={busy||!data||active?.score!=null} onClick={()=>active?(open(active),animate(undefined),say("")):submit({action:"invite",id:p.id})}>{active?active.score===null?"Main":"Menunggu":"Tantang"}</button></div>})}
  {people.data?.length===0&&<p>Teman belum ditemukan. Coba nama lain atau bagikan tautan.</p>}
  </div></>}
  {(note||error||people.error)&&<p role="status">{note||error||people.error}</p>}
  {rows.length>0&&<h3>Pertandinganmu</h3>}
  {rows.map(d=><div key={d.id} className="row between wrap duelRow"><div><b>{d.name}</b><small>{d.tier||"Duel"} · {pub?"Publik":d.incoming?"Undangan masuk":"Tantanganmu"}</small></div>
- {d.score===null?<button disabled={busy} className="blue" onClick={()=>{save([]);open(d);say("")}}>Main sekarang</button>:<b>Kamu {d.score}/5 · {d.rival===null?"Menunggu lawan":d.rival+"/5 lawan · "+(d.score===d.rival?"Seri":d.score>d.rival?"Menang":"Kalah")}</b>}</div>)}
- {match&&q&&<Modal variant="floatSheet gameSheet" title={"Duel dengan "+match.name} close={()=>open(undefined)}>
- <div className="sheetScroll stack"><b>Soal {answers.length+1} dari 5</b><progress value={answers.length+1} max={5}/>
+ {d.score===null?<button disabled={busy} className="blue" onClick={()=>{animate(undefined);open(d);say("")}}>Main sekarang</button>:<b>Kamu {d.score}/5 · {d.rival===null?"Menunggu lawan":d.rival+"/5 lawan · "+(d.score===d.rival?"Seri":d.score>d.rival?"Menang":"Kalah")}</b>}</div>)}
+ {match&&<Modal variant="floatSheet gameSheet" title={"Duel dengan "+match.name} close={()=>open(undefined)}>
+ <div className="sheetScroll stack"><div className="matchHud"><strong>Kamu · {match.score??match.mine.hits}/5</strong><strong>{match.name} · {match.rival??match.other.hits}/5</strong></div><div className="matchView"><Arcade mine={match.score??match.mine.hits} rival={match.rival??match.other.hits} max={5} action={punch}/></div><small>Lawan {match.rival!==null?"selesai":"menjawab "+match.other.answered+" dari 5 soal"}</small>{q?<><b>Soal {index+1} dari 5</b>
  <h3>{q.prompt}</h3>
- <div className="duelChoices">{q.choices.map((v,i)=><button key={v} disabled={busy} onClick={()=>answers.length===4?submit({action:"submitDuel",id:match.id,answers:[...answers,i]}):save([...answers,i])}>{v}</button>)}</div>
- {note&&<p role="alert">{note}</p>}</div></Modal>}
+ <div className="duelChoices">{q.choices.map((v,i)=><button key={v} disabled={busy} onClick={()=>answer(i)}>{v}</button>)}</div>
+ </>:<><h3>{match.rival===null?"Menunggu lawan":match.rival===match.score?"Seri":match.score!>match.rival?"Kamu menang!":"Lawan menang"}</h3><button onClick={()=>open(undefined)}>Kembali ke lobi</button></>}
+ {note&&<p role="status">{note}</p>}{error&&<button onClick={load}>Muat ulang progres</button>}</div></Modal>}
  </section>
 }

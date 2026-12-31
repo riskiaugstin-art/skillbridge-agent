@@ -255,6 +255,7 @@ export function useModel() {
   const [likes, setLikes] = useState<number[]>([]);
   const [comments, setComments] = useState<Record<number, string[]>>({});
   const [battle, setBattle] = useState({
+    arena:0,
     module: -1,
     duration: 180,
     tier: 1,

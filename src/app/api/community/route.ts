@@ -30,7 +30,13 @@ const active = async () => {
 const id = z.string().regex(/^[\w-]{1,80}$/);
 const theme = z.enum(["thanks", "launch", "spark", "prize"]);
 const body = (n: number) => z.string().trim().min(1).max(n);
+type Round=ReturnType<typeof matchQuestions>[number]&{blue?:number;red?:number};
+function roundState(rounds:Round[],side:"blue"|"red"){
+ const played=rounds.filter(q=>q[side]!==undefined);
+ return {answered:played.length,hits:played.filter(q=>q[side]===q.key).length};
+}
 const input = z.discriminatedUnion("action", [
+  z.object({action:z.literal("playRound"),id,index:z.number().int().min(0).max(4),choice:z.number().int().min(0).max(3)}),
   z.object({ action: z.literal("removePost"), id }),
   z.object({ action: z.literal("invite"), id }),
   z.object({ action:z.literal("queueDuel"),join:z.boolean() }),
@@ -210,6 +216,8 @@ export async function GET(req: Request) {
           publicMatch: (r.questions as {publicMatch?:boolean}[])[0]?.publicMatch === true,
           name: (own ? r.opponent : r.challenger).displayName,
           score,
+          mine:roundState(r.questions as Round[],own?"blue":"red"),
+          other:roundState(r.questions as Round[],own?"red":"blue"),
           rival: own ? r.secondScore : r.firstScore,
           questions:
             score == null
@@ -475,6 +483,23 @@ export async function POST(req: Request) {
     if (made) notify("duel", me, data.id);
     return json({existing:!made});
   }
+  if(data.action==="playRound"){
+    const out=await db.$transaction(async tx=>{
+      await tx.$queryRaw`SELECT id FROM "StudyDuel" WHERE id=${data.id} AND ("fromId"=${me} OR "toId"=${me}) FOR UPDATE`;
+      const row=await tx.studyDuel.findFirst({where:{id:data.id,challenger:visible,opponent:visible,createdAt:{gt:new Date(Date.now()-86400000)},OR:[{fromId:me},{toId:me}]}});
+      if(!row)return null;
+      const own=row.fromId===me,side=own?"blue":"red",field=own?"firstScore":"secondScore";
+      const rounds=row.questions as Round[];
+      if(row[field]!==null||roundState(rounds,side).answered!==data.index||!rounds[data.index])return null;
+      rounds[data.index][side]=data.choice;
+      const state=roundState(rounds,side);
+      await tx.studyDuel.update({where:{id:row.id},data:{questions:rounds,[field]:state.answered===rounds.length?state.hits:null}});
+      return {peer:own?row.toId:row.fromId,correct:rounds[data.index].key===data.choice};
+    });
+    if(!out)return fail("Ronde sudah berubah. Cek progres terbaru.",409);
+    notify("duel",me,out.peer);
+    return json({correct:out.correct});
+  }
   if (data.action === "submitDuel") {
     const row = await db.studyDuel.findFirst({
       where: { id: data.id, challenger:visible,opponent:visible,createdAt:{gt:new Date(Date.now()-86400000)}, OR: [{ fromId: me }, { toId: me }] },
@@ -484,8 +509,9 @@ export async function POST(req: Request) {
       (q, i) => data.answers[i] === q.key,
     ).length;
     const field = row.fromId === me ? "firstScore" : "secondScore";
+    if(roundState(row.questions as Round[],row.fromId===me?"blue":"red").answered)return fail("Lanjutkan ronde yang sudah dimulai.",409);
     const changed = await db.studyDuel.updateMany({
-      where: { id: data.id, [field]: null },
+      where: { id: data.id, [field]: null,questions:{equals:row.questions as Round[]},AND:[{OR:[{fromId:me},{toId:me}]}] },
       data: { [field]: score },
     });
     if (changed.count) notify("duel", row.fromId, row.toId);

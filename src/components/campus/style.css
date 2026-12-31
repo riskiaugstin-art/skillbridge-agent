@@ -402,6 +402,31 @@ body:has(dialog[open]) {
     transform: translateY(0) scale(1);
   }
 }
+.smk progress{width:100%;accent-color:#ffc527;height:16px}
+.smkList{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:14px}
+.smkList a{display:grid;grid-template-columns:52px 1fr 22px;gap:12px;align-items:center;background:#fffaf1;border:2px solid #122337;border-radius:18px;box-shadow:0 4px #122337;padding:18px 14px;color:#122337}
+.smkList a:hover{background:#fff1ae;transform:translateY(-2px)}
+.smkList a>span{display:grid;place-items:center;width:52px;height:52px;background:#ffda4a;border:2px solid #122337;border-radius:15px;font-size:21px;font-weight:900}
+.smkList a:nth-child(even)>span{background:#9bead7}
+.smkList small{color:#076961;font-weight:900}
+.smkList h3{font-size:1.12rem;margin:6px 0}
+.smk .paper{line-height:1.65;width:min(100%,800px);margin-inline:auto}
+.smk .paper p,.smk details{padding:13px 16px;background:#e2f7ef;border-radius:12px}
+.smk summary{cursor:pointer;font-weight:900;color:#075e56}
+.app-frame .battleLobby .duelModes button{padding:8px 3px;min-width:0;flex-wrap:wrap;font-size:clamp(12px,2vw,16px)}
+.matchHud{display:flex;gap:10px;justify-content:space-between;overflow-wrap:anywhere;color:#0053ad}
+.matchHud strong:last-child{color:#b82139;text-align:right}
+.matchView{width:min(100%,52vh,490px);margin:auto}
+.miniField{margin:auto;position:relative;width:min(100%,540px);aspect-ratio:600/320;overflow:hidden;border:2px solid #122337;border-radius:18px;background:#06397a url(/rasi.svg) center/cover;display:flex;flex-direction:column;justify-content:space-evenly;padding:4%}
+.flight{background:linear-gradient(90deg,#fff4 2px,transparent 2px),#ffffff1a;position:relative;color:white;border-radius:12px;height:41%;display:flex;align-items:center;justify-content:flex-end}
+.flight span{position:absolute;transform:rotate(45deg);transition:left .6s ease-out;display:grid}
+.miniField.rope{background:linear-gradient(#ffe2a8,#fff8df 68%,#70c99e 68%);color:#14283a}
+.ropeMid{position:absolute;left:50%;height:100%;border-left:3px dashed #1e314955}
+.tug{position:absolute;transform:translateX(-50%);transition:left .55s ease;width:80%;height:6px;background:#633405;display:flex;align-items:center;justify-content:space-between}
+.tug img{width:27%;border:4px solid #1477f5;border-radius:50%;background:white}
+.tug img:last-child{border-color:#ef4252}
+.tug svg{transform:translateY(-45%)}
+@media(prefers-reduced-motion:reduce){.flight span,.tug{transition:none}}
 .guestStrip{display:flex;align-items:center;justify-content:space-between;gap:12px;background:#fff7d3;color:#122c4d;padding:10px 14px;border:2px solid #122c4d;border-radius:14px;font-size:14px;line-height:1.45}.guestStrip b{color:#08665d;margin-right:8px}.guestStrip a{color:#004dae;font-weight:900;text-decoration:underline}
 /* Public website */
 .landing {

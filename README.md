@@ -64,3 +64,8 @@ Tes integrasi memerlukan Docker Linux dan image web yang telah dibangun. Jalanka
 ## Lisensi dan kredit
 
 Kode dan identitas SUMUHUN milik tim pembuat. Tidak ada lisensi penggunaan ulang kode tim yang diberikan melalui dokumen ini. Dependensi pihak ketiga tunduk pada lisensinya masing-masing. Lihat [daftar komponen](docs/KOMPONEN.md), pemberitahuan font di public dan kartu model Qwen. Bantuan ChatGPT/Codex mencakup implementasi, perbaikan, pengujian dan penyusunan dokumentasi. Tim perlu meninjau hasil dan mendeklarasikan kontribusi dalam dokumen lomba.
+
+## Materi SMK dan arena
+Di Materi → Mapel SMK, pilih topik, pelajari contoh, lalu selesaikan dua soal beserta pembahasannya. Progres topik tersimpan per pengguna di browser perangkat ini. Materi rintisan belum dipetakan ke kelas tertentu. Tambahkan objek bertipe LessonSMK ke src/lib/study/smk.ts menggunakan ID baru yang stabil. Ubah ID saat revisi membutuhkan pengulangan topik. Jalankan tests/smk.test.cjs untuk memeriksa struktur.
+
+Di Belajar → Battle soal pilih Tinju, Roket atau Tarik tambang. Bot dan pemain manusia memiliki arena yang sama dengan jumlah soal berbeda. Pemain boleh memilih visual berbeda. Skor duel teman dan publik tersimpan di server per ronde. Peserta bisa mengerjakan pada waktu berbeda selama pertandingan masih aktif.

@@ -45,7 +45,13 @@ assert((await queue(0)).until);assert((await queue(2)).until);
 assert.equal((await queue(3)).until,0);
 const pair=(await duels(0)).matches.find(d=>d.publicMatch);assert.equal(pair.peer,'baru');assert.equal((await duels(2)).matches.length,0);
 await act(2,'queueDuel',{join:false});assert.equal((await duels(2)).waiting,0);
-await Promise.all([0,3].map(i=>act(i,'submitDuel',{id:pair.id,answers:[1,1,2,3,0]})));
+for(let index=0;index<5;index++){
+ await Promise.all([0,3].map(i=>act(i,'playRound',{id:pair.id,index,choice:1})));
+ const round=(await duels(0)).matches.find(d=>d.id===pair.id);
+ assert.equal(round.mine.answered,index+1);assert.equal(round.other.answered,index+1);
+ assert(!round.questions.some(q=>"blue" in q||"red" in q||"key" in q));
+ if(index===0)await assert.rejects(act(0,'playRound',{id:pair.id,index,choice:2}));
+}
 const final=(await duels(0)).matches.find(d=>d.publicMatch);assert.equal(final.rival,final.score);
 console.log('tier pairing + cancellation + scores OK');await db.end()
 })().catch(e=>{console.error(e.message,e.stack?.split('\n')[1]);process.exit(1)})
