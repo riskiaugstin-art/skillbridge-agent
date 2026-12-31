@@ -195,16 +195,9 @@ export function Setup({ peer,player }: { peer?: string;player?:{id:string;xp:num
   const tier=computeRankFromXp(player?.xp||0);
   const { battle: b, setBattle: set, lessons } = useApp();
   const selectedLesson = lessons[b.module];
+  const human=player && mode!=="Bot";
   return (
     <section className="battleLobby stack">
-      <PickArena/>
-      {player&&<nav className="duelModes" aria-label="Mode duel">{["Teman","Publik","Bot"].map(m=><button key={m} className={mode===m?"yellow":""} aria-pressed={mode===m} onClick={()=>change(m)}>{m}</button>)}</nav>}
-      {player&&mode!=="Bot"?<Challenges peer={peer==="public"?undefined:peer} player={player} mode={mode}/>:<>
-      <label className="paper stack">Tier bot
-        <select value={b.tier} onChange={e=>set({...b,tier:Number(e.target.value)})}>
-          {SUMUHUN_TIERS.map(t=><option value={t.tierNumber} key={t.name}>{t.name}{tier.tierNumber===t.tierNumber?" (tier kamu)":""}</option>)}
-        </select>
-      </label>
       <div className="lobbyTop row between wrap">
         <div className="row">
           <span className="duelEmblem">
@@ -220,14 +213,24 @@ export function Setup({ peer,player }: { peer?: string;player?:{id:string;xp:num
             <Users />1 lawan 1
           </span>
           <span className="tag">
-            <Bot />
-            Bot Raka · Simulasi
+            {human?<><Users/>{mode} · 5 soal</>:<><Bot/>Bot Raka · Simulasi</>}
           </span>
         </div>
       </div>
       <div className="halves arenaGrid">
         <div className="paper lobbyConfig stack">
           <h2>Atur pertandingan</h2>
+          <PickArena/>
+          <div className="stack configGroup"><h3><Users/> Jenis lawan</h3>
+          {player?<nav className="duelModes" aria-label="Mode duel">{["Teman","Publik","Bot"].map(m=><button key={m} className={mode===m?"yellow":""} aria-pressed={mode===m} onClick={()=>change(m)}>{m}</button>)}</nav>:<small>Bot Raka · Masuk untuk bermain dengan teman atau publik.</small>}
+          </div>
+          {human?<Challenges peer={peer==="public"?undefined:peer} player={player} mode={mode}/>:<>
+                <label className="stack configGroup">Tier bot
+        <select value={b.tier} onChange={e=>set({...b,tier:Number(e.target.value)})}>
+          {SUMUHUN_TIERS.map(t=><option value={t.tierNumber} key={t.name}>{t.name}{tier.tierNumber===t.tierNumber?" (tier kamu)":""}</option>)}
+        </select>
+      </label>
+
           <div className="stack configGroup">
             <h3>
               <BookOpen />
@@ -310,6 +313,7 @@ export function Setup({ peer,player }: { peer?: string;player?:{id:string;xp:num
               <ArrowRight />
             </a>
           </div>
+          </>}
         </div>
         <div className="paper stack arenaPreview">
           <div className="row between vsLine">
@@ -318,17 +322,17 @@ export function Setup({ peer,player }: { peer?: string;player?:{id:string;xp:num
             </strong>
             <b>VS</b>
             <strong>
-              Bot Raka <Bot />
+              {human?<>{mode}<Users/></>:<>Bot Raka <Bot/></>}
             </strong>
           </div>
-          <Arcade mine={0} rival={0} max={10}/>
+          <Arcade preview key={b.arena} mine={0} rival={0} max={human?5:10}/>
           <div className="matchRules">
             <p>
               <span className="mint">
                 <Check />
               </span>
               <span>
-                <b>Benar</b> {b.arena===1?"memajukan roket satu petak.":b.arena===2?"menarik bendera ke sisimu.":"mengurangi 10 HP lawan."}
+                <b>Benar</b> {b.arena===1?"memajukan roket satu petak.":b.arena===2?"menarik bendera ke sisimu.":human?"menghasilkan satu pukulan dan satu poin.":"mengurangi 10 HP lawan."}
               </span>
             </p>
             <p>
@@ -344,14 +348,12 @@ export function Setup({ peer,player }: { peer?: string;player?:{id:string;xp:num
                 <Trophy />
               </span>
               <span>
-                <b>{b.arena?"Jawaban benar terbanyak menang":"HP terbanyak menang"}</b> saat waktu habis atau satu pemain
-                menuntaskan 10 soal.
+                {human?<><b>Skor tertinggi menang</b> setelah kalian berdua menyelesaikan 5 soal.</>:<><b>{b.arena?"Jawaban benar terbanyak menang":"HP terbanyak menang"}</b> saat waktu habis atau satu pemain menuntaskan 10 soal.</>}
               </span>
             </p>
           </div>
         </div>
       </div>
-    </>}
     </section>
   );
 }

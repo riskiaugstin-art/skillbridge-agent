@@ -3,7 +3,8 @@ import type {Action} from "./boxing";
 import { useEffect, useState,useRef } from "react";
 import { Copy, Swords } from "lucide-react";
 import { request, useLive, type Person } from "./Activity";
-import { Modal } from "./ui";
+import {ChoiceGrid} from "./practice";
+import { Modal, Progress } from "./ui";
 import { computeRankFromXp } from "@/lib/study/rank-system";
 
 type Duel = {
@@ -56,7 +57,15 @@ export function Challenges({peer,player,mode}:{peer?:string;player:{id:string;xp
   }catch(e){say((e as Error).message)}finally{lock(false)}
  }
  if(!player.isPublicProfile)return <section className="paper stack"><p>Aktifkan profil publik untuk bermain bersama anggota lain, atau pilih Bot.</p><a className="btn" href="#edit-profil">Edit profil</a></section>;
- return <section className="paper stack duelDesk">
+ function panel(name:string,progress:Duel['mine'],score:number|null,right=false){
+ const hits=score??progress.hits;
+ return <div className="player stack compact-gap">
+ <strong>{name}</strong><b key={hits}>{hits} / 5 poin</b>
+ <Progress value={hits/5} theme={right?"danger":"royal"}/>
+ <div className="checks">{Array.from({length:5},(_,i)=><span key={i} className={i<progress.answered?"played":""}>{i+1}</span>)}</div>
+ <small>{score!==null?"Selesai":progress.answered+" / 5 dijawab"}</small></div>
+ }
+ return <section className="stack duelDesk">
  <div className="row wrap between"><h2><Swords/> {pub?"Arena publik":"Duel teman"}</h2><span className="tag mint">{rank.tierName} · 5 soal</span></div>
  {pub?<><p>Temukan pemain di tier {rank.tierName}. Pencarian aktif selama dua menit atau sampai dibatalkan.</p>
  {waiting&&<b role="status">Menunggu pemain di tier kamu…</b>}
@@ -78,11 +87,18 @@ export function Challenges({peer,player,mode}:{peer?:string;player:{id:string;xp
  {rows.length>0&&<h3>Pertandinganmu</h3>}
  {rows.map(d=><div key={d.id} className="row between wrap duelRow"><div><b>{d.name}</b><small>{d.tier||"Duel"} · {pub?"Publik":d.incoming?"Undangan masuk":"Tantanganmu"}</small></div>
  {d.score===null?<button disabled={busy} className="blue" onClick={()=>{animate(undefined);open(d);say("")}}>Main sekarang</button>:<b>Kamu {d.score}/5 · {d.rival===null?"Menunggu lawan":d.rival+"/5 lawan · "+(d.score===d.rival?"Seri":d.score>d.rival?"Menang":"Kalah")}</b>}</div>)}
- {match&&<Modal variant="floatSheet gameSheet" title={"Duel dengan "+match.name} close={()=>open(undefined)}>
- <div className="sheetScroll stack"><div className="matchHud"><strong>Kamu · {match.score??match.mine.hits}/5</strong><strong>{match.name} · {match.rival??match.other.hits}/5</strong></div><div className="matchView"><Arcade mine={match.score??match.mine.hits} rival={match.rival??match.other.hits} max={5} action={punch}/></div><small>Lawan {match.rival!==null?"selesai":"menjawab "+match.other.answered+" dari 5 soal"}</small>{q?<><b>Soal {index+1} dari 5</b>
- <h3>{q.prompt}</h3>
- <div className="duelChoices">{q.choices.map((v,i)=><button key={v} disabled={busy} onClick={()=>answer(i)}>{v}</button>)}</div>
- </>:<><h3>{match.rival===null?"Menunggu lawan":match.rival===match.score?"Seri":match.score!>match.rival?"Kamu menang!":"Lawan menang"}</h3><button onClick={()=>open(undefined)}>Kembali ke lobi</button></>}
- {note&&<p role="status">{note}</p>}{error&&<button onClick={load}>Muat ulang progres</button>}</div></Modal>}
+ {match&&<Modal variant="floatSheet gameSheet liveDuel" title={(pub?"Arena publik":"Duel teman")+" · "+match.tier} close={()=>open(undefined)}>
+ <div className="sheetScroll duel stack">
+ <div className="paper stage">
+ {panel("Kamu",match.mine,match.score)}
+ <div className="ring-area"><Arcade mine={match.score??match.mine.hits} rival={match.rival??match.other.hits} max={5} action={punch}/>
+ {punch&&<b key={punch.start} className={"pointFlash "+(punch.correct?"yellow":"pink")}>{punch.side==="blue"?"Kamu":"Lawan"} {punch.correct?"+1":"meleset"}</b>}</div>
+ {panel(match.name,match.other,match.rival,true)}
+ </div>
+ <div className="paper stack battle-question">
+ {q?<><h3 aria-live="polite" key={index}><span className="roundTag">{index+1} / 5</span> {q.prompt}</h3>
+ <ChoiceGrid key={index} choices={q.choices.map(String)} locked={busy} pick={answer}/>
+ </>:<><h3 className="liveResult">{match.rival===null?"Menunggu lawan":match.rival===match.score?"Seri":match.score!>match.rival?"Kamu menang!":"Lawan menang"}</h3><button onClick={()=>open(undefined)}>Kembali ke lobi</button></>}
+ <small role="status">{busy?"Mencatat jawaban…":error||note||"Skor diperbarui setiap ronde."}</small>{error&&<button onClick={load}>Muat ulang progres</button>}</div></div></Modal>}
  </section>
 }

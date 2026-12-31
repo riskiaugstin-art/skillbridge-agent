@@ -414,19 +414,6 @@ body:has(dialog[open]) {
 .smk .paper p,.smk details{padding:13px 16px;background:#e2f7ef;border-radius:12px}
 .smk summary{cursor:pointer;font-weight:900;color:#075e56}
 .app-frame .battleLobby .duelModes button{padding:8px 3px;min-width:0;flex-wrap:wrap;font-size:clamp(12px,2vw,16px)}
-.matchHud{display:flex;gap:10px;justify-content:space-between;overflow-wrap:anywhere;color:#0053ad}
-.matchHud strong:last-child{color:#b82139;text-align:right}
-.matchView{width:min(100%,52vh,490px);margin:auto}
-.miniField{margin:auto;position:relative;width:min(100%,540px);aspect-ratio:600/320;overflow:hidden;border:2px solid #122337;border-radius:18px;background:#06397a url(/rasi.svg) center/cover;display:flex;flex-direction:column;justify-content:space-evenly;padding:4%}
-.flight{background:linear-gradient(90deg,#fff4 2px,transparent 2px),#ffffff1a;position:relative;color:white;border-radius:12px;height:41%;display:flex;align-items:center;justify-content:flex-end}
-.flight span{position:absolute;transform:rotate(45deg);transition:left .6s ease-out;display:grid}
-.miniField.rope{background:linear-gradient(#ffe2a8,#fff8df 68%,#70c99e 68%);color:#14283a}
-.ropeMid{position:absolute;left:50%;height:100%;border-left:3px dashed #1e314955}
-.tug{position:absolute;transform:translateX(-50%);transition:left .55s ease;width:80%;height:6px;background:#633405;display:flex;align-items:center;justify-content:space-between}
-.tug img{width:27%;border:4px solid #1477f5;border-radius:50%;background:white}
-.tug img:last-child{border-color:#ef4252}
-.tug svg{transform:translateY(-45%)}
-@media(prefers-reduced-motion:reduce){.flight span,.tug{transition:none}}
 .guestStrip{display:flex;align-items:center;justify-content:space-between;gap:12px;background:#fff7d3;color:#122c4d;padding:10px 14px;border:2px solid #122c4d;border-radius:14px;font-size:14px;line-height:1.45}.guestStrip b{color:#08665d;margin-right:8px}.guestStrip a{color:#004dae;font-weight:900;text-decoration:underline}
 /* Public website */
 .landing {
@@ -1924,3 +1911,47 @@ summary {
 .app-frame .savedAnalysis p{white-space:pre-line;line-height:1.6;font-weight:600;margin:8px 0}
 .app-frame .savedAnalysis article{border-top:1px solid #ccd5df;padding:10px 0}
 }
+
+.app-frame .battleLobby .arenaGrid{align-items:start}
+.app-frame .arenaGrid .lobbyConfig,.app-frame .arenaGrid .arenaPreview{justify-content:flex-start;gap:18px}
+.app-frame .lobbyConfig .duelModes button{min-height:46px}
+.app-frame .arenaPreview .arenaTrial{align-self:center;padding:9px 20px;min-height:40px;background:#ffda39}
+.playField{display:block;width:100%;max-width:min(620px,68vh);margin:auto;aspect-ratio:600/320;border-radius:18px;border:3px solid #132343;overflow:hidden}
+.playField.orbit{background:linear-gradient(155deg,#14174c,#2145a2 60%,#342176)}
+.playField.valley{background:linear-gradient(#7ad9ff,#fff4c2)}
+.playField .shipPosition,.playField .tugTeam{transition:transform .66s cubic-bezier(.18,.82,.25,1.15)}
+.playField .jetFire{animation:jetPuff .18s infinite alternate}
+.playField .hoverShip{animation:shipBob 1.45s ease-in-out infinite alternate}
+.playField .starFly{animation:starFlight 6s linear infinite}
+.playField .burn{animation:rocketRush .64s}
+.playField .wobble{animation:shipSpin .45s}
+.playField .brace{animation:teamLean 1s ease-in-out infinite alternate;transform-origin:0 20px}
+.playField .heave{animation:teamPull .75s;transform-origin:0 20px}
+.playField .flagSnap{animation:teamPull .55s;transform-origin:300px 184px}
+@keyframes teamLean{from{transform:rotate(-7deg)}to{transform:rotate(2deg)}}
+@keyframes teamPull{25%{transform:rotate(8deg)}58%{transform:rotate(-18deg) translateX(-7px)}}
+@keyframes starFlight{from{transform:translateX(600px)}to{transform:translateX(-600px)}}
+@keyframes jetPuff{to{transform:scale(1.25,.75)}}
+@keyframes shipBob{from{transform:translateY(-4px)}to{transform:translateY(5px)}}
+@keyframes rocketRush{25%{transform:translateX(-10px) rotate(-9deg)}65%{filter:drop-shadow(-12px 0 6px #ffc83e);transform:scale(1.18) rotate(5deg)}}
+@keyframes shipSpin{25%,75%{transform:rotate(-12deg)}50%{transform:rotate(13deg)}}
+.app-frame dialog.gameSheet.liveDuel{width:min(97vw,1480px);max-width:97vw;max-height:96dvh;background:#08756f url(/rasi.svg) center/cover}
+.app-frame dialog.gameSheet.liveDuel .dialog-inner{max-height:95dvh;display:flex;flex-direction:column;padding:0;gap:0}
+.app-frame dialog.gameSheet.liveDuel .sheetScroll{background:transparent;padding:clamp(10px,1.6vw,24px);display:flex;flex-direction:column}
+.liveDuel .sheetScroll>.paper{flex-shrink:0;min-width:0}
+.liveDuel .checks{grid-template-columns:repeat(5,1fr)}
+.liveDuel .checks .played{background:#ffdb49;animation:stamp .3s}
+.liveDuel .player strong{overflow-wrap:anywhere}
+.liveDuel .player b{color:#0454ad;font-size:1.22em;animation:stamp .32s}
+.liveDuel .player:last-child b{color:#b32947}
+.liveDuel .pointFlash{position:absolute;bottom:8%;left:50%;padding:6px 14px;white-space:nowrap;border-radius:12px;border:2px solid #122337;animation:scorePop 1.2s both;pointer-events:none}
+@keyframes scorePop{from{opacity:0;transform:translate(-50%,20px)}25%,65%{opacity:1;transform:translate(-50%,0)}to{opacity:0;transform:translate(-50%,-25px)}}
+.liveDuel .battle-question h3,.liveDuel .liveResult{animation:stamp .3s}
+@media(max-width:760px){
+.app-frame .liveDuel .stage{grid-template-columns:repeat(2,minmax(0,1fr))}
+.liveDuel .ring-area{grid-area:2/1/3/3;margin:auto;width:100%}
+.liveDuel .player b{font-size:1em}
+.app-frame .lobbyConfig .duelModes{gap:6px}
+.app-frame .lobbyConfig .duelModes button{flex-direction:column;gap:4px}
+}
+@media(prefers-reduced-motion:reduce){.playField *,.app-frame .liveDuel *{animation:none!important;transition:none!important}.liveDuel .pointFlash{display:none}}
