@@ -1,4 +1,5 @@
 
+import {validOffice} from "./office";
 export type FileScanResult =
   | { safe: true; ext: string; mimeType: string }
   | { safe: false; error: string; code: string };
@@ -222,7 +223,7 @@ export async function scanUploadedStudyFile(
 
   if (
     (ext === ".docx" || ext === ".pptx") &&
-    !hasZipHeader(buffer)
+    (!hasZipHeader(buffer)||!await validOffice(buffer,ext))
   ) {
     return {
       safe: false,

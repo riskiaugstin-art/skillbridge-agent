@@ -40,6 +40,7 @@ export default function Campus({ initial }: { initial: Home }) {
       warn("");
       window.scrollTo(0, 0);
       if (next.startsWith("latihan/")) setFocus(next.split("/").slice(1));
+      else if(next==="latihan")setFocus([]);
     }
     change();
     window.addEventListener("hashchange", change);
@@ -75,11 +76,10 @@ export default function Campus({ initial }: { initial: Home }) {
   async function reload() {
     update(await api());
   }
-  const needsText = (page==="materi"&&id==="READY")||[
+  const needsText = (page==="materi"&&id==="READY")||(page==="latihan"&&id!=="buku")||[
     "review",
     "periksa",
     "ai",
-    "latihan",
     "tinjau",
     "soal",
     "plan",
@@ -117,10 +117,11 @@ export default function Campus({ initial }: { initial: Home }) {
       );
     if (["materi", "upload", "review", "periksa", "ai"].includes(page))
       return <Library key={page+"/"+id} {...{ page, id, index, data, run, busy, reload }} />;
-    if (!data.attemptsReady && studyPages.includes(page))
+    if (!data.attemptsReady && studyPages.includes(page) && !(page==="latihan"&&id==="buku"))
       return (
         <section className="paper stack">
           <h2>Riwayat latihan sedang disiapkan</h2>
+          <a className="btn yellow" href="#latihan/buku">Latihan buku bawaan</a>
           <p>
             Kamu bisa membaca materi sambil menunggu latihan tersedia.
           </p>

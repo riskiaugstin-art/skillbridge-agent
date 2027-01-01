@@ -17,7 +17,21 @@ export async function POST(request: Request) {
     if (!uid) return NextResponse.json({ error: "Silakan masuk." }, { status: 401 });
     const guest=uid.startsWith("guest_");
     if(guest&&!checkRateLimit({key:"guest-file:"+uid,limit:3,windowMs:7200000}).allowed)return NextResponse.json({error:"Batas unggahan tamu tercapai."},{status:429});
-    const formData = await request.formData();
+    if(!guest&&!checkRateLimit({key:"upload:"+uid,limit:10,windowMs:3600000}).allowed)
+      return NextResponse.json({error:"Batas unggahan per jam tercapai."},{status:429});
+    if(!request.body)return NextResponse.json({error:"Berkas kosong."},{status:400});
+    let bytes=0;
+    const limit=(guest?6:21)*1024*1024;
+    const stream=request.body.pipeThrough(new TransformStream<Uint8Array,Uint8Array>({
+      transform(chunk,controller){
+        bytes+=chunk.byteLength;
+        if(bytes>limit)throw Error("Ukuran file melebihi batas.");
+        controller.enqueue(chunk);
+      }
+    }));
+    const formData=await new Response(stream,{headers:request.headers}).formData().catch(()=>null);
+    if(!formData||formData.getAll("file").length!==1)
+      return NextResponse.json({error:"Kirim satu berkas sesuai batas ukuran."},{status:bytes>limit?413:400});
     if(guest){
       const upload=formData.get("file");
       if(upload instanceof File&&upload.size>5242880)return NextResponse.json({error:"Ukuran maksimum tamu 5 MB."},{status:413});
@@ -41,9 +55,9 @@ export async function POST(request: Request) {
       );
     }
 
-    if (moduleName.length < 2) {
+    if (moduleName.length < 2 || moduleName.length>150 || title.length>200 || file.name.length>255) {
       return NextResponse.json(
-        { success: false, error: "Nama modul minimal 2 karakter." },
+        { success: false, error: "Periksa nama modul (2–150 karakter), judul (maks. 200) dan nama berkas." },
         { status: 400 }
       );
     }
@@ -118,7 +132,7 @@ export async function POST(request: Request) {
           ? 409
           : /ukuran file/i.test(message)
             ? 413
-            : /format file|tipe file|tidak didukung|file kosong/i.test(message)
+            : /file DOCX|file PPTX|format file|tipe file|tidak didukung|file kosong/i.test(message)
               ? 400
               : 500;
 

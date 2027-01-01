@@ -103,7 +103,8 @@ Buku memuat pengantar, daftar isi dan lima bab. Setiap bab memuat tujuan, contoh
 ## Pemeliharaan
 
 - src/lib/study/volumes.json mengatur urutan bacaan, konteks dan tabel. Setiap kunci topik lama dipakai sekali.
-- src/lib/study/workbooks.json menyimpan bacaan. exercises.json dan workbooks.ts menyimpan bahan uraian serta menyusun pilihan ganda. Pembaca tidak memuat bank soal. Integrasi menu Latihan menunggu desain berikutnya.
+- src/lib/study/workbooks.json menyimpan bacaan. exercises.json dan workbooks.ts menyimpan bahan uraian serta menyusun pilihan ganda. Setiap bab memiliki contoh penerapan di caseStudy yang ditampilkan pada web dan HTML offline.
+- Buka Belajar → Latihan modul → Latihan buku bawaan (#latihan/buku). Pilih buku dan topik untuk enam soal pilihan ganda. Pembahasan muncul setelah jawaban dipilih. Tombol Coba soal lain menghindari soal sesi sebelumnya. Skor bersifat sementara tanpa XP dan tanpa penyimpanan di server.
 - Ekspor HTML dengan `node scripts/export-reader.cjs ../Lomba/SUMUHUN-Perpustakaan.html`.
 - Uji dengan `node --import tsx --test tests/volumes.test.cjs tests/workbooks.test.cjs`.
 

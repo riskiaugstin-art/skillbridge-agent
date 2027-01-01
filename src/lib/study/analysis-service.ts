@@ -12,6 +12,7 @@ import {
 import type { StudyMaterialAnalysis } from "@/lib/study/analysis-types";
 
 export type AnalyzeStudyMaterialInput = {
+  actorId:string;
   moduleName: string;
   fileName: string;
   extractedText: string;
@@ -212,6 +213,7 @@ export async function analyzeStudyMaterial(
     ].join("\n");
 
     const aiResult = await runMultiProviderAnalysis({
+    actorId:input.actorId,
       inlineImages,
       prompt: segmentPrompt,
       extractedText: segment.content,

@@ -45,3 +45,13 @@ next-env.d.ts
 *.backup.ts
 /tmp/
 /docs/catatan-codex/
+
+*.sqlite*
+*.key
+*.p12
+*.pfx
+*.dump
+*.cms
+
+*.seed
+*.dpapi

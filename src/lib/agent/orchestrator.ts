@@ -79,6 +79,8 @@ export async function runSkillBridgeOrchestrator(rawInput: unknown) {
     throw new Error("GEMINI_API_KEY belum diatur di file .env.");
   }
 
+  const {reserveAI}=await import("../security/ai-budget");
+  if(!reserveAI(userId))throw Error("Kuota AI tidak tersedia.");
   const ai = new GoogleGenAI({ apiKey });
   const startedAt = Date.now();
 

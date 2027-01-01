@@ -1,5 +1,6 @@
 
 // src/lib/auth/session.ts
+import { audit, digest, securityStore } from "../security/state";
 import { db } from "@/lib/db";
 import crypto from "node:crypto";
 import { cookies } from "next/headers";
@@ -14,6 +15,7 @@ export type SessionPayload = {
   userId: string;
   role: SessionRole;
   exp: number;
+  sid: string;
 };
 
 // --- SESSION SECRET ---
@@ -58,8 +60,10 @@ function signHmacHex(value: string): string {
 }
 
 function signHmacBase64Url(value: string): string {
+  const signing=process.env.SESSION_SIGNING_KEY;
+  if(signing && signing.length<32)throw Error("Kunci sesi terlalu pendek");
   return crypto
-    .createHmac("sha256", getSessionSecret())
+    .createHmac("sha256", signing || getSessionSecret())
     .update(value)
     .digest("base64url");
 }
@@ -125,6 +129,7 @@ export function createSessionToken(
   const payload: SessionPayload = {
     userId,
     role,
+    sid: crypto.randomUUID(),
     exp: Math.floor(Date.now() / 1000) + sessionAge(userId),
   };
 
@@ -155,7 +160,7 @@ export function verifySessionToken(
     ) as SessionPayload;
 
     if (
-      typeof parsed.userId !== "string" ||
+      typeof parsed.sid !== "string" || typeof parsed.userId !== "string" ||
       (parsed.role !== "USER" && parsed.role !== "ADMIN") ||
       !Number.isSafeInteger(parsed.exp) || !parsed.userId
     ) {
@@ -177,7 +182,9 @@ export async function getSession(allowGuest=false): Promise<SessionPayload | nul
   const rawToken = cookieStore.get(SESSION_COOKIE_NAME)?.value;
 
   const session = verifySessionToken(rawToken);
-  if (!session) return null;
+  if (!session || !rawToken) return null;
+  if(!securityStore().prepare("SELECT 1 FROM sessions WHERE k=? AND actor=? AND expires>?")
+    .get(digest(rawToken),digest(session.userId),Date.now()))return null;
   const guest=session.userId.startsWith('guest_');
   if(guest&&!allowGuest)return null;
   const user = await db.user.findUnique({
@@ -185,6 +192,10 @@ export async function getSession(allowGuest=false): Promise<SessionPayload | nul
     select: { role: true, isSuspended: true, emailVerifiedAt: true },
   });
   if (!user || user.isSuspended || (guest ? user.emailVerifiedAt || user.role !== 'USER' : !user.emailVerifiedAt)) return null;
+  if(user.role==="ADMIN" && process.env.NODE_ENV==="production" && process.env.ADMIN_USER_ID!==session.userId){
+    audit("admin_denied",session.userId);
+    return null;
+  }
   return { ...session, role: user.role === "ADMIN" ? "ADMIN" : "USER" };
 }
 
@@ -202,6 +213,11 @@ export async function setSessionCookie(
 ): Promise<void> {
   const cookieStore = await cookies();
   const token = createSessionToken(userId, role);
+  const state=securityStore();
+  const previous=cookieStore.get(SESSION_COOKIE_NAME)?.value;
+  if(previous)state.prepare("DELETE FROM sessions WHERE k=?").run(digest(previous));
+  state.prepare("INSERT INTO sessions VALUES (?,?,?)").run(digest(token),digest(userId),Date.now()+sessionAge(userId)*1000);
+  audit("login",userId);
 
   const useSecureCookie =
     process.env.ALLOW_HTTP_SESSION === "true" &&
@@ -225,5 +241,11 @@ export async function setSessionCookie(
 export async function clearSessionCookie(): Promise<void> {
   const cookieStore = await cookies();
 
+  const token=cookieStore.get(SESSION_COOKIE_NAME)?.value;
+  if(token){
+    const actor=verifySessionToken(token)?.userId;
+    securityStore().prepare("DELETE FROM sessions WHERE k=?").run(digest(token));
+    if(actor)audit("logout",actor);
+  }
   cookieStore.delete(SESSION_COOKIE_NAME);
 }

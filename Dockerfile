@@ -9,6 +9,7 @@ RUN DATABASE_URL=postgresql://localhost/build npm ci --include=dev --no-audit --
 COPY . .
 RUN chmod -R a+rX src public prisma && chmod a+r *.json *.ts *.traineddata
 RUN DATABASE_URL=postgresql://localhost/build SUPABASE_URL=https://build.invalid SUPABASE_SERVICE_ROLE_KEY=build-placeholder npm run build && chown -R node:node /app/.next
+RUN install -d -m 700 -o node -g node /state
 USER node
 ENV NODE_ENV=production FORCE_HTTPS=true ALLOW_HTTP_SESSION=false PORT=3000
 EXPOSE 3000

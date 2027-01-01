@@ -1,4 +1,5 @@
 // src/lib/auth/rbac.ts
+import { adminVerified } from "../security/admin";
 import { db } from "@/lib/db";
 import { getSession } from "@/lib/auth/session";
 
@@ -74,7 +75,8 @@ export async function requireUser() {
 
 export async function requireAdmin() {
   const user = await requireUser();
-  if (user.role !== "ADMIN") {
+  const session = await getSession();
+  if (user.role !== "ADMIN" || !session || session.userId !== user.id || !adminVerified(session)) {
     throw new AuthError(
       "Akses ditolak: tindakan ini khusus untuk administrator.",
       403,

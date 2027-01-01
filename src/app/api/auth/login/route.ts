@@ -1,3 +1,4 @@
+import {audit} from "@/lib/security/state";
 import { guardWrite } from "@/lib/security/request";
 // src/app/api/auth/login/route.ts
 import { NextResponse } from "next/server";
@@ -53,6 +54,7 @@ export async function POST(req: Request) {
     });
 
     if (!user || !verifyPassword(password, user.passwordHash)) {
+      audit("login_denied",user?.id);
       return NextResponse.json(
         { error: "Email atau password salah." },
         { status: 401 },

@@ -37,7 +37,7 @@ export async function POST(req: Request) {
       body.confirmPassword ?? body.passwordConfirmation ?? "",
     );
 
-    if (displayName.length < 2) {
+    if (displayName.length < 2 || displayName.length > 80) {
       return NextResponse.json(
         { error: "Nama lengkap minimal 2 karakter." },
         { status: 400 },

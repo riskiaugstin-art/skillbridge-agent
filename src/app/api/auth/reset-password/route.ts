@@ -2,6 +2,7 @@ import { guardWrite } from "@/lib/security/request";
 import { db } from "@/lib/db";
 import { hashPassword, hashOtpCode } from "@/lib/auth/session";
 import { checkRateLimit } from "@/lib/auth/rate-limit";
+import {audit,digest,securityStore} from "@/lib/security/state";
 export async function POST(req: Request) {
   const blocked = guardWrite(req, "auth");
   if (blocked) return blocked;
@@ -29,7 +30,8 @@ export async function POST(req: Request) {
     }).allowed
   )
     return fail("Terlalu banyak percobaan. Coba lagi dalam 15 menit.", 429);
-  const changed = await db.user.updateMany({
+  const changed = await db.user.updateManyAndReturn({
+    select:{id:true},
     where: {
       email,
       isSuspended: false,
@@ -42,7 +44,11 @@ export async function POST(req: Request) {
       passwordResetExpiresAt: null,
     },
   });
-  return changed.count === 1
+  if(changed.length===1){
+    securityStore().prepare("DELETE FROM sessions WHERE actor=?").run(digest(changed[0].id));
+    audit("reset",changed[0].id);
+  }
+  return changed.length === 1
     ? Response.json({ ok: true })
     : fail("Kode tidak cocok atau sudah kedaluwarsa.");
 }

@@ -84,6 +84,8 @@ export function Smk({id,user}:{id?:string;user:string}){
     <tbody>{chapter.table.slice(1).map(row=><tr key={row[0]}>{row.map((t,i)=><td key={i}><bdi>{t}</bdi></td>)}</tr>)}</tbody></table>
    </div>
    <p>{read(chapter.interpretation)}</p>
+   <h2>Contoh penerapan</h2>
+   <p>{read(chapter.caseStudy)}</p>
    <section className="bookRecap"><h2>Rangkuman</h2><p>{read(chapter.summary)}</p>{chapter.sections.map(s=><div key={s.id}><h3>{s.title}</h3><ul>{s.points.map(([t,m])=><li key={t}><bdi><b>{t}</b></bdi> · {m}</li>)}</ul></div>)}</section>
    <div className="row between wrap">{pos>0?<a className="btn" href={link(book.chapters[pos-1].keys[0])}>Bab sebelumnya</a>:back}
    <a className="btn yellow" href={link(book.chapters[pos+1]?.keys[0]||book.id)}>{pos===4?"Daftar isi":"Bab berikutnya"}<ArrowRight/></a></div>

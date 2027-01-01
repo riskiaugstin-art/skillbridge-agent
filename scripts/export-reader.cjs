@@ -31,7 +31,7 @@ for(const v of volumes){
    }
    out+=p(t.depth)+'<aside>'+e(t.pitfall)+'</aside><details><summary>Kamus istilah</summary><dl>'+[...t.points,...t.glossary].map(([t,m])=>'<dt><bdi>'+e(t)+'</bdi></dt><dd>'+e(m)+'</dd>').join('')+'</dl></details>';
   }
-  out+=h(c.h2)+p(c.detail)+h(c.caption)+'<div><table>'+c.table.map((r,j)=>'<tr>'+r.map(t=>j?'<td><bdi>'+e(t)+'</bdi></td>':'<th>'+e(t)+'</th>').join('')+'</tr>').join('')+'</table></div>'+p(c.interpretation)+'<footer>'+h('Rangkuman')+p(c.summary)+'<ul>'+recap+'</ul></footer>'+link(v.id,'↑ Daftar isi')+' · '+link('rak','Semua buku')+'</article>';
+  out+=h(c.h2)+p(c.detail)+h(c.caption)+'<div><table>'+c.table.map((r,j)=>'<tr>'+r.map(t=>j?'<td><bdi>'+e(t)+'</bdi></td>':'<th>'+e(t)+'</th>').join('')+'</tr>').join('')+'</table></div>'+p(c.interpretation)+h('Contoh penerapan')+p(c.caseStudy)+'<footer>'+h('Rangkuman')+p(c.summary)+'<ul>'+recap+'</ul></footer>'+link(v.id,'↑ Daftar isi')+' · '+link('rak','Semua buku')+'</article>';
  }
 }
 fs.writeFileSync(process.argv[2],out+'</html>');

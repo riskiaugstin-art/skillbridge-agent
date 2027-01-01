@@ -1,5 +1,5 @@
 import "server-only";
-import {keySentences} from "./lesson-text";
+import {keySentences, usefulSentences, isInstruction} from "./lesson-text";
 import { readFile } from "node:fs/promises";
 import { z } from "zod";
 import { createHash } from "node:crypto";
@@ -227,6 +227,10 @@ export async function studyTool(userId: string, text: string, input: Input) {
     );
     if (item) return { reply: item.meaning, source: "Glosarium modul" };
   }
+  if(mode==="ringkas"){
+    text=usefulSentences(text).sort((a,b)=>a.i-b.i).map(v=>v.s).join("\n");
+    if(!text)return {reply:"Tidak ada kalimat yang cukup jelas untuk diringkas. Periksa teks sumber atau pilih topik lain.",source:"Pemeriksaan materi"};
+  }
   const prompt =
     mode === "arti"
       ? "Jelaskan arti istilah dalam konteks teks, lalu satu contoh kalimat."
@@ -247,7 +251,7 @@ export async function studyTool(userId: string, text: string, input: Input) {
       );
   if(mode==="ringkas"){
     const numbers=new Set(text.match(/\d+(?:[,.]\d+)*/g));
-    if(!reply || reply.length>Math.max(140,text.length) || (reply.match(/\d+(?:[,.]\d+)*/g)||[]).some(n=>!numbers.has(n)))
+    if(!reply || reply.split(/\n/).some(line=>isInstruction(line.trim())) || reply.length>Math.max(140,text.length) || (reply.match(/\d+(?:[,.]\d+)*/g)||[]).some(n=>!numbers.has(n)))
       return {reply:keySentences(text).join("\n"),source:"Kalimat inti dari materi"};
   }
   return reply

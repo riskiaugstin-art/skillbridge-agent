@@ -1,15 +1,16 @@
 import { Suspense } from "react";
 import { connection } from "next/server";
 import { redirect } from "next/navigation";
-import { getSessionUserId } from "@/lib/auth/session";
+import { getSession } from "@/lib/auth/session";
 import { home } from "@/lib/study/campus";
 import Campus from "@/components/campus/Campus";
 
 async function StudentDashboard() {
   await connection();
-  const id = await getSessionUserId(true);
+  const session = await getSession(true);
+  const id = session?.userId;
   if (!id) redirect("/auth");
-  return <Campus key={id} initial={await home(id,true)} />;
+  return <>{session.role==="ADMIN" && <a href="/dashboard/admin" style={{display:"block",textAlign:"center",padding:12,background:"#ffd334",color:"#142642"}}>Keamanan admin →</a>}<Campus key={id} initial={await home(id,true)} /></>;
 }
 
 export default function DashboardPage() {

@@ -8,6 +8,7 @@ test('Lima bab per buku, semua bacaan dan soal terpisah',()=>{
  for(const v of volumes){
   assert.equal(v.chapters.length,5)
   for(const c of v.chapters){
+   assert.ok(c.caseStudy.length>=140,c.title)
    assert.ok(c.title&&c.goal&&c.body&&c.detail&&c.summary&&c.keys.length)
    assert.ok(c.caption&&c.interpretation&&c.table.length>=3&&c.table.every(row=>row.length===c.table[0].length))
    ids.push(...c.keys)

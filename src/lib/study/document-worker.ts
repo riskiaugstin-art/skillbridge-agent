@@ -525,6 +525,7 @@ async function processClaimedJob(job: ClaimedJob): Promise<void> {
       where: { id: job.documentId },
       select: {
         id: true,
+        userId: true,
         moduleName: true,
         fileName: true,
         storageBucket: true,
@@ -578,6 +579,7 @@ console.info(
 const reviewRequired = !!job.payload && typeof job.payload === "object" && !Array.isArray(job.payload) && job.payload.reviewRequired === true;
 const visual = job.payload && typeof job.payload === "object" && !Array.isArray(job.payload) && job.payload.visual === true;
 const analysisResult = await analyzeStudyMaterial({
+  actorId: document.userId,
   images: visual ? extracted.images : [],
   moduleName: document.moduleName,
   fileName: document.fileName,

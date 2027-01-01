@@ -1,6 +1,6 @@
 import {PointPicker} from "./PointPicker";
 import {SavedAnalysis} from "./SavedAnalysis";
-import {briefGroups, type Brief} from "@/lib/study/brief";
+import {briefGroups, factKind, summaryFacts, type Brief} from "@/lib/study/brief";
 import {Shelf} from "./Shelf";
 import {ReaderTools} from "./ReaderTools"
 import { useState, useEffect, useRef, useMemo } from "react";
@@ -43,8 +43,11 @@ function Summary({lesson,focus,preview=false}:{lesson:Lesson;focus:number|null;p
     },350);
     return ()=>{active=false;clearTimeout(timer)};
   },[lesson.id,focus,needsModel,retry]);
-  const facts=groups.map((g,i)=>g[result?.selected[i]??0]||g[0])
-    .sort((a,b)=>a.point-b.point||a.order-b.order);
+  const facts=summaryFacts(lesson.points,groups,result);
+  const evidence=({text,details}:typeof facts[number])=><>
+    <p>{text}</p>
+    {details.map(detail=><p key={detail} className="briefDetail"><strong>{factKind(detail)}</strong> {detail}</p>)}
+  </>;
   const busy=needsModel&&!result;
   return <div className="lessonBrief">
     {facts.length>0&&<div className="briefLabel" role="status" aria-busy={busy}>
@@ -53,18 +56,19 @@ function Summary({lesson,focus,preview=false}:{lesson:Lesson;focus:number|null;p
     {result?.source==="busy"&&<button type="button" onClick={()=>again(n=>n+1)}>Coba Qwen lagi</button>}
     {focus===null?<>
       {!facts.length&&<p>Belum ada kalimat lengkap yang bisa diringkas. Pilih topik untuk membaca sumber.</p>}
-      {facts.map(({point,text})=>{
+      {facts.map(fact=>{
+        const {point,text}=fact;
         const p=lesson.points[point];
         return <article key={point} className="briefFact">
           <small>Halaman {p.page} · Topik {point+1}</small>
           {p.title!==text&&!p.title.endsWith("…")&&<h2>{p.title}</h2>}
-          <p>{text}</p>
+          {evidence(fact)}
           {!preview&&<a href={"#review/"+lesson.id+"/"+point}>Baca topik <ArrowRight size={16}/></a>}
         </article>
       })}
     </>:<article className="briefFact">
       <small>Halaman {lesson.points[focus].page} · Topik {focus+1}</small>
-      {facts.length>0?facts.map(({text},i)=><p key={i}>{text}</p>):<p>{lesson.points[focus].text}</p>}
+      {facts.length>0?evidence(facts[0]):<p>Belum ada kalimat yang cukup jelas. Buka teks sumber untuk memeriksa bagian ini.</p>}
     </article>}
   </div>
 }
@@ -95,7 +99,7 @@ function Read({ l, start, ai }: { l: Home["lessons"][number]; start: number|null
           <h1>{point?point.title:l.fileName}</h1>
           {start===null&&<><b>Ringkasan modul</b><small>Gambaran singkat dari {l.points.length} topik. Buka topik untuk membaca konteksnya.</small></>}
           <div ref={source} className="lessonBrief">
-            <Summary lesson={l} focus={start}/>
+            <Summary key={l.id+"/"+start} lesson={l} focus={start}/>
             {start===null&&l.hasAnalysis&&<SavedAnalysis id={l.id}/>}
             {start!==null&&point&&<>
               <details><summary>Baca teks sumber · Hal. {point.page}</summary><p>{point.text}</p></details>

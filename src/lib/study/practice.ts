@@ -71,7 +71,7 @@ export function splitPoints(pages: { text: string; pageNumber: number }[]) {
           prev.page === page.pageNumber &&
           prev.text.length + s.length < 1250
         )
-          prev.text += " " + s;
+          prev.text += (/[=≈≤≥]/.test(s)||/[=≈≤≥]/.test(prev.text.split("\n").at(-1)!)?"\n":" ") + s;
         else points.push({ page: page.pageNumber, text: s, title: "" });
       }
     }
@@ -132,7 +132,7 @@ export function createQuiz(
         isReaderNote(l.points[i].text)
           ? []
           : l.points[i].text
-              .split(/(?<=[.!?])\s+/)
+              .split(/(?<=[.!?])\s+|\n+/)
               .filter((x) => x.length >= 18 && x.length<=440 && !isInstruction(x.trim()) && !/\?|\.{3,}|\b(?:kunci jawaban|daftar pustaka|latihan soal|hak cipta|glosarium|daftar isi|petunjuk penggunaan)\b/i.test(x))
               .map((excerpt) => ({ excerpt, point: i })),
       );

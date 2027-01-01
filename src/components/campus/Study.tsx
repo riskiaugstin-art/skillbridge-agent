@@ -1,4 +1,5 @@
-import { Fragment, useState } from "react";
+import { Fragment, lazy, Suspense, useState } from "react";
+const BookPractice=lazy(()=>import("./BookPractice"));
 import {
   isReaderNote,
   type PickSet,
@@ -119,11 +120,15 @@ export function Study({
       save(item.questions.map(() => ""));
       location.replace("#soal");
     });
+  if(page==="latihan"&&id==="buku")
+    return <Suspense fallback={<p role="status">Menyiapkan latihan buku…</p>}><BookPractice/></Suspense>;
+  const books=<a className="btn yellow" href="#latihan/buku"><BookOpen/> Latihan buku bawaan</a>;
   if (!first)
     return (
       <section className="paper stack">
-        <h1>Siapkan satu modul dulu</h1>
-        <p>Unggah file, periksa isi, lalu setujui hasilnya sebelum latihan.</p>
+        <h1>Pilih sumber latihan</h1>
+        {books}
+        <p>Untuk latihan dari modul sendiri, unggah file, periksa isi, lalu setujui hasilnya.</p>
         <a className="btn yellow" href="#materi">
           Buka materi
         </a>
@@ -407,6 +412,7 @@ export function Study({
         </Modal>
       )}
       <section className="sea">
+        {page==="latihan"&&books}
         <div className="bluePanel stack practicePlan">
           <h1>
             <BookOpen /> Pilih modul latihan

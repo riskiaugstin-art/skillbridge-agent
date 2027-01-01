@@ -3,7 +3,9 @@ x-common: &common
   image: sumuhun:local
   build: .
   env_file: .env
+  volumes: ["security-state:/state"]
   environment:
+    SECURITY_DB_PATH: /state/security.sqlite
     FORCE_HTTPS: "true"
     ALLOW_HTTP_SESSION: "false"
     PORT: "3000"
@@ -30,3 +32,6 @@ services:
     <<: *common
     command: ["node","--conditions=react-server","--import","tsx","src/lib/study/document-worker.ts"]
     restart: unless-stopped
+
+volumes:
+  security-state:

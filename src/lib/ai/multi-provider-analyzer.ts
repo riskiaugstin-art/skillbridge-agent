@@ -1,4 +1,7 @@
 
+import {AsyncLocalStorage} from "node:async_hooks";
+import {reserveAI} from "../security/ai-budget";
+const actor=new AsyncLocalStorage<string>();
 export type ProviderName = "gemini" | "groq" | "openrouter";
 
 export type InlineVisualImage = {
@@ -8,6 +11,7 @@ export type InlineVisualImage = {
 };
 
 export type MultiProviderInput = {
+  actorId:string;
   prompt: string;
   interactive?: boolean;
   extractedText?: string;
@@ -102,6 +106,7 @@ async function fetchTextWithTimeout(
   }, timeoutMs);
 
   try {
+    if(!reserveAI(actor.getStore()??""))throw Error("Kuota AI tidak tersedia");
     const response = await fetch(url, {
       ...init,
       signal: controller.signal,
@@ -567,6 +572,10 @@ async function tryOpenAiCompatible(params: {
 export async function runMultiProviderAnalysis(
   input: MultiProviderInput
 ): Promise<MultiProviderResult | null> {
+  if(process.env.ALLOW_PAID_AI!=="true"||!input.actorId)return null;
+  return actor.run(input.actorId,()=>analyze(input));
+}
+async function analyze(input:MultiProviderInput):Promise<MultiProviderResult|null>{
   // 1. Gemini multimodal
   const geminiText = await tryGemini(input);
 
