@@ -31,3 +31,11 @@ python3 scripts/check-storage-backup.py "$BACKUP_DIR/snapshot-YYYYMMDDTHHMMSSZ.c
 ```
 
 Pemeriksaan mendekripsi seluruh isi di memori dan mencocokkan ukuran serta SHA-256 masing-masing objek. Tidak ada penulisan ke bucket aktif. Pemulihan ke bucket uji dan pencocokan dengan referensi database perlu dijadwalkan terpisah.
+
+## Mengelola jadwal di dashboard
+
+Masuk sebagai admin, buka Keamanan admin, lalu verifikasi kode autentikator. Bagian Backup otomatis memperlihatkan jadwal database pukul 10.15 WIB dan dokumen pukul 10.35 WIB. Waktu cadangan terakhir berasal dari berkas hasil di VPS. Status diperbarui sekitar satu menit sekali. Muat ulang halaman untuk mengambil status terbaru.
+
+Pilih Nonaktifkan dan konfirmasikan hanya saat diperlukan. Tombol berlaku untuk satu jenis backup dan tidak menghentikan proses yang sudah berjalan. Pilih Aktifkan untuk kembali mengikuti jadwal berikutnya. Tidak ada pencadangan susulan langsung. Jeda berlangsung sampai diaktifkan lagi. Tidak ada berkas yang dihapus oleh tombol. Peringatan database yang lama tidak dicadangkan tetap berlaku meskipun dijeda.
+
+Kebijakan tersimpan di SQLite bersama riwayat admin. Kedua timer systemd tetap aktif. Setiap layanan memeriksa scripts/backup-condition.sh lewat ExecCondition saat dimulai, termasuk saat dijalankan manual melalui systemctl. Jika pembacaan kebijakan gagal, proses dilanjutkan sebagai pengaman. scripts/backup-status.py menulis metadata ke direktori privat operator yang dipasang hanya baca di /backup-status pada web. Web tidak mendapatkan akses Docker atau direktori cadangan. Instalasi baru perlu memasang dua skrip, konfigurasi systemd dan mount tersebut seperti pada VPS.

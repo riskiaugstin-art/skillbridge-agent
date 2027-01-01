@@ -4,10 +4,14 @@ import { redirect } from "next/navigation";
 import { getSession } from "@/lib/auth/session";
 import { adminVerified } from "@/lib/security/admin";
 import { audit, securityStore } from "@/lib/security/state";
+import BackupButton from "./BackupButton";
+import { jobs, schedule, policy } from "@/lib/security/backups";
 import Challenge from "./Challenge";
 import styles from "./panel.module.css";
 
 const labels:Record<string,string> = {
+  database_on:"Backup database diaktifkan", database_off:"Backup database dinonaktifkan",
+  storage_on:"Backup dokumen diaktifkan", storage_off:"Backup dokumen dinonaktifkan",
   login:"Masuk", login_denied:"Login ditolak", logout:"Keluar", logout_all:"Keluar di semua perangkat",
   reset:"Sandi diatur ulang", ai_limit:"Batas AI tercapai", admin_denied:"Akses admin ditolak",
   mfa_denied:"Kode admin ditolak", mfa_ok:"Verifikasi admin berhasil", admin_view:"Riwayat dibuka"
@@ -31,6 +35,24 @@ async function Panel() {
   const fmt = new Intl.DateTimeFormat("id-ID",{ timeZone:"Asia/Jakarta",dateStyle:"short",timeStyle:"medium" });
   return <>
     <section>{metrics.map(([label,row])=><div key={label}>{label}<strong>{Number(row?.n)}</strong></div>)}</section>
+    <h2>Backup otomatis</h2>
+    <p>Jadwal harian dalam WIB. Perubahan berlaku untuk proses berikutnya. Cadangan lama tetap tersimpan.</p>
+    {jobs.map(job=>{
+      const name=job==="database"?"Database":"Dokumen";
+      const info=schedule(job);
+      const setting=policy(job);
+      return <article key={job}>
+        <div><h3>{name} · {setting.enabled?(info?.next?"Aktif":"Status belum tersedia"):"Nonaktif"}</h3>
+        <p>Setiap hari pukul {job==="database"?"10.15":"10.35"} WIB</p>
+        {info ? <>
+          <p>Cadangan terakhir · {info.last?fmt.format(info.last):"Belum tercatat"}</p>
+          {setting.enabled && info.next>0 && <p>Berikutnya · {fmt.format(info.next)}</p>}
+          {info.failed && <p role="alert">Proses terakhir gagal. Periksa layanan VPS.</p>}
+        </>:<p>Data layanan belum tersedia. Muat ulang sebentar lagi.</p>}
+        {!setting.enabled && <p>Data baru belum terlindungi oleh jadwal ini.</p>}</div>
+        <BackupButton name={name} job={job} {...setting}/>
+      </article>;
+    })}
     <h2>Riwayat keamanan</h2><p>100 aktivitas terbaru dalam 30 hari · WIB · Identitas disamarkan</p>
     <ol>{logs.map((r,i)=><li key={i}><time>{fmt.format(Number(r.at_ms))}</time>
       <b>{labels[String(r.kind)] ?? "Aktivitas lain"}</b><code>{String(r.ref??"—")}</code></li>)}</ol>

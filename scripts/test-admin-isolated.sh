@@ -43,12 +43,24 @@ async function run(){
   }
   a.equal((await call(cs[1])).status,200)
   const view=async cookie=> (await fetch("http://127.0.0.1:3000/dashboard/admin",{headers:{cookie}})).text()
+  const change=async (cookie,enabled,rev,confirm=true,job="database")=>(await call(cookie,"../dashboard/admin/backup",{enabled,rev,confirm,job})).status
+  a.equal(await change(cs[0],false,0),403)
   const verify=async (cookie,code)=> (await call(cookie,"../dashboard/admin/verify",{code})).status
   const code=new (require("otpauth").TOTP)({secret:process.env.ADMIN_TOTP_SECRET}).generate()
   a.equal((await view(cs[0])).includes("Riwayat keamanan"),false)
   if(role==="ADMIN"){
    a.equal(await verify(cs[0],code),200)
    a.equal(await verify(cs[1],code),403)
+   a.equal(await change(cs[1],false,0),403)
+   a.equal(await change(cs[0],false,0,false),400)
+   a.equal(await change(cs[0],false,0,true,"unknown"),400)
+   for (const job of ["database","storage"]){
+     a.equal(await change(cs[0],false,0,true,job),204)
+     a.equal(await change(cs[0],true,0,true,job),409)
+     a.equal((await view(cs[0])).includes("Nonaktif"),true)
+     a.equal(await change(cs[0],true,1,true,job),204)
+   }
+   console.log("backup guards, isolation, pause/resume, stale changes OK")
    a.equal((await view(cs[0])).includes("Riwayat keamanan"),true)
    a.equal((await view(cs[1])).includes("Riwayat keamanan"),false)
   }else a.equal(await verify(cs[0],code),403)

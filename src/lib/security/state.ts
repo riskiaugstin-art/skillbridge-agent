@@ -20,12 +20,13 @@ export function securityStore(){
     CREATE INDEX IF NOT EXISTS user_sessions ON sessions(actor);
     CREATE TABLE IF NOT EXISTS admin_steps(k TEXT PRIMARY KEY,step INTEGER);
     CREATE TABLE IF NOT EXISTS admin_grants(k TEXT PRIMARY KEY,expires INTEGER);
+    CREATE TABLE IF NOT EXISTS backup_settings(job TEXT PRIMARY KEY,enabled INTEGER NOT NULL,rev INTEGER NOT NULL);
     CREATE TABLE IF NOT EXISTS events(at_ms INTEGER,kind TEXT,actor TEXT);
     CREATE INDEX IF NOT EXISTS event_time ON events(at_ms);`);
   store=db;
   return db;
 }
-export function audit(kind:"login"|"logout"|"login_denied"|"reset"|"logout_all"|"ai_limit"|"admin_denied"|"mfa_denied"|"mfa_ok"|"admin_view",user?:string){
+export function audit(kind:"login"|"logout"|"login_denied"|"reset"|"logout_all"|"ai_limit"|"admin_denied"|"mfa_denied"|"mfa_ok"|"admin_view"|"database_on"|"database_off"|"storage_on"|"storage_off",user?:string){
   securityStore().prepare("INSERT INTO events VALUES (?,?,?)").run(Date.now(),kind,user?digest(user):null);
 }
 let cleanAt=0;

@@ -9,3 +9,8 @@
 .panel input{width:10em;letter-spacing:.3em;background:white}
 .panel button{background:#ffd334;font-weight:bold}
 @media(max-width:620px){.panel li{grid-template-columns:1fr auto}.panel li b{grid-row:1;grid-column:1/-1}}
+
+.panel article{margin:14px 0;padding:18px;border:2px solid #12243e;border-radius:16px;background:white;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px}
+.panel article h3{font-size:1.15rem;font-weight:900;color:#075f5b}
+.panel article p{margin-top:5px}
+.panel [role=alert]{color:#a52220}
