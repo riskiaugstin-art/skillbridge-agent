@@ -1,5 +1,6 @@
 import {enterGuest} from "@/lib/study/guest";
 import { studyTool, toolInput } from "@/lib/study/tool";
+import {enqueue,progress as bookProgress} from "@/lib/study/rewrite";
 import { localBrief } from "@/lib/study/local-brief";
 import { checkRateLimit } from "@/lib/auth/rate-limit";
 import { guardWrite } from "@/lib/security/request";
@@ -127,6 +128,20 @@ export async function POST(req: Request) {
     const id = String(body.id || "");
     if(userId.startsWith("guest_") && ["visibility","saveModule","reviewModule"].includes(body.action))return fail("Fitur publik membutuhkan akun.",403);
     switch (body.action) {
+      case "ebookStatus": {
+        const input=z.object({id:z.string().min(1).max(100),start:z.number().int().min(0).max(1000000)}).parse(body);
+        if(!checkRateLimit({key:"book:"+userId,limit:60,windowMs:60000}).allowed)return fail("Coba lagi nanti.",429);
+        const doc=await db.studyDocument.findFirst({where:{id:input.id,userId,...documentScope,status:"READY"},select:{id:true}});
+        if(!doc)return fail("Modul tidak tersedia.",404);
+        let status=bookProgress(userId,doc.id,input.start);
+        if(!status){
+          const lesson=(await library(userId,[doc.id]))[0];
+          if(!lesson?.points.length)return fail("Belum ada teks.",409);
+          enqueue(userId,doc.id,lesson.points);
+          status=bookProgress(userId,doc.id,input.start);
+        }
+        return Response.json(status,{headers:{"Cache-Control":"private, no-store"}});
+      }
       case "brief": {
         const input=z.object({id:z.string().min(1).max(100),focus:z.number().int().nonnegative().nullable()}).parse(body);
         if(!checkRateLimit({key:"brief:"+userId,limit:45,windowMs:600000}).allowed)

@@ -1,4 +1,7 @@
 
+import {enqueue,rewriteOne} from "./rewrite";
+import {splitPoints} from "./practice";
+import {localReply} from "./tool";
 import type { Prisma } from "@prisma/client";
 import type { StudyMaterialAnalysis } from "@/lib/study/analysis-types";
 import { analyzeStudyMaterial } from "@/lib/study/analysis-service";
@@ -613,6 +616,9 @@ await persistExtraction(
 );
 
 
+    try { enqueue(document.userId,document.id,splitPoints(pages)); }
+    catch { console.warn("Antrean ebook akan dicoba saat pembaca dibuka."); }
+
     // Kegagalan menghapus objek lama tidak boleh membatalkan hasil proses baru.
     for (const bucket of [...new Set(oldAssets.map((asset) => asset.storageBucket))]) {
       const paths = oldAssets
@@ -679,8 +685,30 @@ await persistExtraction(
   }
 }
 
+async function writeBooks(){
+  const cache=new Map<string,ReturnType<typeof splitPoints>>();
+  while(!stopping){
+    try{
+      const worked=await rewriteOne(async j=>{
+        const doc=await db.studyDocument.findFirst({where:{id:j.doc,userId:j.owner,deletedAt:null,status:{in:["READY","UPLOADED"]},storageBucket:STUDY_DOCUMENTS_BUCKET},select:{id:true}});
+        if(!doc)return null;
+        const key=j.doc+":"+j.version;
+        let points=cache.get(key);
+        if(!points){
+          points=splitPoints(await db.documentPage.findMany({where:{documentId:j.doc},orderBy:{pageNumber:"asc"},select:{pageNumber:true,text:true}}));
+          if(cache.size>=3)cache.clear();
+          cache.set(key,points);
+        }
+        return points;
+      },prompt=>localReply(prompt));
+      await delay(worked?2500:6000);
+    }catch{console.warn("Penulisan ebook tertunda. Mencoba lagi.");await delay(15000);}
+  }
+}
+
 async function main() {
   console.info("[DOCUMENT WORKER] Worker aktif.");
+  const books=writeBooks();
 
   try {
     let failures = 0;
@@ -718,6 +746,8 @@ async function main() {
       }
     }
   } finally {
+    stopping=true;
+    await books;
     await db.$disconnect();
     console.info("[DOCUMENT WORKER] Worker berhenti.");
   }
