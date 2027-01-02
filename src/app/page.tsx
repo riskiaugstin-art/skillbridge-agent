@@ -1,6 +1,2 @@
-// src/app/page.tsx
-import { SumuhunLanding } from "@/components/landing/SumuhunLanding";
-
-export default function HomePage() {
-  return <SumuhunLanding />;
-}
+import {Landing} from "@/components/campus/public"
+export default Landing

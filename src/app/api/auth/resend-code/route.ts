@@ -1,3 +1,4 @@
+import { guardWrite } from "@/lib/security/request";
 
 import { NextResponse } from "next/server";
 import { db } from "@/lib/db";
@@ -6,11 +7,13 @@ import {
   hashOtpCode,
 } from "@/lib/auth/session";
 import { sendSixDigitCodeEmail } from "@/lib/auth/mailer";
-import { getClientIp, checkRateLimit } from "@/lib/rate-limit";
+import { getClientIp, checkRateLimit } from "@/lib/auth/rate-limit";
 
 type ResendPurpose = "VERIFY_EMAIL" | "RESET_PASSWORD";
 
 export async function POST(req: Request) {
+  const blocked = guardWrite(req, "auth");
+  if (blocked) return blocked;
   try {
     const body = await req.json().catch(() => ({}));
     const email = String(body.email ?? "").trim().toLowerCase();
@@ -100,7 +103,7 @@ export async function POST(req: Request) {
           : "Kode reset password 6 digit baru telah dikirim ulang ke email Anda.",
     });
   } catch (err) {
-    console.error("POST /api/auth/resend-code error:", err);
+    console.error("POST /api/auth/resend-code error:", err instanceof Error ? err.name : "unknown");
     return NextResponse.json(
       { error: "Gagal mengirim ulang kode email. Periksa konfigurasi Brevo." },
       { status: 500 }

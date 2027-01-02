@@ -1,0 +1,23 @@
+const test=require("node:test");
+const assert=require("node:assert/strict");
+const {Secret,TOTP}=require("otpauth");
+process.env.SECURITY_DB_PATH=":memory:";
+const {verifyAdmin,adminVerified}=require("../src/lib/security/admin.ts");
+test("admin must be pinned, second factor is one-use and session bound",()=>{
+  const secret=new Secret({size:20});
+  const s={role:"ADMIN",userId:"qa",sid:"one"};
+  process.env.ADMIN_USER_ID="qa";
+  const token=new TOTP({secret}).generate();
+  delete process.env.ADMIN_TOTP_SECRET;
+  assert.equal(verifyAdmin(s,token),403);
+  process.env.ADMIN_TOTP_SECRET=secret.base32;
+  assert.equal(verifyAdmin({...s,role:"USER"},token),403);
+  assert.equal(verifyAdmin({...s,userId:"other"},token),403);
+  assert.equal(verifyAdmin(s,token),200);
+  assert.ok(adminVerified(s));
+  assert.ok(!adminVerified({...s,sid:"two"}));
+  assert.ok(!adminVerified(s,Date.now()+901000));
+  assert.equal(verifyAdmin(s,token),403);
+  for(let i=0;i<3;i++)assert.equal(verifyAdmin(s,"bad"),403);
+  assert.equal(verifyAdmin(s,token),429);
+});

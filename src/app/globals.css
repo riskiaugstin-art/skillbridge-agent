@@ -19,8 +19,38 @@
   }
 }
 
-body {
+body:not(:has(.front, .app-frame, .guestPage, .gate)) {
   background: var(--background);
   color: var(--foreground);
   font-family: Arial, Helvetica, sans-serif;
+}
+
+/* Shared tokens apply only on the learning, guest and sign-in screens. */
+:root:has(.app-frame, .front, .guestPage, .gate) {
+  --ink: #132035;
+  --stroke: #111e2c;
+  --blue: #004aad;
+  --teal: #10746e;
+  --cream: #fffcf4;
+  --sun: #ffd329;
+  --mint: #d9faea;
+  --bg: #fff0f0;
+  --line: 2px solid var(--stroke);
+  --radius: 23px;
+  --gap: clamp(14px, 1.55vw, 24px);
+  font-family: "Nunito Variable", "Segoe UI", sans-serif;
+  font-weight: 730;
+  color: var(--ink);
+  background: var(--bg);
+  font-synthesis: none;
+}
+@media (max-width: 690px) {
+  :root:has(.app-frame, .front, .guestPage, .gate) {
+    --radius: 19px;
+    --gap: 15px;
+  }
+}
+:root:has(.app-frame, .front, .guestPage, .gate) {
+  --radius: 17px;
+  --gap: clamp(13px, 1.42vw, 21px);
 }

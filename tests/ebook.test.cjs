@@ -1,0 +1,23 @@
+const {test}=require("node:test")
+const assert=require("node:assert/strict")
+process.env.SECURITY_DB_PATH=":memory:"
+const {chapters,extract,glossary}=require("../src/lib/study/ebook.ts")
+const {readerMemory}=require("../src/lib/study/reader-memory.ts")
+test("Ebook mencakup akhir dokumen, bab dan tiga tingkat bacaan",()=>{
+ const points=Array.from({length:35},(_,i)=>({title:"Konsep "+i,page:i+1,text:i===5?"BAB II Energi":"Energi adalah kemampuan untuk melakukan usaha. Energi berubah bentuk saat air dipanaskan. Pemanas menghasilkan kalor karena dialiri listrik. Energi dapat berpindah dari satu benda ke benda lain."}))
+ const groups=chapters(points)
+ assert.equal(groups[0].end,5)
+ assert.equal(groups.at(-1).end,35)
+ assert.deepEqual(groups.flatMap(g=>points.slice(g.start,g.end)),points)
+ assert.equal(glossary(points)[0].term,"Energi")
+ assert.deepEqual([0,1,2].map(i=>extract(points[1],i).length),[1,2,3])
+})
+test("Catatan hanya untuk pemilik dan modul terkait, dapat dihapus",()=>{
+ const notes=readerMemory("u","a")
+ notes.save("slot","Energi","catatan simulasi")
+ assert.deepEqual(notes.relevant("Apa arti energi?"),["catatan simulasi"])
+ assert.equal(readerMemory("v","a").get("slot"),undefined)
+ assert.deepEqual(readerMemory("u","b").relevant("Energi"),[])
+ notes.remove("slot")
+ assert.deepEqual(notes.relevant("energi"),[])
+})

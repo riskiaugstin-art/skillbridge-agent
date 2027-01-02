@@ -1,0 +1,47 @@
+.app-frame .suBrand .logo { white-space: nowrap; }
+@media (min-width:901px) and (max-width:1250px) {
+  .app-frame .suBrand {padding:8px 6px}
+  .app-frame .suBrand .logo {font-size:clamp(14px,1.26vw,16px);gap:3px}
+}
+.profileStudio {display:grid;gap:var(--gap);container-type:inline-size}
+.studioTop,.studioActions,.portraitStatus,.profileStudio h2,.portraitScene,.portraitTools {display:flex;align-items:center;gap:12px}
+.studioTop h1 {font-size:clamp(24px,2.25vw,40px)}
+.studioTop > span {margin-left:auto;color:#435376;font-size:.82em;font-weight:850}
+.studioTop .btn {padding:9px}
+.studioBody {display:grid;grid-template-columns:minmax(0, 2fr) minmax(0, 3fr);gap:var(--gap)}
+.studioBody section {border:var(--line);border-radius:22px;box-shadow:0 4px var(--stroke);padding:clamp(18px,2.45cqw,42px);min-width:0}
+.profileStudio h2 {font-size:clamp(19px,1.7vw,28px);color:var(--blue)}
+.portraitPanel {background:var(--sky-fill);color:white;display:flex;align-items:center;flex-direction:column;text-align:center;overflow-wrap:anywhere}
+.portraitPanel h2 {color:#ffdf64;align-self:flex-start}
+.portraitScene {margin:clamp(30px,3.6cqw,60px) auto 20px;gap:17px}
+.portraitScene > svg {color:#172540;fill:#ffd329;width:34px;height:34px;align-self:flex-start;transform:rotate(-14deg)}
+.portraitScene > svg:last-child {align-self:flex-end;transform:rotate(20deg)}
+.portraitScene .photo {box-shadow:0 0 0 6px var(--cream),0 0 0 9px var(--ink),0 7px 0 8px var(--ink);background:#ffdf77}
+.portraitPanel h3 {font-size:clamp(24px,2.3vw,40px);max-width:100%;line-height:1.16}
+.portraitStatus {background:#dafaf0;color:#07564c;border:var(--line);border-radius:30px;font-size:.8em;font-weight:950;margin:12px auto;padding:4px 13px;gap:6px}
+.portraitStatus svg {width:17px;height:17px}
+.portraitPanel p {white-space:pre-wrap;max-width:min(38ch,100%);margin:4px 0 30px}
+.portraitTools {margin-top:auto;justify-content:center;flex-wrap:wrap}
+.portraitTools small {width:100%;color:#fff}
+.portraitTools .btn:focus-within {outline:3px solid white;outline-offset:5px}
+.studioFields {background:var(--cream);display:flex;flex-direction:column;gap:clamp(16px,1.6cqw,26px)}
+.studioFields label {display:grid;gap:7px;font-weight:900}
+.studioFields label small {float:right;color:#425779}
+.studioFields textarea {resize:vertical;min-height:110px}
+.studioFields :is(input,textarea) {width:100%;font-weight:680;background:white;color:var(--ink);border:var(--line);border-radius:14px;padding:12px 15px}
+.privacyBox {background:#e2f5f1;border:2px solid #15746d;padding:15px 17px;border-radius:15px}
+.privacyBox button[role=switch] {padding:0;background:transparent;color:#074941;box-shadow:none;border:0;width:100%;justify-content:flex-start;min-height:34px;transform:none}
+.privacyBox i {margin-left:auto;border:var(--line);width:50px;height:29px;border-radius:20px;background:#64748b;display:flex;padding:3px}
+.privacyBox i:before {content:"";width:19px;border-radius:100%;background:white}
+.privacyBox [aria-checked=true] i {background:var(--teal);justify-content:flex-end}
+.privacyBox p {color:#25494c;font-size:.9em;margin-top:6px}
+.studioActions {margin-top:auto;justify-content:flex-end;flex-wrap:wrap}
+@container (max-width: 740px) {
+  .studioBody {grid-template-columns:1fr}
+  .portraitScene {margin:17px auto;gap:10px}
+  .portraitScene .photo {max-width:86px;max-height:86px}
+  .portraitPanel p {margin-bottom:15px}
+  .studioTop {gap:8px}
+  .studioTop > span {max-width:10ch;text-align:right}
+  .studioActions > * {padding-inline:12px}
+}

@@ -1,0 +1,12 @@
+.book{display:grid;gap:14px;min-width:0;grid-template-columns:minmax(0,1fr);scroll-margin-top:90px}
+.book progress,.book img{width:100%;accent-color:#09776e}
+.book article{border-top:2px solid #c5d7e1;padding:22px 0;min-width:0}
+.book article h2{font-size:1.3rem;color:#064a9b;margin:.45em 0}
+.book p{line-height:1.8;margin:.7em 0;white-space:pre-line;overflow-wrap:anywhere;font-weight:500}
+.book summary{cursor:pointer;color:#09675e;padding:9px 0;font-weight:800}
+.book details button{display:block;text-align:left;margin:10px 0;width:100%}
+.book button{height:auto;min-height:44px;white-space:normal;overflow-wrap:anywhere;padding:9px 12px}
+.book button[aria-pressed=true],.book button[aria-current=step]{background:#ffd632;color:#12243e}
+.book aside{background:#e1f3ff;color:#123352;padding:14px;border-radius:14px;margin:12px 0}
+.choices{display:flex;gap:8px;flex-wrap:wrap}
+.choices button{flex:1}

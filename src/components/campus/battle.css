@@ -1,0 +1,410 @@
+@scope (:root:has(.app-frame, .front, .guestPage, .gate)) {
+/* Countdown and matchmaking */
+.matching .paper {
+  gap: 14px;
+}
+.match-label {
+  color: var(--teal);
+  font-weight: 900;
+}
+.match-players,
+.match-buttons {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+}
+.match-players {
+  width: min(100%, 540px);
+}
+.match-players span {
+  padding: 0.46em 1em;
+  border: var(--line);
+  border-radius: 100px;
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-weight: 1000;
+  animation: pop 0.25s ease-out;
+}
+.match-players b {
+  font: italic 1.55rem "Lilita One";
+  transform: rotate(-6deg);
+}
+.match-stage {
+  position: relative;
+  width: min(100%, 540px);
+}
+.counter-pop {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  color: var(--sun);
+  font: 400 clamp(84px, 8vw, 132px) "Lilita One";
+  -webkit-text-stroke: 3px var(--ink);
+  text-shadow: 0 6px 0 var(--ink);
+  animation: count-in 0.68s both;
+}
+@keyframes count-in {
+  0% {
+    transform: scale(0.65) rotate(-9deg);
+    opacity: 0.18;
+  }
+  25% {
+    transform: scale(1.12) rotate(5deg);
+    opacity: 1;
+  }
+  48%,
+  78% {
+    transform: scale(1);
+  }
+  100% {
+    transform: scale(0.86);
+    opacity: 0.5;
+  }
+}
+.match-track {
+  width: min(100%, 540px);
+  height: 13px;
+  border: var(--line);
+  border-radius: 20px;
+  background: #dbe9ff;
+  overflow: hidden;
+}
+.match-track span {
+  height: 100%;
+  display: block;
+  background: repeating-linear-gradient(
+    120deg,
+    #ffd329,
+    #ffd329 14px,
+    #ffae2f 14px,
+    #ffae2f 24px
+  );
+  animation: advance linear both;
+}
+@keyframes advance {
+  from {
+    width: 0;
+  }
+  to {
+    width: 100%;
+  }
+}
+.match-state {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  font-weight: 950;
+  min-height: 1.65em;
+}
+.loading-wheel {
+  display: inline-block;
+  border: 3px solid #b8d1fc;
+  border-top-color: var(--blue);
+  border-right-color: var(--blue);
+  width: 1.15em;
+  height: 1.15em;
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+  flex-shrink: 0;
+}
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+.waiting-dots {
+  display: inline-flex;
+  gap: 4px;
+}
+.waiting-dots i {
+  width: 0.38em;
+  height: 0.38em;
+  border-radius: 50%;
+  background: var(--blue);
+  animation: jump 0.9s ease-in-out infinite;
+}
+.waiting-dots i:nth-child(2) {
+  animation-delay: 0.13s;
+}
+.waiting-dots i:nth-child(3) {
+  animation-delay: 0.26s;
+}
+@keyframes jump {
+  0%,
+  65%,
+  100% {
+    transform: translateY(0.13em);
+  }
+  30% {
+    transform: translateY(-0.35em);
+  }
+}
+.duel .stage {
+  padding: clamp(13px, 1.5vw, 23px);
+}
+.duel .player {
+  align-self: center;
+}
+.duel .player b {
+  white-space: nowrap;
+}
+.duel .stage .player > .row {
+  align-items: center;
+}
+.duel .checks .yes,
+.duel .checks .no {
+  animation: stamp 0.28s both;
+}
+@keyframes stamp {
+  0% {
+    transform: scale(0.7);
+  }
+  50% {
+    transform: scale(1.18);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+.duel .taking-hit b {
+  color: #b42132;
+  animation: damage 0.46s ease-out;
+}
+.duel .taking-hit .progress {
+  box-shadow: 0 0 0 3px #ef484844;
+}
+@keyframes damage {
+  10%,
+  40% {
+    transform: translateX(-3px);
+  }
+  25%,
+  55% {
+    transform: translateX(3px);
+  }
+  100% {
+    transform: translateX(0);
+  }
+}
+.announcer {
+  position: absolute;
+  display: grid;
+  place-items: center;
+  inset: auto 0 7%;
+  pointer-events: none;
+}
+.impact {
+  padding: 0.34em 0.93em;
+  border: var(--line);
+  border-radius: 80px;
+  box-shadow: 0 3px var(--ink);
+  font: 400 clamp(1rem, 1.8vw, 1.55rem) "Lilita One";
+  white-space: nowrap;
+  animation: score 0.53s ease-out both;
+}
+@keyframes score {
+  0% {
+    opacity: 0;
+    transform: translateY(10px) scale(0.65);
+  }
+  26% {
+    opacity: 1;
+    transform: translateY(-1px) rotate(-5deg) scale(1.1);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(-6px) rotate(-3deg) scale(1);
+  }
+}
+.picked-right button[aria-pressed="true"] {
+  background: #99efc5;
+  border-color: #155f43;
+}
+.picked-wrong button[aria-pressed="true"] {
+  background: #ffbdb6;
+  border-color: #a6232f;
+}
+.duel .battle-question {
+  padding: clamp(14px, 1.52vw, 24px);
+}
+.duel .choice-grid button {
+  min-height: 46px;
+}
+/* Keep the stage and answer options in view together on short displays. */
+@media (min-width: 901px) {
+  .app-frame:has(.profile-grid) main {
+    display: flex;
+    flex-direction: column;
+  }
+  .app-frame:has(.profile-grid) .page,
+  .profile-grid {
+    flex-grow: 1;
+  }
+  .profile-grid .rank-box,
+  .profile-grid .stack.grow {
+    justify-content: space-evenly;
+  }
+  .profile-grid .rank-box {
+    flex-grow: 1.2;
+  }
+  .profile-grid .stats a {
+    padding-block: clamp(12px, 2.3vh, 30px);
+  }
+  .profile-grid .rank-box .rank {
+    max-height: 95px;
+  }
+}
+@media (min-width: 691px) and (max-height: 840px) {
+  .duel,
+  .duel .surface,
+  .duel .battle-question {
+    gap: 12px;
+  }
+  .duel .surface,
+  .duel .topbar,
+  .matching,
+  .matching .paper {
+    padding: 12px 17px;
+  }
+  .matching .paper {
+    gap: 10px;
+  }
+  .duel .stage {
+    padding: 12px;
+  }
+  .duel .ring,
+  .match-stage {
+    max-width: min(100%, max(340px, 54vh));
+  }
+  .duel .choice-grid {
+    gap: 12px;
+  }
+  .duel .choice-grid button {
+    padding: 9px 16px;
+  }
+}
+@media (max-width: 690px) {
+  .match-buttons {
+    display: flex;
+    flex-direction: column-reverse;
+    gap: 10px;
+    width: 100%;
+  }
+  .match-buttons .btn,
+  .match-buttons button {
+    width: 100%;
+  }
+  .match-buttons a.btn {
+    padding: 5px;
+    border: 0;
+    background: none;
+    box-shadow: none;
+    min-height: 28px;
+    color: var(--blue);
+    text-decoration: underline;
+  }
+  .matching,
+  .matching .paper {
+    padding: 12px;
+  }
+  .match-players {
+    gap: 7px;
+  }
+  .match-players span {
+    padding-inline: 7px;
+  }
+  .match-players b {
+    font-size: 1.2rem;
+  }
+  .app-frame:has(.duel, .matching) .app-head {
+    display: none;
+  }
+  .app-frame:has(.duel, .matching) aside {
+    margin-bottom: 10px;
+  }
+  .duel,
+  .duel .surface,
+  .duel .battle-question,
+  .duel .choice-grid {
+    gap: 10px;
+  }
+  .duel .stage,
+  .duel .surface,
+  .duel .battle-question,
+  .duel .topbar {
+    padding: 10px;
+  }
+  .duel .player {
+    gap: 5px;
+  }
+  .duel .stage .player > .row {
+    align-items: stretch;
+    gap: 3px;
+  }
+  .duel .player:last-child {
+    text-align: right;
+  }
+  .duel .checks {
+    grid-template-columns: repeat(5, 1fr);
+  }
+  .duel .stage .player small {
+    font-size: 0.8em;
+  }
+  .duel .stage .progress {
+    height: 12px;
+  }
+  .duel .stage .ring-area {
+    max-width: min(100%, max(240px, 38dvh));
+  }
+  .duel .battle-question h3 {
+    font-size: 0.99em;
+  }
+  .duel .battle-question button {
+    font-size: 0.87em;
+  }
+  .duel .topbar .circle {
+    width: 36px;
+  }
+  .duel .choice-grid button {
+    overflow-wrap: anywhere;
+  }
+}
+@media (max-width: 690px) and (max-height: 770px) {
+  .duel .player small {
+    display: none;
+  }
+  .duel .checks {
+    grid-template-columns: repeat(10, 1fr);
+    font-size: 0.68rem;
+    gap: 2px;
+  }
+  .duel .checks span {
+    min-height: 16px;
+  }
+  .app-frame:has(.duel) aside > .logo,
+  .app-frame:has(.duel) .side-bottom {
+    display: none;
+  }
+  .app-frame:has(.duel) aside {
+    margin: 0;
+  }
+  .app-frame:has(.duel) {
+    padding-top: 7px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .match-track span {
+    width: 100%;
+  }
+  .impact,
+  .counter-pop {
+    opacity: 1;
+  }
+}
+
+}

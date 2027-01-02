@@ -1,50 +1,31 @@
-import { NextResponse } from "next/server";
 import { db } from "@/lib/db";
 import { getSessionUserId } from "@/lib/auth/session";
+import { checkRateLimit } from "@/lib/auth/rate-limit";
+import { guardWrite } from "@/lib/security/request";
+import { cleanAvatar, profileInput } from "@/lib/security/profile";
+
+const fail = (error: string, status: number) => Response.json({ error }, { status });
 
 export async function PATCH(req: Request) {
+  const blocked = guardWrite(req, "profile");
+  if (blocked) return blocked;
   try {
-    const sessionUserId = await getSessionUserId();
-    if (!sessionUserId) {
-      return NextResponse.json(
-        { error: "Sesi login tidak ditemukan. Silakan login terlebih dahulu." },
-        { status: 401 }
-      );
-    }
-
-    const body = await req.json().catch(() => ({}));
-    const displayName = String(body.displayName ?? "").trim();
-
-    if (displayName.length < 2) {
-      return NextResponse.json(
-        { error: "Nama tampilan minimal 2 karakter." },
-        { status: 400 }
-      );
-    }
-
-    if (displayName.length > 80) {
-      return NextResponse.json(
-        { error: "Nama tampilan maksimal 80 karakter." },
-        { status: 400 }
-      );
-    }
-
-    const updated = await db.user.update({
-      where: { id: sessionUserId },
-      data: { displayName },
-      select: { id: true, displayName: true, email: true },
+    const id = await getSessionUserId(true);
+    if (!id) return fail("Silakan masuk terlebih dahulu.", 401);
+    if (!checkRateLimit({ key: "profile:" + id, limit: 15, windowMs: 60000 }).allowed)
+      return fail("Terlalu sering menyimpan. Coba lagi sebentar.", 429);
+    const result = profileInput.safeParse(await req.json().catch(() => null));
+    if (!result.success) return fail("Periksa nama, bio, dan format foto.", 400);
+    const { avatar, ...fields } = result.data;
+    const avatarUrl = avatar ? await cleanAvatar(avatar) : undefined;
+    if (avatarUrl === null) return fail("Foto tidak valid. Pilih foto lain.", 400);
+    const user = await db.user.update({
+      where: { id, isSuspended: false },
+      data: { ...fields, avatarUrl, ...(id.startsWith('guest_')?{isPublicProfile:false}:{}) },
+      select: { id: true, displayName: true },
     });
-
-    return NextResponse.json({
-      id: updated.id,
-      displayName: updated.displayName,
-      email: updated.email,
-    });
-  } catch (err) {
-    console.error("PATCH /api/auth/profile error:", err);
-    return NextResponse.json(
-      { error: "Gagal memperbarui nama profil." },
-      { status: 500 }
-    );
+    return Response.json(user);
+  } catch {
+    return fail("Profil belum tersimpan. Silakan coba kembali.", 500);
   }
 }

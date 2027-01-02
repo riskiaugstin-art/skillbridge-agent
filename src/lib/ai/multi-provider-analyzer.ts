@@ -1,9 +1,21 @@
 
+import {AsyncLocalStorage} from "node:async_hooks";
+import {reserveAI} from "../security/ai-budget";
+const actor=new AsyncLocalStorage<string>();
 export type ProviderName = "gemini" | "groq" | "openrouter";
 
+export type InlineVisualImage = {
+  pageNumber: number;
+  mimeType: "image/png" | "image/jpeg" | "image/webp";
+  base64: string;
+};
+
 export type MultiProviderInput = {
+  actorId:string;
   prompt: string;
+  interactive?: boolean;
   extractedText?: string;
+  inlineImages?: InlineVisualImage[];
   inlineFile?: {
     mimeType: string;
     base64: string;
@@ -22,18 +34,15 @@ const GEMINI_FALLBACK_MODELS = [
 ];
 
 const GROQ_FALLBACK_MODELS = [
+  "openai/gpt-oss-120b",
+  "openai/gpt-oss-20b",
   "llama-3.3-70b-versatile",
-  "llama-3.1-8b-instant",
 ];
 
 const OPENROUTER_FALLBACK_MODELS = [
   "openrouter/free",
-  "meta-llama/llama-3.3-70b-instruct:free",
-  "google/gemma-3-27b-it:free",
 ];
 
-// Model berikut tidak digunakan melalui jalur API Google AI Studio
-// yang memakai generativelanguage.googleapis.com.
 const UNSUPPORTED_AI_STUDIO_MODELS = new Set([
   "gemini-4-hydrogen",
   "gemini-2.5-flash",
@@ -46,16 +55,42 @@ function uniqueModels(
 ): string[] {
   const custom = (envValue || "")
     .split(",")
-    .map((model) => model.trim())
+    .map((model) => model.trim().replace(/^["']|["']$/g, ""))
     .filter(Boolean);
 
   return Array.from(new Set([...custom, ...defaults]));
 }
 
 /**
- * Melakukan fetch dengan timeout yang tetap aktif
- * sampai seluruh response body selesai dibaca.
+ * Menyatukan instruksi dan seluruh materi.
+ * Tidak memotong teks berdasarkan jumlah karakter.
  */
+function buildCompleteTextPrompt(
+  input: MultiProviderInput
+): string {
+  const prompt = input.prompt.trim();
+  const extractedText = input.extractedText?.trim();
+
+  if (!extractedText) {
+    return prompt;
+  }
+
+  return [
+    prompt,
+    "Berikut adalah seluruh teks materi hasil ekstraksi dokumen.",
+    "Gunakan seluruh isi teks ini sebagai sumber analisis.",
+    "Jangan mengabaikan bagian akhir atau bagian tertentu dari materi.",
+    "Jangan mengarang isi yang tidak tersedia dalam teks.",
+    "--- MULAI ISI MATERI ---",
+    extractedText,
+    "--- AKHIR ISI MATERI ---",
+  ].join("\n\n");
+}
+
+function wait(ms: number): Promise<void> {
+  return new Promise((resolve) => setTimeout(resolve, ms));
+}
+
 async function fetchTextWithTimeout(
   url: string,
   init: RequestInit,
@@ -71,6 +106,7 @@ async function fetchTextWithTimeout(
   }, timeoutMs);
 
   try {
+    if(!reserveAI(actor.getStore()??""))throw Error("Kuota AI tidak tersedia");
     const response = await fetch(url, {
       ...init,
       signal: controller.signal,
@@ -87,13 +123,24 @@ async function fetchTextWithTimeout(
   }
 }
 
+function isTemporaryHttpError(status: number): boolean {
+  return [
+    408,
+    425,
+    429,
+    500,
+    502,
+    503,
+    504,
+  ].includes(status);
+}
+
 /**
- * Mengambil teks dari berbagai format respons Gemini Interactions API.
+ * Mengambil teks dari respons Gemini.
  */
 function extractGeminiText(
   data: Record<string, unknown>
 ): string | null {
-  // Format Interactions API terbaru.
   const steps = Array.isArray(data.steps)
     ? data.steps
     : [];
@@ -131,7 +178,6 @@ function extractGeminiText(
     if (result) return result;
   }
 
-  // Format respons Interactions API versi sebelumnya.
   const outputs = Array.isArray(data.outputs)
     ? data.outputs
     : [];
@@ -158,7 +204,6 @@ function extractGeminiText(
     return data.output.trim();
   }
 
-  // Format GenerateContent API.
   const candidates = Array.isArray(data.candidates)
     ? data.candidates
     : [];
@@ -196,7 +241,7 @@ function extractGeminiText(
 }
 
 /**
- * Provider 1: Gemini melalui Google AI Studio.
+ * Provider Gemini dengan dukungan teks dan gambar halaman PDF.
  */
 async function tryGemini(
   input: MultiProviderInput
@@ -234,82 +279,114 @@ async function tryGemini(
     return null;
   }
 
-  const attachmentType = input.inlineFile?.mimeType.startsWith(
-    "image/"
-  )
-    ? "image"
-    : "document";
+  const completePrompt = buildCompleteTextPrompt(input);
+  const inlineImages = input.inlineImages || [];
 
-  const payloadInput: unknown = input.inlineFile
-    ? [
-        {
-          type: "text",
-          text: input.prompt,
-        },
-        {
-          type: attachmentType,
-          mime_type: input.inlineFile.mimeType,
-          data: input.inlineFile.base64,
-        },
-      ]
-    : input.prompt;
+  /**
+   * Gemini Interactions API menerima array input multimodal.
+   * Setiap gambar diberi keterangan nomor halaman agar
+   * informasi visual tetap terhubung dengan sumbernya.
+   */
+  const payloadInput: unknown = [
+    {
+      type: "text",
+      text: completePrompt,
+    },
+    ...inlineImages.flatMap((image) => [
+      {
+        type: "text",
+        text: `Gambar sumber materi halaman ${image.pageNumber}. Analisis gambar ini sebagai bagian dari halaman tersebut.`,
+      },
+      {
+        type: "image",
+        mime_type: image.mimeType,
+        data: image.base64,
+      },
+    ]),
+  ];
 
-  for (const model of models) {
-    try {
-      console.info(`[Gemini:${model}] memulai permintaan...`);
+  if (inlineImages.length > 0) {
+    console.info(
+      `[Gemini] Mengirim ${inlineImages.length} gambar halaman untuk analisis multimodal.`
+    );
+  }
 
-      const { response, body } = await fetchTextWithTimeout(
-        "https://generativelanguage.googleapis.com/v1beta/interactions",
-        {
-          method: "POST",
-          headers: {
-            "Content-Type": "application/json",
-            "x-goog-api-key": apiKey,
-          },
-          body: JSON.stringify({
-            model,
-            input: payloadInput,
-          }),
-        },
-        60000
-      );
-
-      if (!response.ok) {
-        console.warn(
-          `[Gemini:${model}] gagal (${response.status}):`,
-          body.slice(0, 500)
-        );
-
-        continue;
-      }
-
-      let data: Record<string, unknown>;
-
+  for (const model of input.interactive ? models.slice(0,1) : models) {
+    for (let attempt = 1; attempt <= (input.interactive ? 1 : 2); attempt++) {
       try {
-        data = JSON.parse(body) as Record<string, unknown>;
-      } catch {
-        console.warn(
-          `[Gemini:${model}] respons bukan JSON valid.`
+        console.info(
+          `[Gemini:${model}] memulai permintaan (percobaan ${attempt}/2)...`
         );
 
-        continue;
+        const { response, body } = await fetchTextWithTimeout(
+          "https://generativelanguage.googleapis.com/v1beta/interactions",
+          {
+            method: "POST",
+            headers: {
+              "Content-Type": "application/json",
+              "x-goog-api-key": apiKey,
+            },
+            body: JSON.stringify({
+              model,
+              input: payloadInput,
+            }),
+          },
+          input.interactive ? 11000 : 90000
+        );
+
+        if (!response.ok) {
+          console.warn(
+            `[Gemini:${model}] gagal (${response.status}):`,
+            body.slice(0, 500)
+          );
+
+          if (
+            isTemporaryHttpError(response.status) &&
+            attempt === 1
+          ) {
+            await wait(1500);
+            continue;
+          }
+
+          break;
+        }
+
+        let data: Record<string, unknown>;
+
+        try {
+          data = JSON.parse(body) as Record<string, unknown>;
+        } catch {
+          console.warn(
+            `[Gemini:${model}] respons bukan JSON valid.`
+          );
+          break;
+        }
+
+        const text = extractGeminiText(data);
+
+        if (text) {
+          console.info(`[Gemini:${model}] berhasil.`);
+          return text;
+        }
+
+        console.warn(
+          `[Gemini:${model}] tidak menghasilkan teks respons.`
+        );
+
+        break;
+      } catch (error) {
+        console.warn(
+          `[Gemini:${model}] error/timeout:`,
+          error
+        );
+
+        if (attempt === 1) {
+          await wait(1500);
+          continue;
+        }
+
+        break;
       }
-
-      const text = extractGeminiText(data);
-
-      if (text) {
-        console.info(`[Gemini:${model}] berhasil.`);
-        return text;
-      }
-
-      console.warn(
-        `[Gemini:${model}] tidak menghasilkan teks respons.`
-      );
-    } catch (error) {
-      console.warn(
-        `[Gemini:${model}] error/timeout:`,
-        error
-      );
     }
   }
 
@@ -319,7 +396,9 @@ async function tryGemini(
 }
 
 /**
- * Provider Groq dan OpenRouter.
+ * Provider OpenAI-compatible.
+ * Fallback ini tetap memakai teks hasil ekstraksi.
+ * Gambar halaman PDF tidak dikirim ke Groq/OpenRouter.
  */
 async function tryOpenAiCompatible(params: {
   provider: "groq" | "openrouter";
@@ -328,6 +407,7 @@ async function tryOpenAiCompatible(params: {
   models: string[];
   input: MultiProviderInput;
   extraHeaders?: Record<string, string>;
+  timeoutMs: number;
 }): Promise<string | null> {
   if (!params.apiKey) {
     console.warn(
@@ -337,21 +417,22 @@ async function tryOpenAiCompatible(params: {
     return null;
   }
 
-  const {
-    prompt,
-    extractedText,
-    inlineFile,
-  } = params.input;
+  if ((params.input.inlineImages || []).length > 0) {
+    console.warn(
+      `[${params.provider}] fallback berjalan menggunakan teks hasil ekstraksi. Gambar halaman hanya dianalisis oleh Gemini.`
+    );
+  }
+
+  const { inlineFile } = params.input;
 
   const isImage = Boolean(
     inlineFile?.mimeType.startsWith("image/")
   );
 
-  // Groq dan OpenRouter tidak menerima PDF langsung
-  // melalui alur kompatibilitas OpenAI ini.
   if (
     inlineFile?.mimeType === "application/pdf" &&
-    (!extractedText || extractedText.trim().length < 20)
+    (!params.input.extractedText ||
+      params.input.extractedText.trim().length < 20)
   ) {
     console.warn(
       `[${params.provider}] dilewati karena PDF belum memiliki teks hasil ekstraksi.`
@@ -360,9 +441,7 @@ async function tryOpenAiCompatible(params: {
     return null;
   }
 
-  const textPrompt = extractedText
-    ? `${prompt}\n\nTeks Materi:\n${extractedText.slice(0, 14000)}`
-    : prompt;
+  const textPrompt = buildCompleteTextPrompt(params.input);
 
   const userContent: unknown =
     isImage && inlineFile
@@ -380,85 +459,103 @@ async function tryOpenAiCompatible(params: {
         ]
       : textPrompt;
 
-  for (const model of params.models) {
-    try {
-      console.info(
-        `[${params.provider}:${model}] memulai permintaan...`
-      );
-
-      const { response, body } = await fetchTextWithTimeout(
-        params.url,
-        {
-          method: "POST",
-          headers: {
-            "Content-Type": "application/json",
-            Authorization: `Bearer ${params.apiKey}`,
-            ...(params.extraHeaders || {}),
-          },
-          body: JSON.stringify({
-            model,
-            temperature: 0.25,
-            messages: [
-              {
-                role: "system",
-                content:
-                  "Kamu adalah asisten belajar SUMUHUN. Jawab selalu dalam format JSON valid yang rapi dan sesuai isi materi.",
-              },
-              {
-                role: "user",
-                content: userContent,
-              },
-            ],
-          }),
-        },
-        30000
-      );
-
-      if (!response.ok) {
-        console.warn(
-          `[${params.provider}:${model}] gagal (${response.status}):`,
-          body.slice(0, 500)
-        );
-
-        continue;
-      }
-
-      let data: {
-        choices?: Array<{
-          message?: {
-            content?: string;
-          };
-        }>;
-      };
-
+  for (const model of params.input.interactive ? params.models.slice(0,1) : params.models) {
+    for (let attempt = 1; attempt <= (params.input.interactive ? 1 : 2); attempt++) {
       try {
-        data = JSON.parse(body);
-      } catch {
-        console.warn(
-          `[${params.provider}:${model}] respons bukan JSON valid.`
-        );
-
-        continue;
-      }
-
-      const content = data?.choices?.[0]?.message?.content;
-
-      if (typeof content === "string" && content.trim()) {
         console.info(
-          `[${params.provider}:${model}] berhasil.`
+          `[${params.provider}:${model}] memulai permintaan (percobaan ${attempt}/2)...`
         );
 
-        return content.trim();
-      }
+        const { response, body } = await fetchTextWithTimeout(
+          params.url,
+          {
+            method: "POST",
+            headers: {
+              "Content-Type": "application/json",
+              Authorization: `Bearer ${params.apiKey}`,
+              ...(params.extraHeaders || {}),
+            },
+            body: JSON.stringify({
+              model,
+              temperature: 0.25,
+              messages: [
+                {
+                  role: "system",
+                  content:
+                    "Kamu adalah asisten belajar SUMUHUN. Jawab selalu dalam format JSON valid yang rapi dan sesuai seluruh isi materi.",
+                },
+                {
+                  role: "user",
+                  content: userContent,
+                },
+              ],
+            }),
+          },
+          params.input.interactive ? 11000 : params.timeoutMs
+        );
 
-      console.warn(
-        `[${params.provider}:${model}] respons tidak memiliki teks.`
-      );
-    } catch (error) {
-      console.warn(
-        `[${params.provider}:${model}] error/timeout:`,
-        error
-      );
+        if (!response.ok) {
+          console.warn(
+            `[${params.provider}:${model}] gagal (${response.status}):`,
+            body.slice(0, 500)
+          );
+
+          if (
+            isTemporaryHttpError(response.status) &&
+            attempt === 1
+          ) {
+            await wait(1500);
+            continue;
+          }
+
+          break;
+        }
+
+        let data: {
+          choices?: Array<{
+            message?: {
+              content?: string;
+            };
+          }>;
+        };
+
+        try {
+          data = JSON.parse(body);
+        } catch {
+          console.warn(
+            `[${params.provider}:${model}] respons bukan JSON valid.`
+          );
+          break;
+        }
+
+        const content = data?.choices?.[0]?.message?.content;
+
+        if (typeof content === "string" && content.trim()) {
+          console.info(
+            `[${params.provider}:${model}] berhasil.`
+          );
+
+          return content.trim();
+        }
+
+        console.warn(
+          `[${params.provider}:${model}] respons tidak memiliki teks.`
+        );
+
+        break;
+      } catch (error) {
+        console.warn(
+          `[${params.provider}:${model}] error/timeout:`,
+          error
+        );
+
+        if (attempt === 1) {
+          await wait(1500);
+          continue;
+        }
+
+        break;
+      }
     }
   }
 
@@ -470,17 +567,16 @@ async function tryOpenAiCompatible(params: {
 }
 
 /**
- * Sistem Multi-Provider AI SUMUHUN.
- *
- * Urutan:
- * 1. Gemini
- * 2. Groq
- * 3. OpenRouter
+ * Fungsi utama analisis multi-provider.
  */
 export async function runMultiProviderAnalysis(
   input: MultiProviderInput
 ): Promise<MultiProviderResult | null> {
-  // Provider 1: Gemini.
+  if(process.env.ALLOW_PAID_AI!=="true"||!input.actorId)return null;
+  return actor.run(input.actorId,()=>analyze(input));
+}
+async function analyze(input:MultiProviderInput):Promise<MultiProviderResult|null>{
+  // 1. Gemini multimodal
   const geminiText = await tryGemini(input);
 
   if (geminiText) {
@@ -494,7 +590,7 @@ export async function runMultiProviderAnalysis(
     "[MultiProvider] Gemini gagal. Beralih ke Groq..."
   );
 
-  // Provider 2: Groq.
+  // 2. Groq
   const groqKey = (
     process.env.GROQ_API_KEY || ""
   ).trim();
@@ -508,6 +604,7 @@ export async function runMultiProviderAnalysis(
       GROQ_FALLBACK_MODELS
     ),
     input,
+    timeoutMs: 90000,
   });
 
   if (groqText) {
@@ -521,7 +618,7 @@ export async function runMultiProviderAnalysis(
     "[MultiProvider] Groq gagal. Beralih ke OpenRouter..."
   );
 
-  // Provider 3: OpenRouter.
+  // 3. OpenRouter
   const openRouterKey = (
     process.env.OPENROUTER_API_KEY || ""
   ).trim();
@@ -535,6 +632,7 @@ export async function runMultiProviderAnalysis(
       OPENROUTER_FALLBACK_MODELS
     ),
     input,
+    timeoutMs: 120000,
     extraHeaders: {
       "X-Title": "SUMUHUN Learning Platform",
     },

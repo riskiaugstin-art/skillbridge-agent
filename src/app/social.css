@@ -1,0 +1,683 @@
+.gAccess {
+  display: grid;
+  gap: 8px;
+  justify-items: center;
+  margin-block: 14px;
+  font-weight: 800;
+}
+.gAccess > div {
+  width: 100%;
+  min-width: 0;
+}
+.gAccess small {
+  color: #495f78;
+}
+.suBrand {
+  display: flex;
+  align-items: center;
+  background: var(--blue);
+  border: var(--line);
+  border-radius: 20px;
+  gap: 4px;
+  padding: 9px;
+  justify-content: space-between;
+}
+.app-frame .suBrand .logo {
+  flex: 1;
+  padding: 2px 0;
+  min-width: 0;
+  font-size: clamp(1.03rem, 1.33vw, 1.38rem);
+  gap: 5px;
+  border: 0;
+  box-shadow: none;
+}
+.suBrand .logo img {
+  width: 1.88em;
+}
+.app-frame .suBell {
+  position: relative;
+  padding: 0;
+  flex: none;
+  width: 39px;
+  height: 39px;
+  min-height: 0;
+  border-radius: 50%;
+  background: var(--cream);
+  color: var(--ink);
+  box-shadow: 0 2px var(--ink);
+}
+.suBell b,
+.suTime i {
+  border-radius: 14px;
+  background: #c62038;
+  color: white;
+  font:
+    900 12px/1 "Nunito Variable",
+    sans-serif;
+  min-width: 20px;
+  padding: 4px;
+  display: inline-block;
+  text-align: center;
+}
+.suBell b {
+  position: absolute;
+  right: -4px;
+  top: -8px;
+  border: 1px solid var(--ink);
+}
+.app-frame dialog.inboxSheet,
+.app-frame dialog.socialSheet {
+  max-width: min(94vw, 540px);
+  width: 540px;
+}
+.inboxSheet .dialog-inner {
+  gap: 14px;
+}
+.inboxTools,
+.suFilter,
+.suChoices,
+.suHeading,
+.suPerson,
+.suThread header,
+.suRoster header,
+.suQuote,
+.suEmoji,
+.suReplies form,
+.suComposer form,
+.suBubble footer {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.inboxTools button:last-child {
+  margin-left: auto;
+}
+.inboxTools button[aria-pressed="true"],
+.suChoices button[aria-pressed="true"],
+.suFilter button[aria-pressed="true"] {
+  color: white;
+  background: var(--blue);
+}
+.noticeList,
+.suReplies,
+.suDirectory,
+.suPost,
+.suEmpty {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  min-width: 0;
+}
+.noticeList {
+  overflow-y: auto;
+  max-height: 57dvh;
+  padding-bottom: 4px;
+}
+.app-frame .noticeItem {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  text-align: left;
+  gap: 12px;
+  width: 100%;
+  padding: 14px 10px;
+  color: var(--ink);
+  font-weight: 650;
+  border: 1px solid #ced9e7;
+  background: white;
+  box-shadow: none;
+  min-height: auto;
+  flex: none;
+}
+.app-frame .noticeItem[data-fresh="true"] {
+  background: #e6f1ff;
+  border-color: #b3cbec;
+}
+.noticeItem b,
+.noticeItem span span,
+.noticeItem small,
+.suPerson small,
+.suThread header small,
+.suBubble blockquote b {
+  display: block;
+  overflow-wrap: anywhere;
+}
+.noticeItem small,
+.suPerson small,
+.suThread header small {
+  font-weight: 700;
+  color: #48617b;
+  font-size: 0.82rem;
+}
+.noticeItem i {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--blue);
+}
+.noticeIcon,
+.suAvatar {
+  background: #ffe28a;
+  color: #102347;
+  display: grid;
+  place-content: center;
+  border: 2px solid var(--ink);
+  border-radius: 50%;
+  width: 42px;
+  height: 42px;
+  font-weight: 1000;
+  flex: none;
+  font-size: 1rem;
+}
+.suAvatar[data-color="1"],
+.noticeItem.LOGIN .noticeIcon {
+  background: #a5ead8;
+}
+.suAvatar[data-color="2"],
+.noticeItem.LIKE .noticeIcon {
+  background: #ffc6c5;
+}
+.suAvatar[data-color="3"],
+.noticeItem.COMMENT .noticeIcon {
+  background: #abdbff;
+}
+.suFeedGrid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.75fr) minmax(310px, 1fr);
+  gap: var(--gap);
+  align-items: start;
+}
+.suHeading,
+.suQuote,
+.suRoster header {
+  justify-content: space-between;
+  flex-wrap: wrap;
+}
+.suDirectory h2 {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+.suDirectory .search,
+.suRoster .search {
+  max-width: none;
+  width: 100%;
+  min-width: 0;
+}
+.suDirectory {
+  max-height: 75dvh;
+  overflow: auto;
+}
+.suPerson {
+  gap: 9px;
+  min-width: 0;
+}
+.suPerson > span:nth-child(2),
+.suThread header > span:nth-child(3) {
+  min-width: 0;
+  flex: 1;
+}
+.suPerson b,
+.suPerson small,
+.suThread header b,
+.suQuote span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  display: block;
+}
+.suPerson .btn,
+.suPerson button,
+.suComposer button,
+.suThread header button,
+.suQuote button,
+.suBack {
+  padding: 8px;
+  min-height: 36px;
+}
+.suPerson b,
+.suThread header b {
+  font-weight: 1000;
+}
+.suTime {
+  display: grid;
+  text-align: right;
+  justify-items: end;
+  gap: 3px;
+}
+.suArt {
+  position: relative;
+  isolation: isolate;
+  border: var(--line);
+  border-radius: 18px;
+  padding: clamp(16px, 1.6vw, 28px);
+  min-height: 128px;
+  display: grid;
+  align-items: center;
+  overflow: hidden;
+  background: #aadeff;
+  color: #10274c;
+}
+.suArt > div {
+  width: 70%;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+  line-height: 1.42;
+}
+.suArt p {
+  margin: 4px 0 0;
+  font-weight: 750;
+}
+.suArt b {
+  font-family: "Lilita One", "Nunito Variable", sans-serif;
+  font-size: 1.47em;
+  font-weight: 400;
+}
+.suArt:before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: url("/rasi.svg") repeat;
+  background-size: 320px;
+  opacity: 0.32;
+  z-index: -2;
+}
+.suArt > svg.postArt {
+  position: absolute;
+  inset: auto 0 0 auto;
+  width: 35%;
+  height: 100%;
+  max-height: 190px;
+  z-index: -1;
+  pointer-events: none;
+}
+.suArt[data-art="spark"] {
+  background: #ffd680;
+  color: #632512;
+}
+.suArt[data-art="prize"] {
+  background: #92e6d7;
+  color: #073d45;
+}
+.suArt[data-art="launch"] {
+  background: linear-gradient(110deg, #162969, #474bbc);
+  color: #fff;
+}
+.suArt[data-art="launch"] h2,
+.suIntro .suArt h2 {
+  color: inherit;
+  line-height: 1.14;
+}
+.suEmpty .suArt,
+.suIntro .suArt {
+  min-height: 225px;
+}
+.suEmpty .suArt > div {
+  width: 65%;
+  max-width: 400px;
+}
+.suChoices,
+.suEmoji {
+  flex-wrap: wrap;
+  gap: 7px;
+}
+.suChoices button,
+.suFilter button {
+  font-size: 0.83rem;
+  padding: 7px 11px;
+}
+.suPost .row button {
+  font-size: 0.91em;
+  padding: 9px 12px;
+}
+.suPost button.isLiked {
+  background: #ffe7e4;
+  color: #ba1a31;
+}
+.suReplies {
+  border-top: 1px solid #b0c3d5;
+  padding-top: 13px;
+}
+.suReplies input,
+.suComposer textarea {
+  flex: 1;
+  min-width: 0;
+}
+.suComment {
+  display: flex;
+  gap: 9px;
+  align-items: start;
+  font-size: 0.94em;
+  overflow-wrap: anywhere;
+}
+.suComment > div {
+  background: #e9f3ff;
+  border-radius: 4px 16px 16px;
+  padding: 10px 14px;
+}
+.suComment .suAvatar {
+  width: 35px;
+  height: 35px;
+  font-size: 14px;
+}
+.suMessenger {
+  display: grid;
+  grid-template-columns: clamp(260px, 25vw, 365px) minmax(0, 1fr);
+  height: calc(100dvh - 2 * clamp(17px, 2.25vw, 38px) - var(--gap) - 51px);
+  min-height: 415px;
+  border: var(--line);
+  border-radius: 21px;
+  box-shadow: 0 4px var(--ink);
+  overflow: hidden;
+  background: var(--cream);
+}
+.suRoster,
+.suThread {
+  min-height: 0;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+.suRoster {
+  gap: 16px;
+  padding: 18px 15px;
+  border-right: var(--line);
+}
+.suRoster h1 {
+  font-size: 1.95rem;
+}
+.suContactList,
+.suStream {
+  overflow-y: auto;
+  min-height: 0;
+  flex: 1;
+  overscroll-behavior: contain;
+}
+.suRoster .suPerson {
+  padding: 13px 9px;
+  border-radius: 14px;
+  text-decoration: none;
+  color: var(--ink);
+  border: 2px solid transparent;
+  margin-bottom: 5px;
+}
+.suRoster .suPerson:hover {
+  background: #ecf5ff;
+}
+.suRoster .suPerson[aria-current] {
+  background: #ffedb1;
+  border: var(--line);
+}
+.suIntro,
+.suStream {
+  background: #e4f1fe url("/angkasa.svg") center/490px;
+}
+.suIntro,
+.suStart {
+  display: grid;
+  justify-items: center;
+  align-content: center;
+  gap: 15px;
+  padding: 22px;
+  min-width: 0;
+}
+.suIntro .suArt,
+.suStart .suArt {
+  width: min(100%, 530px);
+  box-shadow: 0 4px var(--ink);
+  background-color: var(--cream);
+}
+.suThread header {
+  padding: 12px 17px;
+  min-width: 0;
+  border-bottom: var(--line);
+}
+.suThread .suBack {
+  display: none;
+}
+.suStream {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 20px;
+  scroll-padding: 18px;
+}
+.suStream > * {
+  flex: none;
+}
+.suStart {
+  margin: auto;
+  width: min(100%, 510px);
+}
+.suBubble {
+  width: fit-content;
+  max-width: min(82%, 550px);
+  background: white;
+  align-self: flex-start;
+  border: var(--line);
+  border-radius: 17px 17px 17px 4px;
+  box-shadow: 0 2px #10233c;
+  padding: 10px 13px 4px;
+  min-width: 116px;
+  overflow-wrap: anywhere;
+}
+.suBubble.out {
+  align-self: flex-end;
+  border-radius: 17px 17px 4px 17px;
+  background: #bbefde;
+}
+.suBubble > p {
+  white-space: pre-wrap;
+  font-weight: 700;
+  line-height: 1.45;
+}
+.suBubble:has(.suArt) {
+  width: min(85%, 420px);
+  padding: 5px;
+}
+.suBubble .suArt {
+  min-height: 110px;
+}
+.suBubble footer {
+  justify-content: flex-end;
+  color: #27516a;
+  font-size: 0.81em;
+  font-weight: 800;
+  gap: 5px;
+}
+.suBubble footer button,
+.suEmoji button {
+  min-height: 30px;
+  padding: 5px;
+  border: 0;
+  box-shadow: none;
+  background: transparent;
+}
+.suBubble footer button:hover,
+.suEmoji button:hover {
+  background: #ffedac;
+}
+.suBubble blockquote,
+.suQuote {
+  border-left: 3px solid #066b69;
+  border-radius: 4px;
+  background: #f1f8ff;
+  color: #254765;
+  padding: 6px 10px;
+  font-size: 0.86em;
+  max-height: 78px;
+  overflow: auto;
+  margin-bottom: 7px;
+}
+.suQuote {
+  flex-wrap: nowrap;
+}
+.suComposer {
+  padding: 13px 16px 16px;
+  border-top: var(--line);
+}
+.suComposer textarea {
+  resize: none;
+  min-height: 45px;
+  max-height: 95px;
+  field-sizing: content;
+  padding: 10px 13px;
+  font-size: 16px;
+  line-height: 1.4;
+}
+.suComposer button {
+  min-height: 40px;
+}
+.suEmoji,
+.suComposer .suChoices,
+.suDraftCard {
+  margin-bottom: 10px;
+}
+.suDraftCard {
+  display: flex;
+  gap: 8px;
+  align-items: start;
+}
+.suDraftCard .suArt {
+  flex: 1;
+  min-height: 85px;
+  max-height: 110px;
+  overflow: auto;
+  font-size: 0.9rem;
+  padding: 8px 14px;
+}
+.suEmoji button {
+  font-size: 1.3em;
+}
+@media (max-width: 1100px) {
+  .suFeedGrid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .suBrand {
+    padding: 8px 6px;
+  }
+  .app-frame .suBrand .logo {
+    font-size: 1rem;
+  }
+  .suDirectory {
+    max-height: 450px;
+  }
+}
+@media (max-width: 900px) {
+  .app-frame aside {
+    gap: 6px;
+  }
+  .suBrand {
+    padding-right:6px;
+    gap: 8px;
+    background:transparent;
+    border:0;
+    padding:0 6px 0 0;
+  }
+  .app-frame .suBrand .logo {
+    border: var(--line);
+    padding: 6px 10px;
+    font-size: 1.05rem;
+  }
+  .suMessenger {
+    height: calc(100dvh - 225px);
+    grid-template-columns: 240px minmax(0, 1fr);
+  }
+}
+@media (max-width: 690px) {
+  .suMessenger {
+    grid-template-columns: 1fr;
+    min-height: 350px;
+    height: calc(100dvh - 230px);
+  }
+  .suMessenger:not(.selected) .suIntro,
+  .suMessenger.selected .suRoster {
+    display: none;
+  }
+  .suThread .suBack {
+    display: inline-flex;
+  }
+  .suThread header,
+  .suComposer {
+    padding: 10px;
+  }
+  .suStream {
+    padding: 12px;
+  }
+  .suStart {
+    padding: 2px;
+    gap: 10px;
+  }
+  .suStart button {
+    font-size: 14px;
+  }
+  .suThread header .suAvatar,
+  .suPerson .suAvatar {
+    height: 35px;
+    width: 35px;
+    font-size: 14px;
+  }
+  .suArt {
+    font-size: 0.9rem;
+    min-height: 115px;
+    padding: 13px;
+  }
+  .suIntro .suArt,
+  .suEmpty .suArt {
+    min-height: 170px;
+  }
+  .suBubble {
+    max-width: 90%;
+  }
+  .suBubble:has(.suArt) {
+    width: 95%;
+    max-width: 95%;
+  }
+  .app-frame .suBell {
+    width: 36px;
+    height: 36px;
+  }
+  .suBrand .logo img {
+    width: 1.6em;
+  }
+  .suComposer .suChoices {
+    gap: 5px;
+  }
+  .suChoices button {
+    font-size: 0.8em;
+    padding: 6px 7px;
+  }
+  .suHeading h1 {
+    font-size: 1.65rem;
+  }
+  .suHeading .row {
+    gap: 6px;
+  }
+  .suPost .row button,
+  .suHeading .btn,
+  .suHeading button {
+    font-size: 0.86em;
+    padding: 7px;
+  }
+  .inboxTools {
+    gap: 6px;
+  }
+  .inboxTools button {
+    font-size: 13px;
+    padding: 8px;
+  }
+}
+@media (max-width: 385px) {
+  .app-frame .suBrand .logo {
+    font-size: 0.88rem;
+    padding: 7px 6px;
+  }
+  .suBrand {
+    gap: 5px;
+  }
+  .app-frame .side-user {
+    max-width: 74px;
+  }
+  .suTime small {
+    font-size: 11px;
+  }
+}

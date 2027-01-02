@@ -39,3 +39,19 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+/models/
+
+*.backup.ts
+/tmp/
+/docs/catatan-codex/
+
+*.sqlite*
+*.key
+*.p12
+*.pfx
+*.dump
+*.cms
+
+*.seed
+*.dpapi

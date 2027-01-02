@@ -1,0 +1,32 @@
+.jury{width:min(1040px,94%);margin:auto;padding:16px 0 46px;color:#122844;font:700 16px/1.5 Nunito,system-ui,sans-serif}
+.jury header,.jury header a,.jury .jh,.jury h2,.jury .jtime,.jury button,.jury .ja{display:flex;align-items:center;gap:10px}
+.jury header,.jury .jh,.jury .jtime{justify-content:space-between}
+.jury header a{color:#063f89;text-decoration:none;font-weight:950}
+.jury .jh,.jury article{border:2px solid #132744;border-radius:21px;box-shadow:0 4px #132744;padding:clamp(16px,2.1vw,28px);margin:16px 0 0}
+.jury .jh{background:linear-gradient(115deg,#043575,#1160cb);color:white;overflow:hidden;padding-block:14px}
+.jury .jh b{color:#ffda47;letter-spacing:2px;font-size:13px}
+.jury h1,.jury h2,.jury p{margin:0;line-height:1.35}
+.jury h1{font-weight:1000;font-size:clamp(22px,3.3vw,37px);letter-spacing:-.7px;margin-block:4px}
+.jury h2{font-size:22px;font-weight:950}
+.jury h2 svg{color:#0755b8}
+.jury .jg{display:grid;grid-template-columns:4fr 6fr;gap:18px;align-items:start}
+.jury article{background:#fffdf4;display:grid;gap:14px;min-width:0}
+.jury .jstat{display:grid;grid-template-columns:1fr auto;font-size:15px;gap:4px}
+.jury .jstat div{grid-column:1/-1;background:#dee9f8;border-radius:18px;height:10px}
+.jury .jstat i{display:block;height:100%;background:#087b73;border-radius:18px}
+.jury .jtime,.jury .jcard,.jury .jlog{padding:12px 14px;border-radius:13px;background:#e6f1ff;color:#123c72}
+.jury .jtime{font-size:14px;flex-wrap:wrap}
+.jury .jcard{border:2px solid #0e7368;background:#e5faf0;color:#14564e}
+.jury .jcard h2{margin:4px 0}
+.jury .jlog{font-size:15px;line-height:1.6}
+.jury .added,.jury .jok{background:#ffe681;color:#192c40}
+.jury .jok{padding:6px 12px;border-radius:8px}
+.jury small{font-size:13px;color:#455a74}
+.jury button{background:white;color:#122844;border:2px solid #132744;border-radius:14px;box-shadow:0 3px #132744;padding:12px 16px;min-height:45px;height:auto;width:100%;font:inherit;text-align:left;cursor:pointer;justify-content:center}
+.jury button.jgoal{justify-content:space-between}
+.jury button[aria-pressed=true]{background:#0751a9;color:white}
+.jury button.jgo{background:#ffd337;font-weight:950}
+.jury button svg{flex:none;width:20px}
+.jury button:disabled{cursor:default}
+.jury button:focus-visible{outline:3px solid #ea8311;outline-offset:3px}
+@media(max-width:700px){.jury .jg{grid-template-columns:minmax(0,1fr);gap:0}.jury .jh img{width:74px;height:86px}.jury .jh b{font-size:11px}.jury header a{font-size:13px}.jury article{gap:12px}.jury .ja button{padding:10px 5px}.jury .ja{gap:7px}.jury .jtime{padding:7px}.jury .jg article:first-child{gap:8px}.jury h2{font-size:19px}}

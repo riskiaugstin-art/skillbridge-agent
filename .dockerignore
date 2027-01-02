@@ -1,0 +1,15 @@
+*
+!package*.json
+!next.config.ts
+!tsconfig.json
+!next-env.d.ts
+!prisma.config.ts
+!prisma/
+!prisma/**
+!public/
+!public/**
+!src/
+!src/**
+!*.traineddata
+**/*.backup.ts
+**/.env*

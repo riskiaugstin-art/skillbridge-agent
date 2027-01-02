@@ -1,0 +1,234 @@
+.app-frame .peerGrid {
+  container-type: inline-size;
+  align-items: stretch;
+}
+.app-frame .peerGrid .identity,
+.app-frame .peerGrid .grade,
+.app-frame .peerGrid .infoStats {
+  min-width: 0;
+  padding: clamp(17px, 2vw, 28px);
+  overflow-wrap: anywhere;
+}
+.app-frame .peerGrid .identity {
+  gap: 21px;
+}
+.peerNav span,
+.peerWeek,
+.peerGrid .quick > span,
+.peerActions,
+.peerLink,
+.peerGrid .peerDetail {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.app-frame .peerNav span {
+  color: #105c57;
+  font-weight: 900;
+}
+.peerGrid .identityPhoto {
+  margin-top: -12px;
+  gap: 12px;
+}
+.peerGrid .identityPhoto h1 {
+  overflow-wrap: anywhere;
+  min-width: 0;
+}
+.peerPortrait {
+  position: relative;
+}
+.peerPortrait .photo {
+  background: #ffe893;
+}
+.peerPortrait svg {
+  position: absolute;
+  fill: #ffd329;
+  color: var(--ink);
+  z-index: 1;
+  left: -17px;
+  top: 8px;
+  transform: rotate(-15deg);
+}
+.peerPortrait svg:last-child {
+  left: auto;
+  right: -13px;
+  top: 72%;
+  transform: rotate(18deg);
+}
+.app-frame .peerGrid .numbers > :is(span, button) {
+  background: var(--cream);
+  border: var(--line);
+  border-radius: 12px;
+  font-size: 0.83em;
+  font-weight: 900;
+  text-align: center;
+  color: var(--ink);
+  min-width: 0;
+  padding: 12px 2px;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+  display: grid;
+  align-content: center;
+  gap: 3px;
+  box-shadow: none;
+}
+.app-frame .peerGrid .numbers button:hover {
+  background: #ffec9b;
+  transform: translateY(-2px);
+}
+.peerGrid .quick > span {
+  font-size: 1.15em;
+  justify-content: center;
+  font-weight: 1000;
+}
+.app-frame .peerGrid .peerDetail {
+  background: none;
+  color: white;
+  border: 0;
+  box-shadow: none;
+  padding: 4px;
+  font-size: 0.85em;
+}
+.app-frame .peerGrid .peerDetail:hover {
+  text-decoration: underline;
+  color: #ffe279;
+}
+.peerGrid .crest {
+  padding: 14px 0;
+}
+.peerActions {
+  flex-wrap: wrap;
+}
+.app-frame .peerActions > :is(a, button) {
+  flex: auto;
+  font-size: 0.91em;
+  padding: 10px 12px;
+  white-space: nowrap;
+}
+.peerActions svg {
+  width: 18px;
+  height: 18px;
+}
+.peerWeek {
+  font-size: 0.84em;
+  flex-wrap: wrap;
+}
+.peerWeek > div {
+  flex: 1;
+  display: flex;
+  gap: 4px;
+  min-width: 96px;
+  max-width: 200px;
+  margin-left: auto;
+}
+.peerWeek i {
+  flex: 1;
+  height: 10px;
+  border-radius: 4px;
+  background: #074f50;
+}
+.peerWeek .lit {
+  background: #ffd329;
+}
+.app-frame .peerLink {
+  background: #e6f2ff;
+  color: var(--ink);
+  text-decoration: none;
+  border: var(--line);
+  border-radius: 14px;
+  padding: 13px 16px;
+  gap: 12px;
+}
+.peerLink > span:not(.photo) {
+  flex: 1;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.peerLink small {
+  display: block;
+}
+.app-frame .peerLink:hover {
+  background: #fff1ac;
+}
+.peerStories {
+  scroll-margin: 18px;
+  min-width: 0;
+}
+.peerStories .sharedLessons {
+  padding: 0;
+}
+@container (max-width:920px) {
+  .app-frame .peerGrid .numbers {
+    gap: 5px;
+  }
+  .app-frame .peerGrid .numbers > :is(span, button) {
+    font-size: 13px;
+  }
+  .app-frame .peerGrid .numbers b {
+    font-size: 21px;
+  }
+  .app-frame .peerGrid .identity .numbers {
+    padding: 6px;
+  }
+  .app-frame .peerGrid .quick > span {
+    font-size: 1em;
+    gap: 4px;
+  }
+  .app-frame .peerGrid .identityPhoto {
+    margin-top: 4px;
+  }
+}
+@media (max-width: 960px) {
+  .app-frame .peerGrid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+@media (max-width: 480px) {
+  .app-frame .peerGrid .identity,
+  .app-frame .peerGrid .infoStats,
+  .app-frame .peerGrid .grade {
+    padding: 14px;
+  }
+  .app-frame .peerGrid .numbers > :is(span, button) {
+    font-size: 11px;
+  }
+  .app-frame .peerGrid .numbers b {
+    font-size: 18px;
+  }
+  .app-frame .peerGrid .quick {
+    padding: 10px 3px;
+    grid-template-columns: 1.2fr 0.8fr 1fr;
+  }
+  .app-frame .peerGrid .quick > span {
+    font-size: 0.9em;
+  }
+  .app-frame .peerGrid .crest {
+    gap: 12px;
+  }
+  .app-frame .peerGrid .crest .rank {
+    width: 74px !important;
+    height: 74px !important;
+    flex-shrink: 0;
+  }
+  .app-frame .peerGrid .crest h3 {
+    font-size: 1.22em;
+  }
+  .app-frame .peerGrid .peerActions > :is(a, button) {
+    padding: 9px;
+    font-size: 0.86em;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .peerPortrait svg {
+    animation: peerShine 3.2s ease-in-out infinite alternate;
+  }
+  .peerPortrait svg:last-child {
+    animation-delay: -2s;
+  }
+}
+@keyframes peerShine {
+  to {
+    translate: 0 -6px;
+    rotate: 20deg;
+  }
+}

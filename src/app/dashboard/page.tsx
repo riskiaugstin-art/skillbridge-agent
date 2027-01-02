@@ -1,134 +1,29 @@
-// src/app/dashboard/page.tsx
 import { Suspense } from "react";
-import { redirect } from "next/navigation";
 import { connection } from "next/server";
-import { ApprovalStatus } from "@prisma/client";
-import { db } from "@/lib/db";
-import { getSessionUserId } from "@/lib/auth/session";
-import {
-  SumuhunDashboard,
-  type PendingGateItem,
-  type RecentRunItem,
-} from "@/components/agent/SumuhunDashboard";
+import { redirect } from "next/navigation";
+import { getSession } from "@/lib/auth/session";
+import { home } from "@/lib/study/campus";
+import Campus from "@/components/campus/Campus";
 
-function getCurrentPeriodKey(): string {
-  const now = new Date();
-  return `${now.getUTCFullYear()}-${String(now.getUTCMonth() + 1).padStart(2, "0")}`;
-}
-
-async function DashboardDataLoader() {
+async function StudentDashboard() {
   await connection();
-
-  const sessionUserId = await getSessionUserId();
-  if (!sessionUserId) {
-    redirect("/auth?mode=login");
-  }
-
-  const periodKey = getCurrentPeriodKey();
-
-  const [user, roadmap, quota, pendingGatesRaw, recentRunsRaw] =
-    await Promise.all([
-      db.user.findUnique({
-        where: { id: sessionUserId },
-        select: { id: true, displayName: true, username: true, email: true },
-      }),
-      db.roadmap.findFirst({
-        where: { userId: sessionUserId },
-        orderBy: { createdAt: "desc" },
-        select: {
-          id: true,
-          title: true,
-          targetRole: true,
-          weeklyHoursTarget: true,
-        },
-      }),
-      db.usageQuota.findUnique({
-        where: { userId_periodKey: { userId: sessionUserId, periodKey } },
-        select: { agentRunsUsed: true },
-      }),
-      db.agentApprovalGate.findMany({
-        where: { userId: sessionUserId, status: ApprovalStatus.PENDING },
-        orderBy: { createdAt: "desc" },
-        select: {
-          id: true,
-          agentRunId: true,
-          actionType: true,
-          impactSummary: true,
-          payloadJson: true,
-          createdAt: true,
-        },
-      }),
-      db.agentRun.findMany({
-        where: { userId: sessionUserId },
-        orderBy: { createdAt: "desc" },
-        take: 5,
-        select: {
-          id: true,
-          goalPrompt: true,
-          status: true,
-          finalSummary: true,
-          createdAt: true,
-        },
-      }),
-    ]);
-
-  if (!user) {
-    redirect("/auth?mode=login");
-  }
-
-  const initialPendingGates: PendingGateItem[] = pendingGatesRaw.map((g) => {
-    const payload = (g.payloadJson ?? {}) as { proposedWeeklyHours?: number };
-    return {
-      id: g.id,
-      agentRunId: g.agentRunId,
-      actionType: g.actionType,
-      impactSummary: g.impactSummary,
-      proposedWeeklyHours:
-        typeof payload.proposedWeeklyHours === "number"
-          ? payload.proposedWeeklyHours
-          : undefined,
-      createdAt: g.createdAt.toISOString(),
-    };
-  });
-
-  const initialRecentRuns: RecentRunItem[] = recentRunsRaw.map((r) => ({
-    id: r.id,
-    goalPrompt: r.goalPrompt,
-    status: r.status,
-    summary: r.finalSummary ?? "Eksekusi tercatat di database.",
-    createdAt: r.createdAt.toISOString(),
-  }));
-
-  const resolvedName = user.displayName || user.username || "Pengguna SUMUHUN";
-
-  return (
-    <SumuhunDashboard
-      userId={user.id}
-      userName={resolvedName}
-      userEmail={user.email}
-      isLoggedIn={true}
-      roadmapId={roadmap?.id}
-      initialWeeklyHours={roadmap?.weeklyHoursTarget ?? 10}
-      roadmapTitle={roadmap?.title ?? "Roadmap Belajar SUMUHUN"}
-      targetRole={roadmap?.targetRole ?? "Full-Stack Developer"}
-      initialRunsUsed={quota?.agentRunsUsed ?? 0}
-      maxRunsPerPeriod={20}
-      initialPendingGates={initialPendingGates}
-      initialRecentRuns={initialRecentRuns}
-    />
-  );
+  const session = await getSession(true);
+  const id = session?.userId;
+  if (!id) redirect("/auth");
+  return <>{session.role==="ADMIN" && <a href="/dashboard/admin" style={{display:"block",textAlign:"center",padding:12,background:"#ffd334",color:"#142642"}}>Keamanan admin →</a>}<Campus key={id} initial={await home(id,true)} /></>;
 }
 
 export default function DashboardPage() {
   return (
     <Suspense
       fallback={
-        <div className="flex min-h-screen items-center justify-center bg-[#F8FAFC] text-sm font-medium text-slate-600">
-          Memuat dashboard SUMUHUN...
-        </div>
+        <main role="status" style={{minHeight:"100dvh",background:"#fff4f1 url(/angkasa.svg)",color:"#123452",display:"grid",placeContent:"center",textAlign:"center",gap:16}}>
+          <img alt="" width="96" height="96" style={{margin:"auto"}} src="/maskot.svg"/>
+          <strong>Menyiapkan ruang belajarmu…</strong>
+        </main>
       }
     >
-      <DashboardDataLoader />
+      <StudentDashboard />
     </Suspense>
   );
 }

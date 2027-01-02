@@ -1,200 +1,58 @@
-import { NextResponse } from "next/server";
-import { ApprovalStatus, Prisma } from "@prisma/client";
-import { db } from "@/lib/db";
+import { guardWrite } from "@/lib/security/request";
 import { getSessionUserId } from "@/lib/auth/session";
+import { db } from "@/lib/db";
+import { library } from "@/lib/study/campus";
+import { weekInfo,weekdays } from "@/lib/agent/planner";
+import { z } from "zod";
 
-function extractProposedHours(
-  payloadJson: Prisma.JsonValue | null,
-  impactSummary: string
-): number | null {
-  if (
-    payloadJson &&
-    typeof payloadJson === "object" &&
-    !Array.isArray(payloadJson)
-  ) {
-    const raw = (payloadJson as Record<string, unknown>).proposedWeeklyHours;
-    if (typeof raw === "number" && Number.isFinite(raw)) {
-      return raw;
-    }
+const payload=z.union([
+ z.object({roadmapId:z.string(),previousWeeklyHours:z.number().int(),proposedWeeklyHours:z.number().int().min(1).max(60)}),
+ z.object({roadmapId:z.string(),slot:z.string(),title:z.string(),version:z.number().int().nonnegative(),session:z.object({id:z.string(),point:z.number().int().nonnegative(),time:z.literal("19:00"),day:z.string(),done:z.literal(false),minutes:z.number().int().min(5).max(60)})})
+]);
+const fail=(error:string,status:number)=>Response.json({error},{status});
+export async function POST(req:Request,ctx:{params:Promise<{id:string}>}){
+  const blocked = guardWrite(req,"auth");
+  if(blocked)return blocked;
+  const userId=await getSessionUserId(true);
+  if(!userId)return fail("Masuk untuk memutuskan.",401);
+  const {id}=await ctx.params;
+  const decision=(await req.json().catch(()=>null))?.decision;
+  if(decision!=="APPROVED"&&decision!=="REJECTED")return fail("Periksa keputusan.",400);
+  const gate=await db.agentApprovalGate.findFirst({where:{userId,id}});
+  if(!gate)return fail("Usulan tidak ditemukan.",404);
+  const approve=decision==="APPROVED";
+  const plan=payload.safeParse(gate.payloadJson).data;
+  if(approve&&plan&&"session" in plan){
+    const doc=(await library(userId,[plan.session.id]))[0];
+    if(doc?.status!=="READY"||doc.points[plan.session.point]?.title!==plan.title)return fail("Materi berubah. Tolak dan buat usulan baru.",409);
   }
-
-  const match = impactSummary.match(/menjadi\s+(\d{1,3})\s*jam/i);
-  if (match) {
-    const parsed = Number(match[1]);
-    if (Number.isFinite(parsed)) return parsed;
-  }
-
-  return null;
-}
-
-export async function POST(
-  req: Request,
-  context: { params: Promise<{ id: string }> }
-) {
-  try {
-    const sessionUserId = await getSessionUserId();
-    if (!sessionUserId) {
-      return NextResponse.json(
-        { error: "Sesi login tidak ditemukan. Silakan login terlebih dahulu." },
-        { status: 401 }
-      );
-    }
-
-    const { id: gateId } = await context.params;
-    if (!gateId || !gateId.trim()) {
-      return NextResponse.json(
-        { error: "ID persetujuan tidak valid." },
-        { status: 400 }
-      );
-    }
-
-    const body = await req.json().catch(() => ({}));
-    const decision =
-      body.decision === "APPROVED" || body.decision === "REJECTED"
-        ? body.decision
-        : null;
-
-    if (!decision) {
-      return NextResponse.json(
-        { error: "Keputusan harus berupa APPROVED atau REJECTED." },
-        { status: 400 }
-      );
-    }
-
-    const outcome = await db.$transaction(async (tx) => {
-      const gate = await tx.agentApprovalGate.findFirst({
-        where: {
-          id: gateId.trim(),
-          userId: sessionUserId,
-        },
-        select: {
-          id: true,
-          userId: true,
-          agentRunId: true,
-          status: true,
-          impactSummary: true,
-          payloadJson: true,
-        },
-      });
-
-      if (!gate) {
-        return { kind: "NOT_FOUND" as const };
-      }
-
-      if (gate.status !== ApprovalStatus.PENDING) {
-        return {
-          kind: "ALREADY_RESOLVED" as const,
-          currentStatus: gate.status,
-        };
-      }
-
-      const nextGateStatus =
-        decision === "APPROVED"
-          ? ApprovalStatus.APPROVED
-          : ApprovalStatus.REJECTED;
-      const nextRunStatus = decision === "APPROVED" ? "COMPLETED" : "CANCELED";
-
-      await tx.agentApprovalGate.update({
-        where: { id: gate.id },
-        data: {
-          status: nextGateStatus,
-          resolvedAt: new Date(),
-        },
-      });
-
-      await tx.agentRun.update({
-        where: { id: gate.agentRunId },
-        data: {
-          status: nextRunStatus,
-          finalSummary:
-            decision === "APPROVED"
-              ? `${gate.impactSummary} (Disetujui oleh pengguna).`
-              : `${gate.impactSummary} (Ditolak oleh pengguna).`,
-        },
-      });
-
-      let updatedWeeklyHours: number | undefined;
-
-      if (decision === "APPROVED") {
-        const proposedHours = extractProposedHours(
-          gate.payloadJson,
-          gate.impactSummary
-        );
-
-        const payloadObj =
-          gate.payloadJson &&
-          typeof gate.payloadJson === "object" &&
-          !Array.isArray(gate.payloadJson)
-            ? (gate.payloadJson as Record<string, unknown>)
-            : null;
-        const targetRoadmapId =
-          payloadObj && typeof payloadObj.roadmapId === "string"
-            ? payloadObj.roadmapId
-            : undefined;
-
-        const targetRoadmap = targetRoadmapId
-          ? await tx.roadmap.findFirst({
-              where: { id: targetRoadmapId, userId: sessionUserId },
-              select: { id: true, weeklyHoursTarget: true },
-            })
-          : await tx.roadmap.findFirst({
-              where: { userId: sessionUserId },
-              orderBy: { createdAt: "desc" },
-              select: { id: true, weeklyHoursTarget: true },
-            });
-
-        if (
-          targetRoadmap &&
-          typeof proposedHours === "number" &&
-          proposedHours >= 1 &&
-          proposedHours <= 60
-        ) {
-          const updatedRoadmap = await tx.roadmap.update({
-            where: { id: targetRoadmap.id },
-            data: { weeklyHoursTarget: proposedHours },
-            select: { weeklyHoursTarget: true },
-          });
-          updatedWeeklyHours = updatedRoadmap.weeklyHoursTarget;
-        } else if (targetRoadmap) {
-          updatedWeeklyHours = targetRoadmap.weeklyHoursTarget;
+  try{
+    const result=await db.$transaction(async tx=>{
+      const claimed=await tx.agentApprovalGate.updateMany({where:{id,userId,status:"PENDING",...(approve?{expiresAt:{gt:new Date()}}:{})},data:{status:decision,resolvedAt:new Date()}});
+      if(!claimed.count)throw Error("stale");
+      let weeklyHoursTarget:number|undefined;
+      if(approve){
+        if(!plan||gate.roadmapId&&plan.roadmapId!==gate.roadmapId)throw Error("stale");
+        if("session" in plan){
+          const {session,version,slot}=plan;
+          const week=weekInfo();
+          if(slot!==week.slot||weekdays.indexOf(session.day)<week.first)throw Error("stale");
+          const doc=await tx.studyDocument.findFirst({where:{id:session.id,userId,status:"READY",deletedAt:null},select:{id:true}});
+          const old=await tx.learningData.findFirst({where:{userId,slot}});
+          const rows=old?.data??[];
+          if(!doc||!Array.isArray(rows)||(old?.version??0)!==version||rows.length>=7||rows.some(v=>v&&typeof v==="object"&&"day" in v&&v.day===session.day))throw Error("stale");
+          const data=[...rows,session];
+          const change=version?await tx.learningData.updateMany({where:{userId,slot,version},data:{data,version:{increment:1}}}):await tx.learningData.createMany({data:[{userId,slot,data}],skipDuplicates:true});
+          if(change.count!==1)throw Error("stale");
+        }else{
+          weeklyHoursTarget=plan.proposedWeeklyHours;
+          const change=await tx.roadmap.updateMany({where:{id:plan.roadmapId,userId,weeklyHoursTarget:plan.previousWeeklyHours},data:{weeklyHoursTarget}});
+          if(!change.count)throw Error("stale");
         }
       }
-
-      return {
-        kind: "OK" as const,
-        status: decision,
-        weeklyHoursTarget: updatedWeeklyHours,
-      };
+      await tx.agentRun.update({where:{id:gate.agentRunId,userId},data:{status:approve?"COMPLETED":"CANCELED",completedAt:new Date(),finalSummary:gate.impactSummary+(approve?" Disetujui dan tersimpan.":" Ditolak. Jadwal tetap."),toolCalls:{create:{toolName:approve?"Simpan perubahan":"Batalkan usulan",argumentsJson:{decision},resultJson:{saved:approve}}}}});
+      return {status:decision,weeklyHoursTarget,summary:approve?"Tersimpan. Buka Jadwal untuk melihat hasilnya.":"Ditolak. Jadwal tetap."};
     });
-
-    if (outcome.kind === "NOT_FOUND") {
-      return NextResponse.json(
-        { error: "Permintaan persetujuan tidak ditemukan." },
-        { status: 404 }
-      );
-    }
-
-    if (outcome.kind === "ALREADY_RESOLVED") {
-      return NextResponse.json(
-        {
-          error: `Permintaan persetujuan ini sudah diproses (${outcome.currentStatus}).`,
-        },
-        { status: 409 }
-      );
-    }
-
-    return NextResponse.json(
-      {
-        status: outcome.status,
-        weeklyHoursTarget: outcome.weeklyHoursTarget,
-      },
-      { status: 200 }
-    );
-  } catch (err) {
-    console.error("POST /api/agent/approvals/[id]/decision error:", err);
-    return NextResponse.json(
-      { error: "Gagal memproses keputusan persetujuan." },
-      { status: 500 }
-    );
-  }
+    return Response.json(result);
+  }catch(e){return e instanceof Error&&e.message==="stale"?fail("Usulan kedaluwarsa, telah diproses, atau jadwal berubah. Perbarui dan ajukan ulang.",409):fail("Keputusan gagal disimpan.",503)}
 }

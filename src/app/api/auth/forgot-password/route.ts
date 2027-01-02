@@ -1,3 +1,4 @@
+import { guardWrite } from "@/lib/security/request";
 
 import { NextResponse } from "next/server";
 import { db } from "@/lib/db";
@@ -6,9 +7,11 @@ import {
   hashOtpCode,
 } from "@/lib/auth/session";
 import { sendSixDigitCodeEmail } from "@/lib/auth/mailer";
-import { getClientIp, checkRateLimit } from "@/lib/rate-limit";
+import { getClientIp, checkRateLimit } from "@/lib/auth/rate-limit";
 
 export async function POST(req: Request) {
+  const blocked = guardWrite(req, "auth");
+  if (blocked) return blocked;
   try {
     const body = await req.json();
     const email = String(body.email ?? "").trim().toLowerCase();
@@ -67,7 +70,7 @@ export async function POST(req: Request) {
         "Jika email terdaftar di SUMUHUN, kode reset password 6 digit telah dikirimkan.",
     });
   } catch (err) {
-    console.error("POST /api/auth/forgot-password error:", err);
+    console.error("POST /api/auth/forgot-password error:", err instanceof Error ? err.name : "unknown");
     return NextResponse.json(
       { error: "Gagal memproses permintaan lupa password." },
       { status: 500 }

@@ -1,0 +1,1 @@
+ALTER TABLE "StudyDocument" ADD COLUMN "isShared" BOOLEAN NOT NULL DEFAULT false;

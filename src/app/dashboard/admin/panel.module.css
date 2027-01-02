@@ -1,0 +1,16 @@
+.panel{max-width:920px;margin:4vh auto;padding:clamp(16px,4vw,40px);background:#fffaf0;color:#12243e;border:2px solid;border-radius:20px}
+.panel h1,.panel h2{font-weight:900;font-size:1.5rem;margin:1em 0 .4em}
+.panel a{color:#064ea7;text-decoration:underline}
+.panel section,.panel form div{display:flex;gap:12px;flex-wrap:wrap;margin:20px 0}
+.panel section div{flex:1 1 155px;background:#096963;color:white;padding:16px;border-radius:14px}
+.panel strong{display:block;font-size:2rem}
+.panel li{display:grid;grid-template-columns:1fr 1.3fr auto;gap:6px;padding:12px 0;border-bottom:1px solid #bcccd8}
+.panel input,.panel button{padding:12px;border:2px solid;border-radius:12px}
+.panel input{width:10em;letter-spacing:.3em;background:white}
+.panel button{background:#ffd334;font-weight:bold}
+@media(max-width:620px){.panel li{grid-template-columns:1fr auto}.panel li b{grid-row:1;grid-column:1/-1}}
+
+.panel article{margin:14px 0;padding:18px;border:2px solid #12243e;border-radius:16px;background:white;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px}
+.panel article h3{font-size:1.15rem;font-weight:900;color:#075f5b}
+.panel article p{margin-top:5px}
+.panel [role=alert]{color:#a52220}
