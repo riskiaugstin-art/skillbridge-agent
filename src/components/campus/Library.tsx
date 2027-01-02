@@ -1,3 +1,4 @@
+import {Ebook} from "./Ebook";
 import {PointPicker} from "./PointPicker";
 import {SavedAnalysis} from "./SavedAnalysis";
 import {briefGroups, factKind, summaryFacts, type Brief} from "@/lib/study/brief";
@@ -73,7 +74,7 @@ function Summary({lesson,focus,preview=false}:{lesson:Lesson;focus:number|null;p
   </div>
 }
 
-function Read({ l, start, ai }: { l: Home["lessons"][number]; start: number|null; ai: boolean }) {
+function Read({ l, start, ai,owner }: {owner:string; l: Home["lessons"][number]; start: number|null; ai: boolean }) {
   const [desk,openDesk]=useState<{i:number;word:string}|null>(null);
   const jump=(n:number)=>go("review/"+l.id+"/"+n);
   const point=start===null?null:l.points[start];
@@ -97,9 +98,9 @@ function Read({ l, start, ai }: { l: Home["lessons"][number]; start: number|null
         </div>
         <section className="readerSheet stack">
           <h1>{point?point.title:l.fileName}</h1>
-          {start===null&&<><b>Ringkasan modul</b><small>Gambaran singkat dari {l.points.length} topik. Buka topik untuk membaca konteksnya.</small></>}
+          {start===null&&<Ebook lesson={l} owner={owner} desk={(i,word)=>openDesk({i,word})}/>}
           <div ref={source} className="lessonBrief">
-            <Summary key={l.id+"/"+start} lesson={l} focus={start}/>
+            {start!==null&&<Summary key={l.id+"/"+start} lesson={l} focus={start}/>}
             {start===null&&l.hasAnalysis&&<SavedAnalysis id={l.id}/>}
             {start!==null&&point&&<>
               <details><summary>Baca teks sumber · Hal. {point.page}</summary><p>{point.text}</p></details>
@@ -144,34 +145,12 @@ export function Library({
   const [sharing,share]=useState<File>();
   const [consent,agree]=useState<File>();
   const [preview,previewAt]=useState(0);
+  const [depth,chooseDepth]=useState(1);
   const [visual, enableVisual] = useState(false);
   const [history, save] = useState<Messages>({});
   const lesson = data.lessons.find((x) => x.id === id);
   const input = useRef<HTMLInputElement>(null);
   const processing = data.lessons.some((l) => l.status === "PROCESSING");
-  useEffect(() => {
-    if (
-      !processing ||
-      page !== "materi" ||
-      busy ||
-      (id && id !== "PROCESSING" && id !== "UPLOADED")
-    )
-      return;
-    let active=true,pending=false;
-    const timer=setInterval(async()=>{
-      if(document.hidden||pending)return;
-      pending=true;
-      try{
-        const res=await fetch("/api/study/documents",{cache:"no-store"});
-        if(!res.ok)return;
-        const {documents}=await res.json();
-        if(active&&documents.some((d:{id:string;status:string;processedAt:string|null})=>
-          data.lessons.some(l=>l.id===d.id&&l.status==="PROCESSING")&&
-          (["FAILED","READY"].includes(d.status)||(d.status==="UPLOADED"&&d.processedAt))))run(reload);
-      }catch{/* Manual refresh remains available. */}finally{pending=false}
-    },7000);
-    return () => {active=false;clearInterval(timer)};
-  }, [processing, page, id, busy, run, reload,data.lessons]);
   const send = (f: File) =>
     run(async () => {
       const form = new FormData();
@@ -188,12 +167,15 @@ export function Library({
       if (visual) form.set("visual", "yes");
       mark(f.name);
       try {
-        await api(form);
+        const uploaded=await api(form);
+        if(uploaded?.document?.id){
+          try{localStorage.setItem("ebook:v1:"+data.user.id+":"+uploaded.document.id,JSON.stringify({section:0,level:depth,marks:[],done:[]}));}catch{}
+        }
         await reload();
         select(undefined);share(undefined);agree(undefined);
         enableVisual(false);
         search("");
-        go("materi/PROCESSING");
+        if(location.hash==="#upload"||location.hash.startsWith("#materi"))go("materi/PROCESSING");
       } catch (e) {
         await reload();
         throw e;
@@ -211,7 +193,7 @@ export function Library({
       source = lesson.points[point],
       key = id + "-" + point;
     if (page !== "ai")
-      return <Read key={id+"-"+index} l={lesson} start={index ? point : null} ai={data.ai} />;
+      return <Read owner={data.user.id} key={id+"-"+index} l={lesson} start={index ? point : null} ai={data.ai} />;
     return (
       <>
         <div className="readerBar row between wrap">
@@ -332,7 +314,7 @@ export function Library({
             muncul di latihan.
           </p>
           <div className="paper stack">
-            {lesson.points.length>0&&<><b>Ringkasan modul</b><Summary lesson={lesson} focus={null} preview/><b>Periksa teks sumber</b></>}
+            {lesson.points.length>0&&<><b>Pratinjau singkat · Ebook lengkap tersedia setelah disetujui</b><Summary lesson={lesson} focus={null} preview/><b>Periksa teks sumber</b></>}
             <PointPicker points={lesson.points} current={preview} pick={previewAt}/>
             {!lesson.points.length&&<p>Teks belum terbaca. Coba file dengan teks yang bisa disalin atau foto yang lebih jelas.</p>}
             {lesson.points.slice(preview,preview+5).map((p, i) => (
@@ -385,7 +367,7 @@ export function Library({
       <div className="grow">
         <b>{l.fileName}</b>
         <small>
-          {l.status==="PROCESSING"?"Sedang membaca file…":data.light?status.find(([key])=>key===l.status)?.[1]:l.points.length+" poin"}
+          {l.status==="PROCESSING"?"File diterima · Menunggu atau sedang dibaca…":data.light?status.find(([key])=>key===l.status)?.[1]:l.points.length+" poin"}
         </small>
       </div>
       {!guest&&(review||l.isShared)&&<button disabled={busy||(!l.isShared&&!data.user.isPublicProfile)} onClick={()=>{
@@ -400,7 +382,7 @@ export function Library({
           </a>
           <a className="btn" href={"/api/campus?file="+l.id}>Unduh asli</a>
           <a className="btn blue" href={"#review/" + l.id}>
-            Review
+            Baca ebook
           </a>
         </>
       ) : l.status === "UPLOADED" ? (
@@ -448,9 +430,16 @@ export function Library({
         <section className="sea stack">
           <h1>Unggah materi</h1>
           <p>
-            Setelah diunggah, dokumen masuk antrean pemrosesan dan dapat dikirim
-            ke penyedia AI. Periksa hasil bacaan sebelum mulai latihan.
+            Tunggu hingga unggahan diterima. Setelah itu kamu bisa membuka menu lain. Dokumen panjang atau hasil scan perlu waktu lebih lama. Periksa dan setujui hasilnya untuk membuka ebook.
           </p>
+          <label className="stack">Kedalaman ebook
+            <select value={depth} onChange={e=>chooseDepth(Number(e.target.value))}>
+              <option value={0}>Ringkas · inti tiap topik</option>
+              <option value={1}>Mendalam · inti dan rincian</option>
+              <option value={2}>Lengkap · dengan konteks asli</option>
+            </select>
+            <small>Bisa diganti saat membaca. Pilihan tersimpan di perangkat ini.</small>
+          </label>
           {!guest&&data.ai && <label className="tick row">
             <input type="checkbox" checked={visual} onChange={event => enableVisual(event.target.checked)} />
             Izinkan Gemini membaca gambar dan grafik (hingga 4 halaman PDF atau satu foto). Jika layanan visual tidak tersedia, analisis memakai teks.

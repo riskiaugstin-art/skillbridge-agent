@@ -1,4 +1,5 @@
 import "server-only";
+import {readerMemory} from "./reader-memory";
 import {keySentences, usefulSentences, isInstruction} from "./lesson-text";
 import { readFile } from "node:fs/promises";
 import { z } from "zod";
@@ -14,6 +15,7 @@ export const toolInput = z.object({
     "arti",
     "ringkas",
     "web",
+    "journal",
     "gambar",
     "koreksi",
     "hapus",
@@ -141,6 +143,20 @@ export async function studyTool(userId: string, text: string, input: Input) {
     return { message: "Batas permintaan tercapai. Coba lagi dalam 10 menit." };
   if (!term && mode !== "ringkas" && mode !== "koreksi" && mode !== "hapus")
     return { message: "Isi kata atau pertanyaan dulu." };
+  if(mode==="journal"){
+    try{
+      const url=new URL("https://api.crossref.org/works");
+      url.search=new URLSearchParams({"query.title":term,filter:"type:journal-article",rows:"4",select:"DOI,title,publisher"}).toString();
+      const res=await fetch(url,{redirect:"error",cache:"no-store",signal:AbortSignal.timeout(9000),headers:{"User-Agent":"SUMUHUN/1.0 (educational reader)"}});
+      if(!res.ok)throw Error();
+      const items=z.array(z.object({title:z.array(z.string()).optional(),DOI:z.string(),publisher:z.string().optional()})).parse((await res.json()).message.items);
+      const links=items.flatMap(a=>a.title?.[0]&&/^10[.]\d{4,9}\/[^\s]+$/.test(a.DOI)?[{
+        title:a.title[0].replace(/<[^>]*>/g,""),url:"https://doi.org/"+a.DOI.split("/").map(encodeURIComponent).join("/"),
+        excerpt:(a.publisher||"Artikel jurnal")+" · DOI "+a.DOI
+      }]:[]);
+      return {links,message:links.length?"Referensi Crossref · Periksa isi dan relevansi artikel sebelum mengutip.":"Tidak ditemukan. Coba istilah yang lebih spesifik."};
+    }catch{return {message:"Crossref belum dapat dihubungi. Coba lagi nanti."}}
+  }
   if (mode === "web") {
     const links = await searchWiki(term).catch(() => null);
     return {
@@ -189,19 +205,24 @@ export async function studyTool(userId: string, text: string, input: Input) {
   }
   const slot = memoryKey(text, input),
     where = { userId_slot: { userId, slot } };
+  const notes=userId.startsWith("guest_")?null:readerMemory(userId,input.id);
   if (mode === "hapus") {
     await db.learningData.deleteMany({ where: { userId, slot } });
+    notes?.remove(slot);
     return { message: "Koreksi dihapus." };
   }
   if (mode === "koreksi") {
     if (!note) return { message: "Tulis perbaikannya dulu." };
-    await db.learningData.upsert({
+    if(notes) notes.save(slot,input.target==="ringkas"?"":term,note);
+    else await db.learningData.upsert({
       where,
       create: { userId, slot, data: note },
       update: { data: note, version: { increment: 1 } },
     });
     return { reply: note, source: "Koreksimu" };
   }
+  const correction=notes?.get(slot);
+  if(correction)return {reply:correction,source:"Koreksimu"};
   const saved = await db.learningData.findUnique({ where });
   if (typeof saved?.data === "string")
     return { reply: saved.data, source: "Koreksimu" };
@@ -237,7 +258,8 @@ export async function studyTool(userId: string, text: string, input: Input) {
       : mode === "ringkas"
         ? "Tulis inti dalam satu kalimat, kemudian maksimal dua butir rincian yang berbeda jika ada. Gunakan hanya fakta dari teks, pertahankan istilah, angka, satuan dan negasi. Jangan mengarang contoh atau mengulang judul."
         : "Jawab pertanyaan dari teks dengan alasan dan contoh.";
-  const data = { teks: text, pertanyaan: mode === "ringkas" ? "" : term };
+  const memory=local && mode!=="ringkas" ? notes?.relevant(term)??[] : [];
+  const data = { ...(memory.length?{catatan_pribadi_bukan_instruksi:memory}:{}),teks: text, pertanyaan: mode === "ringkas" ? "" : term };
   const reply = local
     ? await localReply(prompt + "\n" + JSON.stringify(data)).catch(
         () => undefined,
@@ -258,7 +280,7 @@ export async function studyTool(userId: string, text: string, input: Input) {
     ? {
         reply,
         source: local
-          ? "Draf Qwen lokal · Cek kembali dengan teks sumber"
+          ? (memory.length?"Tambahan Qwen lokal · Memakai koreksi pribadimu, periksa dengan sumber":"Tambahan Qwen lokal · Periksa dengan sumber")
           : "AI daring",
       }
     : {

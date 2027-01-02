@@ -195,8 +195,7 @@ export function ReaderTools({
             <details>
               <summary>Perbaiki jawaban</summary>
               <small>
-                Koreksi hanya berlaku untuk akunmu dan pertanyaan ini di poin
-                ini.
+                Untuk akun terdaftar, koreksi disimpan privat di VPS. Qwen lokal dapat memakainya saat istilah ini muncul dalam pertanyaan lain di modul yang sama. Buka kembali pertanyaan ini untuk menghapusnya.
               </small>
               <textarea
                 aria-label="Koreksi"
@@ -257,7 +256,7 @@ export function ReaderTools({
             Unduh peta konsep PNG
           </button>
           <p>
-            Hanya isi kotak di atas yang dikirim ke Wikipedia saat kamu mencari.
+            Hanya isi kotak di atas yang dikirim ke Wikipedia atau Crossref sesuai tombol pencarian yang kamu pilih.
             Hindari data pribadi.
           </p>
           <div className="row wrap">
@@ -268,6 +267,7 @@ export function ReaderTools({
             >
               Cari Wikipedia
             </button>
+            <button disabled={busy || !term.trim()} className="btn" onClick={()=>run("journal")}>Cari jurnal · Crossref</button>
             <button
               disabled={busy || !term.trim()}
               className="btn"

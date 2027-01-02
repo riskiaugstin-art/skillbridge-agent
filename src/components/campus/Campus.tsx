@@ -59,6 +59,34 @@ export default function Campus({ initial }: { initial: Home }) {
       setVideos([]);
     }
   }, [videoKey, setVideos, data.saved]);
+  const waiting=lessons.filter(l=>l.status==="PROCESSING");
+  const pendingIds=JSON.stringify(waiting.map(l=>l.id));
+  const [notice,notify]=useState("");
+  useEffect(()=>{
+    const ids:string[]=JSON.parse(pendingIds);
+    if(!ids.length||busy)return;
+    let active=true,checking=false;
+    const timer=setInterval(async()=>{
+      if(document.hidden||checking)return;
+      checking=true;
+      try{
+        const res=await fetch("/api/study/documents",{cache:"no-store"});
+        if(!res.ok)throw Error();
+        const {documents}=await res.json();
+        const changes=documents.filter((d:{id:string;status:string;processedAt:string|null})=>ids.includes(d.id)&&
+          (["FAILED","READY"].includes(d.status)||(d.status==="UPLOADED"&&d.processedAt)));
+        if(changes.length&&active){
+          const fresh=await api();
+          if(active){
+            update(fresh);
+            notify(changes.some((d:{status:string})=>d.status==="FAILED")?"Periksa dokumen gagal di Materi":"Dokumen selesai diproses · Buka Materi");
+          }
+        }
+      }catch{if(active)notify("Status belum tersambung. Mencoba lagi…");}
+      finally{checking=false;}
+    },8000);
+    return ()=>{active=false;clearInterval(timer)};
+  },[pendingIds,busy]);
   const ready = lessons.filter((l) => l.status === "READY");
   const run: Task = async (f) => {
     if (busy) return;
@@ -265,6 +293,10 @@ export default function Campus({ initial }: { initial: Home }) {
             {error}
           </p>
         )}
+        {waiting.length>0&&<a className="processingChip" role="status" href="#materi/PROCESSING">
+          <i aria-hidden="true"/> {waiting.length} dokumen diterima · Sedang diproses. Kamu bisa lanjut belajar.
+        </a>}
+        {notice&&<div className="row wrap" role="status"><a href="#materi">{notice}</a><button aria-label="Tutup kabar dokumen" onClick={()=>notify("")}>×</button></div>}
         {busy && (
           <p role="status" className="demoFlag">
             Sedang diproses…

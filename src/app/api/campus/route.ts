@@ -69,6 +69,15 @@ export async function GET(req: Request) {
     })},
       {headers:{"Cache-Control":"private, no-store"}});
   }
+  if (params.has("illustration")) {
+    const pageNumber=Number(params.get("illustration"));
+    if(!id||!Number.isSafeInteger(pageNumber)||pageNumber<1)return fail("Halaman tidak valid.",400);
+    const asset=await db.documentAsset.findFirst({where:{documentId:id,document:{userId,...documentScope,status:"READY"},page:{pageNumber},assetType:"PAGE_IMAGE",mimeType:"image/png",storageBucket:documentScope.storageBucket},select:{storagePath:true}});
+    if(!asset)return fail("Tidak ada ilustrasi pada halaman ini.",404);
+    const image=await supabaseAdmin.storage.from(documentScope.storageBucket).download(asset.storagePath);
+    if(!image.data)return fail("Halaman tidak tersedia.",404);
+    return new Response(image.data,{headers:{"Content-Type":"image/png","X-Content-Type-Options":"nosniff","Cache-Control":"private, no-store"}});
+  }
   if (!id) return Response.json(await home(userId));
   const doc = await db.studyDocument.findFirst({
     where: { id, OR: [{ userId, ...documentScope }, ...(guest?[]:[shared])] },

@@ -438,3 +438,8 @@ body {
 }
 
 }
+
+.app-frame .processingChip{display:flex;align-items:center;gap:9px;background:#e4f8f2;color:#074e49;border:1px solid #157269;border-radius:15px;padding:10px 14px;font-size:.9rem;font-weight:800;margin:8px 0}
+.processingChip i{flex:none;width:16px;height:16px;border-radius:50%;border:3px solid #a0d3c8;border-top-color:#064ba7;animation:readSpin .9s linear infinite}
+@keyframes readSpin{to{transform:rotate(360deg)}}
+@media(prefers-reduced-motion:reduce){.processingChip i{animation:none}}
